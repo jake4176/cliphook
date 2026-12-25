@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&display=swap" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <header class="topbar">
@@ -57,9 +57,10 @@
           </div>
 
           <div class="monitor-frame">
-            <div class="phone theme-musinsa" id="phone">
-              <img class="bg-photo" id="bg-photo" src="bg_musinsa_mono.jpg" alt="" />
-              <div class="bg-scrim"></div>
+            <div class="phone theme-cinema-dark" id="phone">
+              <div class="bg-art" id="bg-art"></div>
+              <img class="bg-photo" id="bg-photo" src="" alt="" hidden />
+              <div class="bg-scrim" id="bg-scrim"></div>
 
               <div class="p-head">
                 <div class="prog-track"><div class="prog-fill" id="bar"></div></div>
@@ -94,32 +95,63 @@
         <!-- Right Inspector -->
         <aside class="inspector">
           <div class="insp-group">
-            <div class="insp-label">배경 · 테마</div>
+            <div class="insp-label">배경 · 테마 <span class="hint">스타일 전체 적용</span></div>
             <div class="look-grid">
-              <button class="tchip active" type="button" data-theme="theme-musinsa" data-bg="bg_musinsa_mono.jpg">
-                <span class="sw sw1"></span>
-                <span><strong>모노</strong><small>Monochrome</small></span>
+              <button class="tchip active" type="button" data-theme="theme-cinema-dark">
+                <span class="mini-thumb mt-cinema-dark">
+                  <span class="mt-top"><i>01</i><em>@CH</em></span>
+                  <span class="mt-mid"><b>시네마</b><u class="mt-rule"></u></span>
+                  <span class="mt-cap">자막 스타일</span>
+                </span>
+                <span class="tchip-meta"><strong>시네마틱 다크</strong><small>어두운 톤 · 골드</small></span>
               </button>
-              <button class="tchip" type="button" data-theme="theme-apple" data-bg="bg_apple_glass.jpg">
-                <span class="sw sw2"></span>
-                <span><strong>글래스</strong><small>Glass Studio</small></span>
+              <button class="tchip" type="button" data-theme="theme-minimal-white">
+                <span class="mini-thumb mt-minimal-white">
+                  <span class="mt-top"><i>01</i><em>@CH</em></span>
+                  <span class="mt-mid"><b>미니멀</b><u class="mt-rule"></u></span>
+                  <span class="mt-cap">자막 스타일</span>
+                </span>
+                <span class="tchip-meta"><strong>미니멀 화이트</strong><small>밝은 톤 · 블랙</small></span>
               </button>
-              <button class="tchip" type="button" data-theme="theme-ohou" data-bg="bg_editorial_arch.jpg">
-                <span class="sw sw3"></span>
-                <span><strong>웜 아치</strong><small>Warm Arch</small></span>
+              <button class="tchip" type="button" data-theme="theme-neon-grad">
+                <span class="mini-thumb mt-neon-grad">
+                  <span class="mt-top"><i>01</i><em>@CH</em></span>
+                  <span class="mt-mid"><b>네온</b><u class="mt-rule"></u></span>
+                  <span class="mt-cap">자막 스타일</span>
+                </span>
+                <span class="tchip-meta"><strong>네온 그라데이션</strong><small>보라-파랑 · 힙</small></span>
               </button>
-              <button class="tchip" type="button" data-theme="theme-cine" data-bg="bg_cine_amber.jpg">
-                <span class="sw sw4"></span>
-                <span><strong>시네마</strong><small>Teal &amp; Amber</small></span>
+              <button class="tchip" type="button" data-theme="theme-warm-wood">
+                <span class="mini-thumb mt-warm-wood">
+                  <span class="mt-top"><i>01</i><em>@CH</em></span>
+                  <span class="mt-mid"><b>웜 우드</b><u class="mt-rule"></u></span>
+                  <span class="mt-cap">자막 스타일</span>
+                </span>
+                <span class="tchip-meta"><strong>웜 우드</strong><small>베이지 · 브라운</small></span>
               </button>
-              <button class="tchip" type="button" data-theme="theme-aurora" data-bg="bg_soft_aurora.jpg">
-                <span class="sw sw5"></span>
-                <span><strong>오로라</strong><small>Soft Glow</small></span>
+              <button class="tchip" type="button" data-theme="theme-magazine">
+                <span class="mini-thumb mt-magazine">
+                  <span class="mt-top"><i>01</i><em>@CH</em></span>
+                  <span class="mt-mid"><b>COVER</b><u class="mt-rule"></u></span>
+                  <span class="mt-cap">자막 스타일</span>
+                </span>
+                <span class="tchip-meta"><strong>매거진</strong><small>큰 타이포 · 여백</small></span>
               </button>
-              <button class="tchip" type="button" data-theme="theme-noir" data-bg="bg_noir_gold.jpg">
-                <span class="sw sw6"></span>
-                <span><strong>노아르</strong><small>Champagne</small></span>
+              <button class="tchip" type="button" data-theme="theme-glass">
+                <span class="mini-thumb mt-glass">
+                  <span class="mt-top"><i>01</i><em>@CH</em></span>
+                  <span class="mt-mid"><b>글래스</b><u class="mt-rule"></u></span>
+                  <span class="mt-cap">자막 스타일</span>
+                </span>
+                <span class="tchip-meta"><strong>글래스</strong><small>유리 질감 · 블러</small></span>
               </button>
+            </div>
+            <div class="overlay-ctrl">
+              <div class="bg-adjust-row">
+                <span>배경 어둡기 (오버레이 강도)</span>
+                <strong id="overlay-val">45%</strong>
+              </div>
+              <input type="range" id="overlay-range" min="0" max="90" step="5" value="45" />
             </div>
             <label class="upload-bar">
               <span>+ 전체 기본 배경 사진 올리기</span>
@@ -264,6 +296,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

@@ -3,14 +3,30 @@ const GEMINI_KEY_STORAGE = "cliphook_gemini_api_key";
 const GEMINI_MODEL_STORAGE = "cliphook_gemini_model";
 const DEFAULT_GEMINI_MODEL = "gemini-nano-banana-3";
 
-const THEMES = ["theme-musinsa", "theme-apple", "theme-ohou", "theme-cine", "theme-aurora", "theme-noir"];
+const THEMES = [
+  "theme-cinema-dark",
+  "theme-minimal-white",
+  "theme-neon-grad",
+  "theme-warm-wood",
+  "theme-magazine",
+  "theme-glass"
+];
+const THEME_ALIAS = {
+  "theme-musinsa": "theme-magazine",
+  "theme-apple": "theme-glass",
+  "theme-ohou": "theme-warm-wood",
+  "theme-cine": "theme-cinema-dark",
+  "theme-aurora": "theme-neon-grad",
+  "theme-noir": "theme-cinema-dark"
+};
+const normalizeTheme = (t) => THEME_ALIAS[t] || (THEMES.includes(t) ? t : "theme-cinema-dark");
 const BG_BY_THEME = {
-  "theme-musinsa": "bg_musinsa_mono.jpg",
-  "theme-apple": "bg_apple_glass.jpg",
-  "theme-ohou": "bg_editorial_arch.jpg",
-  "theme-cine": "bg_cine_amber.jpg",
-  "theme-aurora": "bg_soft_aurora.jpg",
-  "theme-noir": "bg_noir_gold.jpg"
+  "theme-cinema-dark": "",
+  "theme-minimal-white": "",
+  "theme-neon-grad": "",
+  "theme-warm-wood": "",
+  "theme-magazine": "",
+  "theme-glass": ""
 };
 const BGS = Object.values(BG_BY_THEME);
 
@@ -20,8 +36,8 @@ const PRESETS = [
     badge: "AI",
     channel: "@CLIPHOOK",
     title: "혼자 일하는데 직원이 15명인 이유",
-    theme: "theme-musinsa",
-    bg: "bg_musinsa_mono.jpg",
+    theme: "theme-cinema-dark",
+    bg: "",
     scenes: [
       { tag: "01", kicker: "TRIPLE HOOK", headline: "AI *하나씩* 쓰면\n진짜 느립니다", sub: "아직도 질문 하나씩 던지고 계신가요?", caption: "“아직도 AI한테 질문 하나씩 던지고 계신가요?”", sec: 4 },
       { tag: "02", kicker: "TIME LEAK", headline: "복붙만 하다가\n*하루가 끝*", sub: "글 창, 이미지 창, 개발 창… 새로 설명하는 시간이 아깝습니다.", caption: "“매번 복사·붙여넣기 하느라 내 시간은 다 날아갑니다.”", sec: 7 },
@@ -35,8 +51,8 @@ const PRESETS = [
     badge: "BIZ",
     channel: "@BIZKIT.ALL",
     title: "많이 파는데 통장에 돈이 안 남는 이유",
-    theme: "theme-apple",
-    bg: "bg_apple_glass.jpg",
+    theme: "theme-neon-grad",
+    bg: "",
     scenes: [
       { tag: "01", kicker: "MARGIN CHECK", headline: "매출은 오르는데\n왜 *남는 게* 없을까?", sub: "범인은 90% 수수료·포장비 빠진 계산입니다.", caption: "“많이 팔았는데 통장이 비었다면 이걸 확인하세요.”", sec: 4 },
       { tag: "02", kicker: "REAL COST", headline: "재료비만 보면\n*무조건* 착각합니다", sub: "포장재·카드 수수료·플랫폼 수수료까지 진짜 원가.", caption: "“포장비와 수수료를 빼고 계산하면 마진이 부풀려집니다.”", sec: 7 },
@@ -50,8 +66,8 @@ const PRESETS = [
     badge: "LIFE",
     channel: "@HOME.NOTE",
     title: "조명이 공간 분위기를 바꾸는 이유",
-    theme: "theme-ohou",
-    bg: "bg_editorial_arch.jpg",
+    theme: "theme-warm-wood",
+    bg: "",
     scenes: [
       { tag: "01", kicker: "LIGHTING", headline: "가구보다 먼저\n*빛의 결*을 바꾸세요", sub: "같은 공간도 색온도 하나로 인상이 달라집니다.", caption: "“집 분위기를 바꾸고 싶다면 빛부터 확인하세요.”", sec: 4 },
       { tag: "02", kicker: "3000K", headline: "저녁엔 따뜻한\n*3000K* 전구색", sub: "벽면을 스치는 간접광이 눈의 피로를 덜어줍니다.", caption: "“저녁에 쉬는 거실과 침실은 3000K가 편안합니다.”", sec: 7 },
@@ -74,7 +90,25 @@ const defaultScenePrompt = (s) => {
   const topic = [title, head].filter(Boolean).join(" - ") || "editorial studio mood";
   return `${topic}. Vertical 9:16 editorial photography background, clean uncluttered center for typography, cinematic natural lighting, no text, no watermark.`;
 };
-const bgSrcForScene = (s) => (s && s.bgImage) ? s.bgImage : (customBg && uploadedBgSrc ? uploadedBgSrc : state.bg);
+const bgSrcForScene = (s) => (s && s.bgImage) ? s.bgImage : (customBg && uploadedBgSrc ? uploadedBgSrc : "");
+const getOverlayAlpha = () => {
+  const v = Number(state.overlay);
+  return (Number.isFinite(v) ? Math.max(0, Math.min(90, v)) : 45) / 100;
+};
+function applyOverlayStyle(hasPhoto) {
+  const a = getOverlayAlpha();
+  // On Minimal White without a photo, keep background bright & crisp
+  if (state.theme === "theme-minimal-white" && !hasPhoto) {
+    phone.style.setProperty("--p-scrim-alpha", "0");
+    phone.classList.remove("photo-light-override");
+  } else if (state.theme === "theme-minimal-white" && hasPhoto) {
+    phone.style.setProperty("--p-scrim-alpha", String(a));
+    phone.classList.toggle("photo-light-override", a >= 0.35);
+  } else {
+    phone.style.setProperty("--p-scrim-alpha", hasPhoto ? String(a) : String(Math.min(a, 0.35)));
+    phone.classList.remove("photo-light-override");
+  }
+}
 
 function openSettingsView(focusInput = false) {
   document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.view === "settings"));
@@ -131,13 +165,16 @@ document.querySelectorAll(".nav-tab").forEach(btn => {
 });
 
 function setTheme(theme, bg) {
-  state.theme = theme;
-  phone.className = "phone " + theme + (playing ? " kenburns" : "");
-  if (bg && !customBg) {
-    state.bg = bg;
-    bgPhoto.src = bg;
-  }
-  document.querySelectorAll(".tchip").forEach(b => b.classList.toggle("active", b.dataset.theme === theme));
+  const norm = normalizeTheme(theme);
+  state.theme = norm;
+  phone.className = "phone " + norm + (playing ? " kenburns" : "");
+  if (typeof bg === "string") state.bg = bg;
+  const s = state.scenes[idx];
+  const src = bgSrcForScene(s);
+  if (src) { bgPhoto.hidden = false; bgPhoto.src = src; }
+  else { bgPhoto.hidden = true; bgPhoto.removeAttribute("src"); }
+  applyOverlayStyle(!!src);
+  document.querySelectorAll(".tchip").forEach(b => b.classList.toggle("active", b.dataset.theme === norm));
 }
 
 function renderPresets() {
@@ -341,7 +378,14 @@ function applyScene(i, instant = false) {
   const s = state.scenes[i];
   wmEl.textContent = state.channel;
   const targetBg = bgSrcForScene(s);
-  if (bgPhoto.getAttribute("src") !== targetBg) bgPhoto.src = targetBg;
+  if (targetBg) {
+    bgPhoto.hidden = false;
+    if (bgPhoto.getAttribute("src") !== targetBg) bgPhoto.src = targetBg;
+  } else {
+    bgPhoto.hidden = true;
+    bgPhoto.removeAttribute("src");
+  }
+  applyOverlayStyle(!!targetBg);
   applySceneBgTransform(s);
   const update = () => {
     tagEl.textContent = s.tag;
@@ -371,9 +415,18 @@ function jumpTo(i) {
 }
 
 document.querySelectorAll(".tchip").forEach(b => b.onclick = () => {
-  customBg = false;
-  setTheme(b.dataset.theme, b.dataset.bg);
+  setTheme(b.dataset.theme);
 });
+const overlayRange = document.getElementById("overlay-range");
+const overlayVal = document.getElementById("overlay-val");
+if (overlayRange) {
+  overlayRange.oninput = () => {
+    const v = Math.max(0, Math.min(90, Number(overlayRange.value) || 0));
+    state.overlay = v;
+    if (overlayVal) overlayVal.textContent = `${v}%`;
+    applyOverlayStyle(!!bgSrcForScene(state.scenes[idx]));
+  };
+}
 // Drag-to-pan per-scene background directly on the 9:16 preview
 let dragCtx = null;
 phone.addEventListener("pointerdown", (ev) => {
@@ -444,7 +497,7 @@ document.getElementById("btn-copy-prompt").onclick = async () => {
 아래 형식 그대로 만들어 줘:
 {"channel":"@CLIPHOOK","title":"에피소드 제목","theme":"theme-musinsa","bg":"bg_musinsa_mono.jpg","scenes":[{"tag":"01","kicker":"HOOK","headline":"첫 줄\\n*강조* 단어","sub":"보조 문구","caption":"하단 자막","sec":4},{"tag":"02","kicker":"","headline":"","sub":"","caption":"","sec":7},{"tag":"03","kicker":"","headline":"","sub":"","caption":"","sec":8},{"tag":"04","kicker":"","headline":"","sub":"","caption":"","sec":7},{"tag":"05","kicker":"","headline":"","sub":"","caption":"","sec":6}]}
 
-theme은 theme-musinsa, theme-apple, theme-ohou, theme-cine, theme-aurora, theme-noir 중 하나로.
+theme은 theme-cinema-dark, theme-minimal-white, theme-neon-grad, theme-warm-wood, theme-magazine, theme-glass 중 하나로.
 완성한 JSON은 ClipHook의 [JSON 불러오기]에 넣으면 바로 적용돼.`;
   try { await navigator.clipboard.writeText(prompt); toast("대본 프롬프트를 복사했어요. AI에 붙여넣고 돌려받은 JSON을 [JSON 불러오기]로 넣어 주세요.", 4000); }
   catch { toast("클립보드가 막혀 있어요. 직접 복사해 주세요."); }
@@ -469,15 +522,19 @@ function loadEpisode(raw) {
     ...(Number.isFinite(Number(s.bgY)) ? { bgY: Number(s.bgY) } : {}),
     ...(Number.isFinite(Number(s.bgScale)) ? { bgScale: Number(s.bgScale) } : {})
   }));
-  const theme = THEMES.includes(raw.theme) ? raw.theme : state.theme;
-  const bg = BGS.includes(raw.bg) ? raw.bg : (BG_BY_THEME[theme] || state.bg);
+  const theme = normalizeTheme(raw.theme || state.theme);
+  const bg = typeof raw.bg === "string" ? raw.bg : "";
   state = {
     id: typeof raw.id === "string" ? raw.id : "imported",
     badge: typeof raw.badge === "string" ? raw.badge : "JSON",
     channel: String(raw.channel || "@CLIPHOOK").slice(0, 30),
     title: String(raw.title || "불러온 에피소드").slice(0, 60),
-    theme, bg, scenes
+    theme, bg,
+    overlay: Number.isFinite(Number(raw.overlay)) ? Math.max(0, Math.min(90, Number(raw.overlay))) : 45,
+    scenes
   };
+  if (overlayRange) overlayRange.value = String(state.overlay);
+  if (overlayVal) overlayVal.textContent = `${state.overlay}%`;
   customBg = false;
   idx = 0; elapsed = 0;
   setTheme(state.theme, state.bg);
@@ -835,11 +892,31 @@ async function exportVideo() {
     btn1.textContent = `내보내는 중 ${pct}%`;
     btn2.textContent = `취소 (${pct}%)`;
 
-    // Background image with gentle zoom (per-scene if generated)
-    const img = imgMap.get(bgSrcForScene(sc)) || fallbackImg;
-    ctx.fillStyle = "#111";
-    ctx.fillRect(0, 0, W, H);
-    if (img.naturalWidth > 0) {
+    // Background art gradient (rich layered theme background)
+    const drawThemeBackdrop = () => {
+      const g = ctx.createLinearGradient(0, 0, W * 0.4, H);
+      if (state.theme === "theme-minimal-white") {
+        g.addColorStop(0, "#fafaf8"); g.addColorStop(0.55, "#f0efe9"); g.addColorStop(1, "#e7e5dd");
+      } else if (state.theme === "theme-neon-grad") {
+        g.addColorStop(0, "#120826"); g.addColorStop(0.55, "#0d1638"); g.addColorStop(1, "#070b1f");
+      } else if (state.theme === "theme-warm-wood") {
+        g.addColorStop(0, "#6e4f37"); g.addColorStop(0.52, "#4b3424"); g.addColorStop(1, "#2c1e14");
+      } else if (state.theme === "theme-magazine") {
+        g.addColorStop(0, "#161515"); g.addColorStop(0.55, "#1d1b1a"); g.addColorStop(1, "#0e0e0f");
+      } else if (state.theme === "theme-glass") {
+        g.addColorStop(0, "#0f172a"); g.addColorStop(0.52, "#172554"); g.addColorStop(1, "#0c1222");
+      } else {
+        g.addColorStop(0, "#0b0d12"); g.addColorStop(0.52, "#161820"); g.addColorStop(1, "#0a0a0c");
+      }
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    };
+    drawThemeBackdrop();
+
+    // Scene photo or AI image if set
+    const scSrc = bgSrcForScene(sc);
+    const img = scSrc ? imgMap.get(scSrc) : null;
+    if (img && img.naturalWidth > 0) {
       const hasCustom = !!sc.bgImage;
       const zoom = hasCustom
         ? Math.max(1, Math.min(2.5, Number(sc.bgScale) || 1))
@@ -854,12 +931,12 @@ async function exportVideo() {
       ctx.drawImage(img, (W - dw) / 2 + offX, (H - dh) / 2 + offY, dw, dh);
     }
 
-    // Editorial scrim (미리보기와 같은 값)
-    const sg = ctx.createLinearGradient(0, 0, 0, H);
-    sg.addColorStop(0, "rgba(0,0,0,0.42)");
-    sg.addColorStop(0.46, "rgba(0,0,0,0.1)");
-    sg.addColorStop(1, "rgba(0,0,0,0.62)");
-    ctx.fillStyle = sg;
+    // Dynamic overlay scrim matching slider
+    const hasPhotoNow = !!(img && img.naturalWidth > 0);
+    const scrimAlpha = state.theme === "theme-minimal-white" && !hasPhotoNow
+      ? 0
+      : (hasPhotoNow ? getOverlayAlpha() : Math.min(getOverlayAlpha(), 0.35));
+    ctx.fillStyle = `rgba(0,0,0,${scrimAlpha})`;
     ctx.fillRect(0, 0, W, H);
 
     // Top progress bar
