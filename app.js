@@ -312,14 +312,71 @@ function loadEpisode(raw) {
   applyScene(0);
 }
 
+function parseLooseJson(text) {
+  let clean = String(text || "").replace(/^\uFEFF/, "").trim();
+  const fence = clean.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fence) clean = fence[1].trim();
+  try { return JSON.parse(clean); } catch {}
+  const firstBrace = clean.indexOf("{");
+  const lastBrace = clean.lastIndexOf("}");
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    return JSON.parse(clean.slice(firstBrace, lastBrace + 1));
+  }
+  return JSON.parse(clean);
+}
+
+const importModal = document.getElementById("import-modal");
+const importErr = document.getElementById("import-err");
+const jsonPaste = document.getElementById("json-paste");
+const openImportModal = () => {
+  importErr.hidden = true;
+  importModal.hidden = false;
+  setTimeout(() => jsonPaste.focus(), 50);
+};
+const closeImportModal = () => { importModal.hidden = true; };
+
+document.getElementById("btn-import-json").onclick = openImportModal;
+document.getElementById("btn-close-import").onclick = closeImportModal;
+document.getElementById("btn-cancel-import").onclick = closeImportModal;
+importModal.addEventListener("click", (ev) => {
+  if (ev.target === importModal) closeImportModal();
+});
+
+document.getElementById("btn-apply-import").onclick = () => {
+  const rawText = jsonPaste.value.trim();
+  if (!rawText) {
+    importErr.hidden = false;
+    importErr.textContent = "JSON 내용을 붙여넣거나 .json 파일을 선택해 주세요.";
+    return;
+  }
+  try {
+    loadEpisode(parseLooseJson(rawText));
+    jsonPaste.value = "";
+    closeImportModal();
+    toast(`에피소드 "${state.title}" 을(를) 불러왔어요.`, 3000);
+  } catch (e) {
+    importErr.hidden = false;
+    importErr.textContent = e.message === "no scenes"
+      ? "scenes 배열이 비어 있거나 없습니다. 프롬프트 형식을 확인해 주세요."
+      : "JSON을 읽지 못했어요. 중괄호 { }와 따옴표가 맞는지 확인해 주세요.";
+  }
+};
+
 jsonImport.addEventListener("change", async (ev) => {
   const f = ev.target.files?.[0];
   if (!f) return;
   try {
-    loadEpisode(JSON.parse(await f.text()));
+    const text = await f.text();
+    jsonPaste.value = text;
+    loadEpisode(parseLooseJson(text));
+    jsonPaste.value = "";
+    closeImportModal();
     toast(`에피소드 "${state.title}" 을(를) 불러왔어요.`, 3000);
   } catch (e) {
-    toast("JSON을 읽지 못했어요. ClipHook에서 내보낸 형식인지 확인해 주세요.", 3500);
+    importErr.hidden = false;
+    importErr.textContent = e.message === "no scenes"
+      ? "scenes 배열이 비어 있거나 없습니다."
+      : "JSON 파일을 읽지 못했어요. ClipHook에서 내보낸 형식인지 확인해 주세요.";
   } finally {
     ev.target.value = "";
   }

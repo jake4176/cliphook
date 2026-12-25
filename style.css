@@ -400,6 +400,38 @@ input:focus { border-color: var(--line-hi); }
 }
 .consent input { margin-top: 3px; width: 16px; height: 16px; flex: none; accent-color: #fff; }
 
+/* Import Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 70;
+  background: rgba(0,0,0,0.72); backdrop-filter: blur(6px);
+  display: grid; place-items: center; padding: 16px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  width: 100%; max-width: 520px;
+  background: var(--panel); border: 1px solid var(--line-hi);
+  border-radius: 16px; padding: 22px;
+}
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+}
+.modal-head h3 { margin: 0; font-size: 16px; }
+.modal-close {
+  border: none; background: transparent; color: var(--ink-2);
+  font-size: 22px; line-height: 1; cursor: pointer; padding: 2px 6px;
+}
+.modal-desc { margin: 0 0 12px; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+.modal-card textarea {
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--line-hi); background: #0c0c0e; color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px; line-height: 1.5; resize: vertical; outline: none;
+}
+.modal-card textarea:focus { border-color: var(--white); }
+.modal-file-row { margin-top: 10px; }
+.modal-err { margin-top: 8px; font-size: 12.5px; color: #fca5a5; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
 .toast {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(14px);
   background: var(--white); color: #09090b; padding: 9px 18px; border-radius: 999px;

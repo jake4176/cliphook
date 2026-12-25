@@ -38,9 +38,7 @@
       <button class="nav-tab" data-view="pricing" type="button">요금제</button>
     </nav>
     <div class="top-actions">
-      <label class="ghost-btn file-btn">JSON 불러오기
-        <input type="file" id="json-import" accept="application/json,.json" hidden />
-      </label>
+      <button class="ghost-btn" id="btn-import-json" type="button">JSON 불러오기</button>
       <button class="ghost-btn" id="btn-export-json" type="button">JSON 내보내기</button>
       <button class="ghost-btn" id="btn-copy-prompt" type="button">프롬프트 복사</button>
       <button class="solid-btn" id="btn-export-video" type="button">영상 내보내기</button>
@@ -207,6 +205,30 @@
       </div>
     </section>
   </main>
+
+  <!-- JSON Import Modal -->
+  <div class="modal-backdrop" id="import-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="import-title">
+      <div class="modal-head">
+        <h3 id="import-title">JSON 대본 불러오기</h3>
+        <button class="modal-close" id="btn-close-import" type="button" aria-label="닫기">×</button>
+      </div>
+      <p class="modal-desc">
+        AI가 준 JSON을 그대로 붙여넣으세요. (<code>```json</code> 코드블록이 붙어 있어도 자동으로 읽어옵니다)
+      </p>
+      <textarea id="json-paste" rows="8" placeholder='{"channel":"@CLIPHOOK","title":"새 에피소드","scenes":[...]}'></textarea>
+      <div class="modal-file-row">
+        <label class="ghost-btn file-btn">+ .json 파일로 불러오기
+          <input type="file" id="json-import" accept="application/json,.json,text/plain" hidden />
+        </label>
+      </div>
+      <div class="modal-err" id="import-err" hidden></div>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="btn-cancel-import" type="button">취소</button>
+        <button class="solid-btn" id="btn-apply-import" type="button">적용하기</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
