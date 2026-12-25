@@ -296,6 +296,56 @@
           </div>
           <div class="settings-msg" id="gemini-msg" hidden></div>
         </div>
+
+        <div class="wl-card settings-card" style="margin-top:18px">
+          <div class="settings-head">
+            <h3>Supabase 연결 · 로그인 · 클라우드 저장</h3>
+            <span class="key-badge" id="sb-status">미연결</span>
+          </div>
+          <p class="settings-desc">
+            Supabase 대시보드(<code>Project Settings → API</code>)의 <strong>공개용 Project URL</strong>과 <strong>Anon / Publishable Key</strong>만 입력하세요. (<code>service_role</code> 비밀 키는 절대 입력하지 마세요)
+          </p>
+          <div class="row-2">
+            <label class="field-lbl">
+              <span>Project URL</span>
+              <input type="text" id="sb-url-input" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off" />
+            </label>
+            <label class="field-lbl">
+              <span>Anon / Publishable Key</span>
+              <input type="password" id="sb-key-input" placeholder="eyJ... 또는 sb_publishable_..." autocomplete="off" />
+            </label>
+          </div>
+          <div class="settings-actions">
+            <button class="solid-btn" id="btn-save-sb" type="button">연결 저장</button>
+            <button class="ghost-btn" id="btn-clear-sb" type="button">연결 해제</button>
+          </div>
+
+          <div id="sb-auth-box" style="margin-top:18px;padding-top:16px;border-top:1px dashed var(--line-hi)" hidden>
+            <div class="settings-head" style="margin-bottom:8px">
+              <strong style="font-size:14px">계정 로그인</strong>
+              <span class="key-badge" id="sb-user-badge">로그아웃됨</span>
+            </div>
+            <div class="row-2" id="sb-login-fields">
+              <label class="field-lbl">
+                <span>이메일</span>
+                <input type="text" id="sb-email-input" placeholder="you@example.com" autocomplete="email" />
+              </label>
+              <label class="field-lbl">
+                <span>비밀번호</span>
+                <input type="password" id="sb-pass-input" placeholder="6자 이상" autocomplete="current-password" />
+              </label>
+            </div>
+            <div class="settings-actions">
+              <button class="solid-btn" id="btn-sb-login" type="button">로그인</button>
+              <button class="ghost-btn" id="btn-sb-signup" type="button">회원가입</button>
+              <button class="ghost-btn" id="btn-sb-logout" type="button" hidden>로그아웃</button>
+              <button class="solid-btn" id="btn-sb-save-ep" type="button" hidden>현재 에피소드 클라우드 저장</button>
+              <button class="ghost-btn" id="btn-sb-load-ep" type="button" hidden>내 클라우드 목록 불러오기</button>
+            </div>
+            <div id="sb-ep-list" style="margin-top:12px;display:flex;flex-direction:column;gap:6px"></div>
+          </div>
+          <div class="settings-msg" id="sb-msg" hidden></div>
+        </div>
       </div>
     </section>
   </main>
@@ -337,6 +387,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

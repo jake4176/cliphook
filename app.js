@@ -1083,6 +1083,200 @@ document.getElementById("btn-clear-gemini").onclick = () => {
 };
 refreshGeminiStatus();
 
+/* ---------- Supabase Auth + Plan Sync + Cloud Episodes (client-safe anon key) ---------- */
+const SB_URL_KEY = "cliphook_supabase_url";
+const SB_ANON_KEY = "cliphook_supabase_anon_key";
+const SB_SESSION_KEY = "cliphook_supabase_session";
+
+const getSbUrl = () => (localStorage.getItem(SB_URL_KEY) || "").trim().replace(/\/+$/, "");
+const getSbAnon = () => (localStorage.getItem(SB_ANON_KEY) || "").trim();
+const getSbSession = () => {
+  try { return JSON.parse(localStorage.getItem(SB_SESSION_KEY) || "null"); } catch { return null; }
+};
+const setSbSession = (sess) => {
+  if (sess) localStorage.setItem(SB_SESSION_KEY, JSON.stringify(sess));
+  else localStorage.removeItem(SB_SESSION_KEY);
+};
+
+const sbUrlInput = document.getElementById("sb-url-input");
+const sbKeyInput = document.getElementById("sb-key-input");
+const sbStatus = document.getElementById("sb-status");
+const sbAuthBox = document.getElementById("sb-auth-box");
+const sbUserBadge = document.getElementById("sb-user-badge");
+const sbLoginFields = document.getElementById("sb-login-fields");
+const sbEmailInput = document.getElementById("sb-email-input");
+const sbPassInput = document.getElementById("sb-pass-input");
+const sbMsg = document.getElementById("sb-msg");
+const sbEpList = document.getElementById("sb-ep-list");
+const btnSbLogin = document.getElementById("btn-sb-login");
+const btnSbSignup = document.getElementById("btn-sb-signup");
+const btnSbLogout = document.getElementById("btn-sb-logout");
+const btnSbSaveEp = document.getElementById("btn-sb-save-ep");
+const btnSbLoadEp = document.getElementById("btn-sb-load-ep");
+
+function showSbMsg(text, isErr = false) {
+  if (!sbMsg) return;
+  sbMsg.hidden = false;
+  sbMsg.style.color = isErr ? "#fca5a5" : "#86efac";
+  sbMsg.textContent = text;
+}
+
+async function sbFetch(path, opts = {}) {
+  const url = getSbUrl(), anon = getSbAnon();
+  if (!url || !anon) throw new Error("Supabase URL/Anon 키를 먼저 저장하세요.");
+  const sess = getSbSession();
+  const headers = {
+    "apikey": anon,
+    "Content-Type": "application/json",
+    ...(sess?.access_token ? { "Authorization": `Bearer ${sess.access_token}` } : {}),
+    ...(opts.headers || {})
+  };
+  const r = await fetch(url + path, { ...opts, headers });
+  const text = await r.text();
+  let data = {};
+  try { data = text ? JSON.parse(text) : {}; } catch { data = { raw: text }; }
+  if (!r.ok) throw new Error(data?.msg || data?.error_description || data?.message || data?.error || `HTTP ${r.status}`);
+  return data;
+}
+
+async function syncSbProfile() {
+  const sess = getSbSession();
+  if (!sess?.user?.id || !sess?.access_token) return;
+  try {
+    const rows = await sbFetch(`/rest/v1/profiles?id=eq.${encodeURIComponent(sess.user.id)}&select=plan,ai_credits`, { method: "GET" });
+    const p = Array.isArray(rows) ? rows[0] : null;
+    if (p && typeof p.plan === "string") {
+      localStorage.setItem(PLAN_KEY, p.plan === "free" ? "free" : "pro");
+      sbUserBadge.textContent = `${sess.user.email} · ${p.plan.toUpperCase()} (${p.ai_credits ?? 0}크레딧)`;
+      sbUserBadge.classList.add("ok");
+      renderPresets();
+    }
+  } catch (e) {
+    console.warn("Profile sync failed:", e.message);
+  }
+}
+
+function refreshSbUi() {
+  if (!sbStatus) return;
+  const connected = !!(getSbUrl() && getSbAnon());
+  const sess = getSbSession();
+  const loggedIn = !!(sess?.access_token && sess?.user?.email);
+  sbUrlInput.value = getSbUrl();
+  sbKeyInput.value = getSbAnon();
+  sbStatus.textContent = connected ? "연결됨" : "미연결";
+  sbStatus.classList.toggle("ok", connected);
+  sbAuthBox.hidden = !connected;
+  sbLoginFields.hidden = loggedIn;
+  btnSbLogin.hidden = loggedIn;
+  btnSbSignup.hidden = loggedIn;
+  btnSbLogout.hidden = !loggedIn;
+  btnSbSaveEp.hidden = !loggedIn;
+  btnSbLoadEp.hidden = !loggedIn;
+  if (loggedIn) {
+    sbUserBadge.textContent = sess.user.email;
+    sbUserBadge.classList.add("ok");
+  } else {
+    sbUserBadge.textContent = "로그아웃됨";
+    sbUserBadge.classList.remove("ok");
+    sbEpList.innerHTML = "";
+  }
+}
+
+if (document.getElementById("btn-save-sb")) {
+  document.getElementById("btn-save-sb").onclick = () => {
+    const u = sbUrlInput.value.trim().replace(/\/+$/, "");
+    const k = sbKeyInput.value.trim();
+    if (!u || !k) return showSbMsg("Project URL과 Anon Key를 모두 입력하세요.", true);
+    if (!u.startsWith("https://")) return showSbMsg("Project URL은 https:// 로 시작해야 합니다.", true);
+    if (k.includes("service_role")) return showSbMsg("service_role 비밀 키는 입력할 수 없습니다. 공개용 Anon Key를 입력하세요.", true);
+    localStorage.setItem(SB_URL_KEY, u);
+    localStorage.setItem(SB_ANON_KEY, k);
+    refreshSbUi();
+    showSbMsg("Supabase 연결 정보를 저장했습니다. 이제 로그인/회원가입을 진행할 수 있어요.");
+    toast("Supabase 연결 저장 완료!");
+  };
+  document.getElementById("btn-clear-sb").onclick = () => {
+    localStorage.removeItem(SB_URL_KEY);
+    localStorage.removeItem(SB_ANON_KEY);
+    setSbSession(null);
+    refreshSbUi();
+    showSbMsg("Supabase 연결을 해제했습니다.");
+  };
+  btnSbSignup.onclick = async () => {
+    const email = sbEmailInput.value.trim(), password = sbPassInput.value;
+    if (!email || password.length < 6) return showSbMsg("이메일과 6자 이상 비밀번호를 입력하세요.", true);
+    try {
+      const data = await sbFetch("/auth/v1/signup", { method: "POST", body: JSON.stringify({ email, password }) });
+      if (data?.access_token) {
+        setSbSession(data);
+        refreshSbUi();
+        await syncSbProfile();
+        showSbMsg("회원가입 및 로그인 완료!");
+      } else {
+        showSbMsg("가입 요청을 보냈습니다. 이메일 인증 링크를 확인해 주세요.");
+      }
+    } catch (e) { showSbMsg(`회원가입 실패: ${e.message}`, true); }
+  };
+  btnSbLogin.onclick = async () => {
+    const email = sbEmailInput.value.trim(), password = sbPassInput.value;
+    if (!email || !password) return showSbMsg("이메일과 비밀번호를 입력하세요.", true);
+    try {
+      const data = await sbFetch("/auth/v1/token?grant_type=password", { method: "POST", body: JSON.stringify({ email, password }) });
+      setSbSession(data);
+      refreshSbUi();
+      await syncSbProfile();
+      showSbMsg("로그인 완료! 플랜 정보를 동기화했습니다.");
+      toast("로그인 완료!");
+    } catch (e) { showSbMsg(`로그인 실패: ${e.message}`, true); }
+  };
+  btnSbLogout.onclick = () => {
+    setSbSession(null);
+    localStorage.setItem(PLAN_KEY, "free");
+    refreshSbUi();
+    renderPresets();
+    showSbMsg("로그아웃했습니다.");
+  };
+  btnSbSaveEp.onclick = async () => {
+    const sess = getSbSession();
+    if (!sess?.user?.id) return showSbMsg("먼저 로그인해 주세요.", true);
+    try {
+      await sbFetch("/rest/v1/episodes", {
+        method: "POST",
+        headers: { "Prefer": "return=representation" },
+        body: JSON.stringify({ user_id: sess.user.id, title: state.title || "제목 없음", data: state })
+      });
+      showSbMsg(`"${state.title || "제목 없음"}" 을(를) 클라우드에 저장했습니다.`);
+      toast("클라우드 저장 완료!");
+    } catch (e) { showSbMsg(`클라우드 저장 실패: ${e.message}`, true); }
+  };
+  btnSbLoadEp.onclick = async () => {
+    try {
+      const rows = await sbFetch("/rest/v1/episodes?select=id,title,data,updated_at&order=updated_at.desc&limit=10", { method: "GET" });
+      if (!Array.isArray(rows) || !rows.length) {
+        sbEpList.innerHTML = `<div class="settings-desc" style="margin:0">저장된 클라우드 에피소드가 아직 없습니다.</div>`;
+        return;
+      }
+      sbEpList.innerHTML = rows.map(r => `
+        <button class="preset-btn" type="button" data-cloud-id="${esc(r.id)}">
+          <strong>${esc(r.title || "제목 없음")}</strong>
+          <small>${esc(String(r.updated_at || "").slice(0, 10))}</small>
+        </button>
+      `).join("");
+      sbEpList.querySelectorAll("[data-cloud-id]").forEach(btn => {
+        btn.onclick = () => {
+          const hit = rows.find(x => x.id === btn.dataset.cloudId);
+          if (!hit?.data) return;
+          loadEpisode(hit.data);
+          toast(`클라우드에서 "${hit.title}" 을(를) 불러왔어요!`);
+        };
+      });
+      showSbMsg(`클라우드 에피소드 ${rows.length}개를 불러왔습니다.`);
+    } catch (e) { showSbMsg(`목록 불러오기 실패: ${e.message}`, true); }
+  };
+  refreshSbUi();
+  syncSbProfile();
+}
+
 document.addEventListener("visibilitychange", () => {
   if (exporting && document.hidden) toast("탭을 벗어나면 녹화가 끊길 수 있어요. 화면을 켜 둬 주세요.", 4000);
 });
