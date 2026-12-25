@@ -49,3 +49,14 @@
 - 템플릿 7종 영어 버전(`PRESETS_EN`)과 영어 샘플 에피소드 제공. 영어 모드에서 템플릿을 누르면 영어 문구로 불러옴. 이미 편집 중인 에피소드 내용은 언어 전환 시 바꾸지 않음.
 - 요금제 영어 모드 달러 표기: Free $0, Pro $9.99/월, Team $34.99/월 (한국어: ₩0 / ₩14,900 / ₩49,000).
 - 프롬프트 복사도 언어별 문구, 날짜 표기 로케일 전환, html lang·meta description 전환.
+
+## Paddle 결제 연결 (해외 판매)
+- Paddle.js v2 CDN 로드, `BILLING_CONFIG.paddleClientToken`(빈 값) + Pro/Team 가격 ID 등록.
+  토큰이 없으면 요금제 버튼은 대기열 신청으로 폴백, 토큰을 넣으면 "Paddle로 구독하기"로 바뀌어
+  로그인 계정 이메일·user_id(customData)와 함께 체크아웃이 열림. 비로그인은 로그인 모달 안내.
+- `backend/paddle-webhook/index.ts`: Paddle-Signature HMAC 검증 후
+  subscription.created/activated/updated/canceled + transaction.completed에서
+  profiles.plan/plan_expires_at/ai_credits(Pro 50, Team 250) 업데이트.
+- `backend/README.md`: Paddle 클라이언트 토큰 발급, 도메인 승인, 웹훅 등록, 시크릿 단계 추가.
+- jsdom 테스트 13개 통과(폴백/버튼 전환/비로그인 모달/체크아웃 priceId·customData), 웹훅 TS 검사 통과.
+- 남은 것: 클라이언트 토큰 입력, Paddle 도메인 승인, 웹훅 등록+시크릿, Edge Function 배포.

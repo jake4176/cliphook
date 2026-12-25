@@ -40,7 +40,13 @@ const I18N = {
     pro_f3: "브랜드 로고 · 폰트 프리셋 저장", pro_f4: "무제한 에피소드 클라우드 보관",
     team_f1: "고객사별 브랜드 키트 무제한", team_f2: "팀 공유 · 승인 워크플로", team_f3: "API · 자동 배치 렌더링",
     back_editor: "편집기로 돌아가기", join_waitlist: "대기열 신청", contact_us: "문의하기",
+    subscribe_paddle: "Paddle로 구독하기",
     pricing_note: "Pro·Team은 준비 중이에요. 지금은 결제 기능이 없고, 대기열 신청만 받고 있습니다.",
+    pricing_note_paddle: "해외 결제는 Paddle로 안전하게 처리돼요. 로그인한 계정에 플랜과 AI 크레딧이 반영됩니다.",
+    paddle_login_needed: "결제 전에 먼저 로그인해 주세요. 로그인한 계정에 플랜이 반영돼요.",
+    paddle_not_ready: "Paddle 결제 연결이 아직 준비 중이에요. 대기열에 신청해 주세요.",
+    paddle_failed: "결제창을 열지 못했어요. 잠시 후 다시 시도해 주세요.",
+    paddle_done: "결제가 완료됐어요. 플랜 반영까지 잠시 걸릴 수 있어요.",
     wl_title: "얼리버드 대기열 신청", wl_contact_ph: "이메일 또는 연락처 (필수)", wl_topic_ph: "채널 주제 (예: 조명/패션/카페)",
     wl_consent: "입력한 연락처는 ClipHook 얼리버드 대기열 안내에만 사용되고, 다른 곳에 공유하지 않아요. 원하시면 언제든 수신을 해지할 수 있습니다. (필수)",
     wl_submit: "대기열 신청하기",
@@ -188,7 +194,13 @@ const I18N = {
     pro_f3: "Save brand logo · font presets", pro_f4: "Unlimited cloud episode storage",
     team_f1: "Unlimited brand kits per client", team_f2: "Team sharing · approval workflow", team_f3: "API · automated batch rendering",
     back_editor: "Back to editor", join_waitlist: "Join waitlist", contact_us: "Contact us",
+    subscribe_paddle: "Subscribe with Paddle",
     pricing_note: "Pro and Team are coming soon. Payments aren't open yet — join the waitlist for now.",
+    pricing_note_paddle: "International payments are processed securely by Paddle. Your plan and AI credits are applied to your signed-in account.",
+    paddle_login_needed: "Please log in before checkout so your plan is applied to your account.",
+    paddle_not_ready: "Paddle checkout isn't ready yet. Please join the waitlist.",
+    paddle_failed: "Couldn't open checkout. Please try again shortly.",
+    paddle_done: "Payment complete. Your plan may take a moment to activate.",
     wl_title: "Join the early-bird waitlist", wl_contact_ph: "Email or contact (required)", wl_topic_ph: "Channel topic (e.g. lighting/fashion/café)",
     wl_consent: "Your contact info is used only for ClipHook early-bird waitlist updates and is never shared. You can unsubscribe at any time. (required)",
     wl_submit: "Join the waitlist",
@@ -437,6 +449,7 @@ function applyI18n() {
     b.classList.toggle("active", b.dataset.langBtn === lang);
     b.setAttribute("aria-pressed", String(b.dataset.langBtn === lang));
   });
+  if (typeof refreshBillingUI === "function") refreshBillingUI();
   const bgmLabel = document.getElementById("bgm-label");
   if (bgmLabel && bgmLabel.textContent.trim().startsWith("+")) bgmLabel.textContent = t("bgm_upload");
 }
@@ -479,6 +492,79 @@ document.querySelectorAll("[data-lang-btn]").forEach(b => {
 
 
 const WAITLIST_ENDPOINT = "https://formspree.io/f/maejanka";
+/* ---------- 결제 설정 (Paddle 해외 / 토스 국내) ----------
+   paddleClientToken: Paddle 대시보드 > Developer tools > Authentication의
+   클라이언트 토큰(live_... 공개 값)을 넣으면 체크아웃이 열립니다.
+   비어 있으면 결제 버튼은 대기열 신청으로 폴백합니다. */
+const BILLING_CONFIG = {
+  paddleClientToken: "live_c64b7b39d6c66087c0410aa1fad",
+  paddleEnvironment: "production", // 테스트 시 "sandbox"
+  paddlePrices: {
+    Pro: "pri_01mapjb5726nj07hjx0j9mt0rx",   // $9.99/월
+    Team: "pri_01mapjg9awthr1tkdjy2j46hb2"   // $34.99/월
+  },
+  paddleProducts: {
+    Pro: "pro_01mapj7kvw4d41mew4mncnjxd7",
+    Team: "pro_01mapjdrpt20eva1fc26ckb38x"
+  },
+  tossClientKey: "" // 국내 결제용 공개 클라이언트 키 (test_ck_/live_ck_)
+};
+let paddleInitialized = false;
+function paddleReady() {
+  return Boolean(BILLING_CONFIG.paddleClientToken && window.Paddle && window.Paddle.Checkout);
+}
+function initPaddle() {
+  if (!paddleReady()) return false;
+  if (paddleInitialized) return true;
+  try {
+    if (BILLING_CONFIG.paddleEnvironment === "sandbox" && window.Paddle.Environment) {
+      window.Paddle.Environment.set("sandbox");
+    }
+    window.Paddle.Initialize({
+      token: BILLING_CONFIG.paddleClientToken,
+      eventCallback: (ev) => {
+        if (ev && ev.name === "checkout.completed") toast(t("paddle_done"), 5000);
+      }
+    });
+    paddleInitialized = true;
+    return true;
+  } catch { return false; }
+}
+function refreshBillingUI() {
+  const ready = paddleReady();
+  document.querySelectorAll('[data-plan="Pro"], [data-plan="Team"]').forEach(btn => {
+    btn.textContent = ready ? t("subscribe_paddle") : t("join_waitlist");
+  });
+  const note = document.querySelector(".p-note");
+  if (note) note.textContent = ready ? t("pricing_note_paddle") : t("pricing_note");
+}
+/* 토큰이 있으면 Paddle 체크아웃을 열고 true, 없으면 false(대기열 폴백).
+   플랜 반영을 위해 로그인 계정의 user_id를 customData로 넘깁니다. */
+function openPaddleCheckout(plan) {
+  const priceId = BILLING_CONFIG.paddlePrices[plan];
+  if (!priceId || !initPaddle()) return false;
+  if (!currentUser) {
+    toast(t("paddle_login_needed"), 4000);
+    const modal = document.getElementById("auth-modal");
+    if (modal) modal.hidden = false;
+    return true;
+  }
+  try {
+    window.Paddle.Checkout.open({
+      items: [{ priceId, quantity: 1 }],
+      customer: currentUser.email ? { email: currentUser.email } : undefined,
+      customData: { user_id: currentUser.id, plan: plan.toLowerCase() },
+      settings: {
+        displayMode: "overlay",
+        locale: lang === "ko" ? "ko" : "en",
+        successUrl: window.location.href
+      }
+    });
+  } catch {
+    toast(t("paddle_failed"), 4000);
+  }
+  return true;
+}
 const GEMINI_KEY_STORAGE = "cliphook_gemini_api_key";
 const GEMINI_MODEL_STORAGE = "cliphook_gemini_model";
 const DEFAULT_GEMINI_MODEL = "gemini-nano-banana-3";
@@ -1926,6 +2012,8 @@ async function exportVideo() {
 document.querySelectorAll("[data-plan]").forEach(btn => {
   btn.onclick = () => {
     if (btn.dataset.plan === "Free") { document.querySelector('[data-view="studio"]').click(); return; }
+    if (openPaddleCheckout(btn.dataset.plan)) return;
+    toast(t("paddle_not_ready"), 3500);
     document.getElementById("wl-plan").value = btn.dataset.plan;
     document.getElementById("wl-box").scrollIntoView({ behavior: "smooth" });
     document.getElementById("wl-contact").focus();
