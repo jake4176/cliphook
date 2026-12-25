@@ -442,8 +442,27 @@ function applyI18n() {
 }
 function setLang(next) {
   if (next !== "ko" && next !== "en") return;
+  const prevLang = lang;
   lang = next;
   localStorage.setItem(LANG_STORAGE, lang);
+
+  // If currently showing an unmodified built-in preset, switch its text to the selected language too
+  const basePreset = typeof PRESETS !== "undefined" ? PRESETS.find(p => p.id === state.id) : null;
+  if (basePreset && prevLang !== lang) {
+    const prevTitle = prevLang === "en" && PRESETS_EN[basePreset.id] ? PRESETS_EN[basePreset.id].title : basePreset.title;
+    if (state.title === prevTitle) {
+      const target = localizedPreset(basePreset);
+      state.title = target.title;
+      state.scenes = state.scenes.map((s, i) => {
+        const ts = target.scenes[i];
+        return ts ? { ...s, tag: ts.tag, kicker: ts.kicker, headline: ts.headline, sub: ts.sub, caption: ts.caption, sec: ts.sec } : s;
+      });
+      if (chInput) chInput.value = state.channel;
+      if (epInput) epInput.value = state.title;
+      applyScene(idx, true);
+    }
+  }
+
   applyI18n();
   renderPresets();
   renderEditors();
