@@ -95,18 +95,72 @@ const getOverlayAlpha = () => {
   const v = Number(state.overlay);
   return (Number.isFinite(v) ? Math.max(0, Math.min(90, v)) : 45) / 100;
 };
-function applyOverlayStyle(hasPhoto) {
-  const a = getOverlayAlpha();
-  // On Minimal White without a photo, keep background bright & crisp
-  if (state.theme === "theme-minimal-white" && !hasPhoto) {
-    phone.style.setProperty("--p-scrim-alpha", "0");
-    phone.classList.remove("photo-light-override");
-  } else if (state.theme === "theme-minimal-white" && hasPhoto) {
-    phone.style.setProperty("--p-scrim-alpha", String(a));
-    phone.classList.toggle("photo-light-override", a >= 0.35);
+const getSceneOverlayPct = (s) => {
+  if (s && Number.isFinite(Number(s.overlay))) return Math.max(0, Math.min(90, Number(s.overlay)));
+  return Number.isFinite(Number(state.overlay)) ? Math.max(0, Math.min(90, Number(state.overlay))) : 45;
+};
+const lumaCache = new Map();
+function measureImageLuma(src) {
+  if (!src) return Promise.resolve(null);
+  if (lumaCache.has(src)) return Promise.resolve(lumaCache.get(src));
+  return new Promise((resolve) => {
+    const im = new Image();
+    im.crossOrigin = "anonymous";
+    im.onload = () => {
+      try {
+        const cw = 32, ch = 56;
+        const c = document.createElement("canvas");
+        c.width = cw; c.height = ch;
+        const g = c.getContext("2d");
+        g.drawImage(im, 0, 0, cw, ch);
+        const d = g.getImageData(0, Math.floor(ch * 0.25), cw, Math.floor(ch * 0.52)).data;
+        let sum = 0, n = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          sum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+          n++;
+        }
+        const luma = n ? sum / n : 120;
+        lumaCache.set(src, luma);
+        resolve(luma);
+      } catch {
+        resolve(null);
+      }
+    };
+    im.onerror = () => resolve(null);
+    im.src = src;
+  });
+}
+function applyContrastMode(hasPhoto, rawLuma, alpha) {
+  // Effective brightness after applying dark rgba(0,0,0,alpha) scrim
+  const baseLuma = hasPhoto
+    ? (rawLuma ?? 120)
+    : (state.theme === "theme-minimal-white" ? 240 : 40);
+  const effLuma = baseLuma * (1 - alpha);
+  const isLight = effLuma > 145;
+  phone.classList.toggle("auto-light-bg", isLight);
+  phone.classList.toggle("auto-dark-bg", !isLight);
+}
+function applyOverlayStyle(hasPhoto, sceneObj = null) {
+  const s = sceneObj || state.scenes[idx];
+  const a = getSceneOverlayPct(s) / 100;
+  const effAlpha = (state.theme === "theme-minimal-white" && !hasPhoto)
+    ? 0
+    : (hasPhoto ? a : Math.min(a, 0.35));
+  phone.style.setProperty("--p-scrim-alpha", String(effAlpha));
+  phone.classList.remove("photo-light-override");
+  if (!hasPhoto) {
+    applyContrastMode(false, null, effAlpha);
+    return;
+  }
+  const src = bgSrcForScene(s);
+  if (lumaCache.has(src)) {
+    applyContrastMode(true, lumaCache.get(src), effAlpha);
   } else {
-    phone.style.setProperty("--p-scrim-alpha", hasPhoto ? String(a) : String(Math.min(a, 0.35)));
-    phone.classList.remove("photo-light-override");
+    measureImageLuma(src).then((luma) => {
+      if (bgSrcForScene(state.scenes[idx]) === src) {
+        applyContrastMode(true, luma, effAlpha);
+      }
+    });
   }
 }
 
@@ -239,6 +293,8 @@ function renderEditors() {
         </div>`;
     }
     const scPct = Math.round((Math.max(1, Math.min(2.5, Number(s.bgScale) || 1))) * 100);
+    const ovPct = getSceneOverlayPct(s);
+    const hasOvOverride = Number.isFinite(Number(s.overlay));
     return `
       <div class="scene-box open">
         <button class="scene-box-head" type="button" data-jump="${i}" aria-expanded="true">
@@ -266,7 +322,23 @@ function renderEditors() {
             <label class="ghost-btn file-btn">사진 업로드
               <input type="file" accept="image/*" data-upload-scene="${i}" hidden />
             </label>
-            ${s.bgImage ? `<button class="ghost-btn" type="button" data-clear-bg="${i}">배경 제거</button>` : ""}
+            <div class="bg-adjust-box">
+            <div class="bg-adjust-row">
+              <span>이 씬 오버레이 강도</span>
+              <input type="range" min="0" max="90" step="5" value="${ovPct}" data-overlay-scene="${i}" />
+              <span id="scene-ov-val">${ovPct}%</span>
+            </div>
+            ${hasOvOverride ? `<div class="bg-adjust-row"><span class="bg-drag-hint">씬별 개별 설정 중</span><button class="ghost-btn" type="button" data-reset-ov="${i}" style="padding:2px 8px;font-size:11px">전체 값으로</button></div>` : ""}
+          </div>
+          ${s.bgImage ? `<button class="ghost-btn" type="button" data-clear-bg="${i}">배경 제거</button>` : ""}
+          </div>
+          <div class="bg-adjust-box">
+            <div class="bg-adjust-row">
+              <span>이 씬 오버레이 강도</span>
+              <input type="range" min="0" max="90" step="5" value="${ovPct}" data-overlay-scene="${i}" />
+              <span id="scene-ov-val">${ovPct}%</span>
+            </div>
+            ${hasOvOverride ? `<div class="bg-adjust-row"><span class="bg-drag-hint">씬별 개별 설정 중</span><button class="ghost-btn" type="button" data-reset-ov="${i}" style="padding:2px 8px;font-size:11px">전체 값으로</button></div>` : ""}
           </div>
           ${s.bgImage ? `
             <div class="bg-adjust-box">
@@ -320,6 +392,24 @@ function renderEditors() {
       };
       reader.readAsDataURL(f);
       ev.target.value = "";
+    };
+  });
+  sceneList.querySelectorAll("[data-overlay-scene]").forEach(inp => {
+    inp.oninput = () => {
+      const i = Number(inp.dataset.overlayScene);
+      const v = Math.max(0, Math.min(90, Number(inp.value) || 0));
+      state.scenes[i].overlay = v;
+      const lbl = document.getElementById("scene-ov-val");
+      if (lbl) lbl.textContent = `${v}%`;
+      if (i === idx) applyOverlayStyle(!!bgSrcForScene(state.scenes[i]), state.scenes[i]);
+    };
+  });
+  sceneList.querySelectorAll("[data-reset-ov]").forEach(btn => {
+    btn.onclick = () => {
+      const i = Number(btn.dataset.resetOv);
+      delete state.scenes[i].overlay;
+      if (i === idx) applyOverlayStyle(!!bgSrcForScene(state.scenes[i]), state.scenes[i]);
+      renderEditors();
     };
   });
   sceneList.querySelectorAll("[data-scale-scene]").forEach(inp => {
@@ -520,7 +610,8 @@ function loadEpisode(raw) {
     ...(s.bgSource === "ai" || s.bgSource === "upload" ? { bgSource: s.bgSource } : {}),
     ...(Number.isFinite(Number(s.bgX)) ? { bgX: Number(s.bgX) } : {}),
     ...(Number.isFinite(Number(s.bgY)) ? { bgY: Number(s.bgY) } : {}),
-    ...(Number.isFinite(Number(s.bgScale)) ? { bgScale: Number(s.bgScale) } : {})
+    ...(Number.isFinite(Number(s.bgScale)) ? { bgScale: Number(s.bgScale) } : {}),
+    ...(Number.isFinite(Number(s.overlay)) ? { overlay: Math.max(0, Math.min(90, Number(s.overlay))) } : {})
   }));
   const theme = normalizeTheme(raw.theme || state.theme);
   const bg = typeof raw.bg === "string" ? raw.bg : "";
@@ -693,7 +784,8 @@ function drawRich(ctx, text, x, y, maxWidth, lineHeight, align, style) {
         const pad = style.hlPad || 0;
         ctx.fillStyle = style.hlBg;
         ctx.fillRect(cx - pad, curY - style.size * 0.88, uw + pad * 2, style.size * 1.08);
-        ctx.fillStyle = style.hlColor;
+        // Red/colored highlight box text is always white
+        ctx.fillStyle = style.hlBg.toLowerCase() === "#ff4d4f" ? "#ffffff" : style.hlColor;
       } else {
         ctx.fillStyle = u.hl ? style.hlColor : style.color;
       }
@@ -931,11 +1023,12 @@ async function exportVideo() {
       ctx.drawImage(img, (W - dw) / 2 + offX, (H - dh) / 2 + offY, dw, dh);
     }
 
-    // Dynamic overlay scrim matching slider
+    // Dynamic overlay scrim matching per-scene slider (or global default)
     const hasPhotoNow = !!(img && img.naturalWidth > 0);
+    const sceneOv = getSceneOverlayPct(sc) / 100;
     const scrimAlpha = state.theme === "theme-minimal-white" && !hasPhotoNow
       ? 0
-      : (hasPhotoNow ? getOverlayAlpha() : Math.min(getOverlayAlpha(), 0.35));
+      : (hasPhotoNow ? sceneOv : Math.min(sceneOv, 0.35));
     ctx.fillStyle = `rgba(0,0,0,${scrimAlpha})`;
     ctx.fillRect(0, 0, W, H);
 
