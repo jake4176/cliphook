@@ -400,6 +400,34 @@ input:focus { border-color: var(--line-hi); }
 }
 .consent input { margin-top: 3px; width: 16px; height: 16px; flex: none; accent-color: #fff; }
 
+/* Scene background source badge, upload & pan/zoom */
+.bg-source-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11.5px; color: var(--ink-2);
+}
+.bg-src-badge {
+  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: #0c0c0e; border: 1px solid var(--line-hi); color: var(--ink-2);
+}
+.bg-src-badge.upload { color: #93c5fd; border-color: rgba(147,197,253,0.45); }
+.bg-src-badge.ai { color: #fde68a; border-color: rgba(253,230,138,0.45); }
+.bg-adjust-box {
+  background: rgba(0,0,0,0.28); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.bg-adjust-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11.5px; color: var(--ink-2);
+}
+.bg-adjust-row input[type="range"] { flex: 1; accent-color: #fff; }
+.bg-drag-hint { font-size: 11px; color: var(--ink-3); }
+.phone.has-custom-scene-bg { cursor: grab; touch-action: none; }
+.phone.has-custom-scene-bg.dragging { cursor: grabbing; }
+.phone.has-custom-scene-bg .p-head,
+.phone.has-custom-scene-bg .p-center,
+.phone.has-custom-scene-bg .p-foot { pointer-events: none; }
+
 /* Scene AI image generation */
 .scene-ai-box {
   margin-top: 4px; padding-top: 10px;

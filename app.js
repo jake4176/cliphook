@@ -164,6 +164,21 @@ function renderPresets() {
   });
 }
 
+function applySceneBgTransform(s) {
+  const hasSceneBg = !!(s && s.bgImage);
+  phone.classList.toggle("has-custom-scene-bg", hasSceneBg);
+  if (hasSceneBg) {
+    const sx = Number(s.bgX) || 0;
+    const sy = Number(s.bgY) || 0;
+    const sc = Math.max(1, Math.min(2.5, Number(s.bgScale) || 1));
+    bgPhoto.style.transition = "none";
+    bgPhoto.style.transform = `translate(${sx}%, ${sy}%) scale(${sc})`;
+  } else {
+    bgPhoto.style.transition = "";
+    bgPhoto.style.transform = "";
+  }
+}
+
 function renderEditors() {
   totalTimeEl.textContent = `${Math.round(totalMs() / 1000)}s`;
 
@@ -174,16 +189,19 @@ function renderEditors() {
 
   // 지금 편집 중인 씬만 펼치고, 나머지는 한 줄로 접어요.
   sceneList.innerHTML = state.scenes.map((s, i) => {
+    const srcLabel = s.bgImage ? (s.bgSource === "ai" ? "AI 생성" : "업로드 사진") : (customBg ? "전체 업로드" : "기본 테마");
+    const srcCls = s.bgImage ? (s.bgSource === "ai" ? "ai" : "upload") : "";
     if (i !== idx) {
-      const peek = esc(String(s.headline || "").replace(/\n/g, " ").replace(/\*/g, "").slice(0, 22));
+      const peek = esc(String(s.headline || "").replace(/\n/g, " ").replace(/\*/g, "").slice(0, 20));
       return `
         <div class="scene-box">
           <button class="scene-box-head" type="button" data-jump="${i}" aria-expanded="false">
             <span>SCENE ${s.tag}</span>
-            <span class="sb-peek">${s.sec}초 · ${peek}</span>
+            <span class="sb-peek">${srcLabel} · ${s.sec}초 · ${peek}</span>
           </button>
         </div>`;
     }
+    const scPct = Math.round((Math.max(1, Math.min(2.5, Number(s.bgScale) || 1))) * 100);
     return `
       <div class="scene-box open">
         <button class="scene-box-head" type="button" data-jump="${i}" aria-expanded="true">
@@ -203,14 +221,36 @@ function renderEditors() {
           <input type="text" value="${esc(s.caption)}" data-f="caption" data-i="${i}" placeholder="하단 자막" />
         </label>
         <div class="scene-ai-box">
+          <div class="bg-source-row">
+            <span>현재 씬 배경</span>
+            <span class="bg-src-badge ${srcCls}">${srcLabel}</span>
+          </div>
+          <div class="scene-ai-actions">
+            <label class="ghost-btn file-btn">사진 업로드
+              <input type="file" accept="image/*" data-upload-scene="${i}" hidden />
+            </label>
+            ${s.bgImage ? `<button class="ghost-btn" type="button" data-clear-bg="${i}">배경 제거</button>` : ""}
+          </div>
+          ${s.bgImage ? `
+            <div class="bg-adjust-box">
+              <div class="bg-adjust-row">
+                <span>확대/축소</span>
+                <input type="range" min="100" max="250" step="5" value="${scPct}" data-scale-scene="${i}" />
+                <span id="bg-scale-val">${scPct}%</span>
+              </div>
+              <div class="bg-adjust-row">
+                <span class="bg-drag-hint">미리보기 화면을 드래그해 위치 조정</span>
+                <button class="ghost-btn" type="button" data-reset-pos="${i}" style="padding:3px 8px;font-size:11px">위치 초기화</button>
+              </div>
+            </div>
+          ` : ""}
           <label class="field">AI 배경 프롬프트 (9:16)
             <textarea rows="2" data-f="imgPrompt" data-i="${i}" placeholder="이미지 생성 프롬프트">${esc(s.imgPrompt || defaultScenePrompt(s))}</textarea>
           </label>
           <div class="scene-ai-actions">
             <button class="solid-btn btn-ai-gen" type="button" data-gen="${i}" ${sceneGenState[i]?.loading ? "disabled" : ""}>
-              ${sceneGenState[i]?.loading ? '<span class="spinner"></span> 생성 중...' : (s.bgImage ? "다시 생성" : "이미지 생성")}
+              ${sceneGenState[i]?.loading ? '<span class="spinner"></span> 생성 중...' : (s.bgSource === "ai" && s.bgImage ? "다시 생성" : "AI 이미지 생성")}
             </button>
-            ${s.bgImage ? `<button class="ghost-btn" type="button" data-clear-bg="${i}">기본 배경으로</button>` : ""}
           </div>
           ${sceneGenState[i]?.loading ? '<div class="scene-ai-status">Gemini로 9:16 배경 이미지를 생성하고 있어요...</div>' : ""}
           ${sceneGenState[i]?.err ? `<div class="scene-ai-err">${esc(sceneGenState[i].err)}</div>` : ""}
@@ -224,18 +264,63 @@ function renderEditors() {
   sceneList.querySelectorAll("[data-gen]").forEach(btn => {
     btn.onclick = () => generateSceneImage(Number(btn.dataset.gen));
   });
+  sceneList.querySelectorAll("[data-upload-scene]").forEach(inp => {
+    inp.onchange = (ev) => {
+      const f = ev.target.files?.[0];
+      const i = Number(inp.dataset.uploadScene);
+      if (!f || !state.scenes[i]) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.scenes[i].bgImage = reader.result;
+        state.scenes[i].bgSource = "upload";
+        state.scenes[i].bgX = 0;
+        state.scenes[i].bgY = 0;
+        state.scenes[i].bgScale = 1;
+        delete sceneGenState[i];
+        applyScene(i, true);
+        renderEditors();
+        toast(`씬 ${state.scenes[i].tag}에 내 사진을 넣었어요. 미리보기를 드래그해 위치를 조절하세요.`);
+      };
+      reader.readAsDataURL(f);
+      ev.target.value = "";
+    };
+  });
+  sceneList.querySelectorAll("[data-scale-scene]").forEach(inp => {
+    inp.oninput = () => {
+      const i = Number(inp.dataset.scaleScene);
+      const v = Math.max(100, Math.min(250, Number(inp.value) || 100));
+      state.scenes[i].bgScale = v / 100;
+      const lbl = document.getElementById("bg-scale-val");
+      if (lbl) lbl.textContent = `${v}%`;
+      if (i === idx) applySceneBgTransform(state.scenes[i]);
+    };
+  });
+  sceneList.querySelectorAll("[data-reset-pos]").forEach(btn => {
+    btn.onclick = () => {
+      const i = Number(btn.dataset.resetPos);
+      state.scenes[i].bgX = 0;
+      state.scenes[i].bgY = 0;
+      state.scenes[i].bgScale = 1;
+      applySceneBgTransform(state.scenes[i]);
+      renderEditors();
+    };
+  });
   sceneList.querySelectorAll("[data-clear-bg]").forEach(btn => {
     btn.onclick = () => {
       const i = Number(btn.dataset.clearBg);
       delete state.scenes[i].bgImage;
+      delete state.scenes[i].bgSource;
+      delete state.scenes[i].bgX;
+      delete state.scenes[i].bgY;
+      delete state.scenes[i].bgScale;
       delete sceneGenState[i];
       applyScene(i, true);
       renderEditors();
-      toast("이 씬의 배경을 기본 배경으로 되돌렸어요.");
+      toast("이 씬의 배경을 제거했어요.");
     };
   });
 
-  sceneList.querySelectorAll("input, textarea").forEach(inp => {
+  sceneList.querySelectorAll("input[data-f], textarea[data-f]").forEach(inp => {
     inp.oninput = () => {
       const i = Number(inp.dataset.i);
       const f = inp.dataset.f;
@@ -257,6 +342,7 @@ function applyScene(i, instant = false) {
   wmEl.textContent = state.channel;
   const targetBg = bgSrcForScene(s);
   if (bgPhoto.getAttribute("src") !== targetBg) bgPhoto.src = targetBg;
+  applySceneBgTransform(s);
   const update = () => {
     tagEl.textContent = s.tag;
     kickerEl.textContent = s.kicker;
@@ -288,6 +374,40 @@ document.querySelectorAll(".tchip").forEach(b => b.onclick = () => {
   customBg = false;
   setTheme(b.dataset.theme, b.dataset.bg);
 });
+// Drag-to-pan per-scene background directly on the 9:16 preview
+let dragCtx = null;
+phone.addEventListener("pointerdown", (ev) => {
+  const s = state.scenes[idx];
+  if (!s || !s.bgImage) return;
+  dragCtx = {
+    startX: ev.clientX,
+    startY: ev.clientY,
+    origX: Number(s.bgX) || 0,
+    origY: Number(s.bgY) || 0,
+    w: phone.clientWidth || 340,
+    h: phone.clientHeight || 604
+  };
+  phone.classList.add("dragging");
+  phone.setPointerCapture?.(ev.pointerId);
+});
+phone.addEventListener("pointermove", (ev) => {
+  if (!dragCtx) return;
+  const s = state.scenes[idx];
+  if (!s) return;
+  const dx = ((ev.clientX - dragCtx.startX) / dragCtx.w) * 100;
+  const dy = ((ev.clientY - dragCtx.startY) / dragCtx.h) * 100;
+  s.bgX = Math.max(-50, Math.min(50, dragCtx.origX + dx));
+  s.bgY = Math.max(-50, Math.min(50, dragCtx.origY + dy));
+  applySceneBgTransform(s);
+});
+const endDrag = () => {
+  if (!dragCtx) return;
+  dragCtx = null;
+  phone.classList.remove("dragging");
+};
+phone.addEventListener("pointerup", endDrag);
+phone.addEventListener("pointercancel", endDrag);
+
 document.getElementById("bg-upload").addEventListener("change", (ev) => {
   const f = ev.target.files?.[0];
   if (!f) return;
@@ -295,8 +415,9 @@ document.getElementById("bg-upload").addEventListener("change", (ev) => {
   reader.onload = () => {
     customBg = true;
     uploadedBgSrc = reader.result;
-    bgPhoto.src = reader.result;
-    toast("배경 사진을 바꿨어요.");
+    if (!state.scenes[idx]?.bgImage) bgPhoto.src = reader.result;
+    renderEditors();
+    toast("전체 기본 배경 사진을 바꿨어요. (개별 씬 사진이 없는 씬에 적용됩니다)");
   };
   reader.readAsDataURL(f);
 });
@@ -342,7 +463,11 @@ function loadEpisode(raw) {
     caption: String(s.caption ?? "").slice(0, 160),
     sec: Math.min(20, Math.max(2, Number(s.sec) || 5)),
     ...(typeof s.imgPrompt === "string" && s.imgPrompt.trim() ? { imgPrompt: s.imgPrompt } : {}),
-    ...(typeof s.bgImage === "string" && s.bgImage.trim() ? { bgImage: s.bgImage } : {})
+    ...(typeof s.bgImage === "string" && s.bgImage.trim() ? { bgImage: s.bgImage } : {}),
+    ...(s.bgSource === "ai" || s.bgSource === "upload" ? { bgSource: s.bgSource } : {}),
+    ...(Number.isFinite(Number(s.bgX)) ? { bgX: Number(s.bgX) } : {}),
+    ...(Number.isFinite(Number(s.bgY)) ? { bgY: Number(s.bgY) } : {}),
+    ...(Number.isFinite(Number(s.bgScale)) ? { bgScale: Number(s.bgScale) } : {})
   }));
   const theme = THEMES.includes(raw.theme) ? raw.theme : state.theme;
   const bg = BGS.includes(raw.bg) ? raw.bg : (BG_BY_THEME[theme] || state.bg);
@@ -572,6 +697,10 @@ async function generateSceneImage(i) {
     }
     const mime = imgPart.inlineData.mimeType || "image/png";
     s.bgImage = `data:${mime};base64,${imgPart.inlineData.data}`;
+    s.bgSource = "ai";
+    s.bgX = 0;
+    s.bgY = 0;
+    s.bgScale = 1;
     s.imgPrompt = prompt;
     sceneGenState[i] = { loading: false, err: "" };
     if (i === idx) applyScene(i, true);
@@ -711,13 +840,18 @@ async function exportVideo() {
     ctx.fillStyle = "#111";
     ctx.fillRect(0, 0, W, H);
     if (img.naturalWidth > 0) {
-      const zoom = 1.03 + Math.min(localT / 8, 1) * 0.08;
+      const hasCustom = !!sc.bgImage;
+      const zoom = hasCustom
+        ? Math.max(1, Math.min(2.5, Number(sc.bgScale) || 1))
+        : (1.03 + Math.min(localT / 8, 1) * 0.08);
+      const offX = hasCustom ? ((Number(sc.bgX) || 0) / 100) * W : 0;
+      const offY = hasCustom ? ((Number(sc.bgY) || 0) / 100) * H : 0;
       const ir = img.naturalWidth / img.naturalHeight;
       const cr = W / H;
       let dw, dh;
       if (ir > cr) { dh = H * zoom; dw = dh * ir; }
       else { dw = W * zoom; dh = dw / ir; }
-      ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      ctx.drawImage(img, (W - dw) / 2 + offX, (H - dh) / 2 + offY, dw, dh);
     }
 
     // Editorial scrim (미리보기와 같은 값)
