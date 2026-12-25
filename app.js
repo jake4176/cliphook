@@ -217,6 +217,189 @@ document.getElementById("btn-copy-prompt").onclick = async () => {
   catch { toast("Clipboard blocked."); }
 };
 
+// 1-Click 1080x1920 WebM Video Export (client-side Canvas + MediaRecorder)
+function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, align) {
+  ctx.textAlign = align;
+  const paragraphs = String(text).split("\n");
+  let curY = y;
+  for (const para of paragraphs) {
+    const words = para.split(" ");
+    let line = "";
+    for (const w of words) {
+      const test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        ctx.fillText(line, x, curY);
+        line = w;
+        curY += lineHeight;
+      } else {
+        line = test;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+    }
+  }
+  return curY;
+}
+
+let exporting = false;
+async function exportVideo() {
+  if (exporting) return;
+  if (typeof MediaRecorder === "undefined") {
+    toast("이 브라우저는 영상 내보내기를 지원하지 않습니다.");
+    return;
+  }
+  exporting = true;
+  const btn1 = document.getElementById("btn-export-video");
+  const btn2 = document.getElementById("btn-export-video-2");
+  const orig1 = btn1.textContent, orig2 = btn2.textContent;
+
+  const W = 1080, H = 1920;
+  const canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  // Ensure backdrop image is ready
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  await new Promise((resolve) => {
+    img.onload = resolve;
+    img.onerror = resolve;
+    img.src = bgPhoto.currentSrc || bgPhoto.src;
+  });
+
+  const cs = getComputedStyle(phone);
+  const accent = cs.getPropertyValue("--p-accent").trim() || "#ffffff";
+  const fontFam = cs.getPropertyValue("--p-font").trim() || "Pretendard, sans-serif";
+  const isCenter = cs.getPropertyValue("--p-align").trim() === "center";
+
+  const mime = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find(m => MediaRecorder.isTypeSupported(m)) || "";
+  const stream = canvas.captureStream(30);
+  const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6_000_000 } : undefined);
+  const chunks = [];
+  rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+  const done = new Promise((resolve) => { rec.onstop = resolve; });
+  const totalSec = Math.min(totalMs() / 1000, 60);
+  rec.start();
+
+  const startWall = performance.now();
+  const drawFrame = () => {
+    const tSec = Math.min((performance.now() - startWall) / 1000, totalSec);
+    let acc = 0, sIdx = 0, localT = 0;
+    for (let i = 0; i < state.scenes.length; i++) {
+      const d = Math.max(2, Number(state.scenes[i].sec) || 5);
+      if (tSec < acc + d || i === state.scenes.length - 1) {
+        sIdx = i; localT = Math.max(0, tSec - acc); break;
+      }
+      acc += d;
+    }
+    const sc = state.scenes[sIdx];
+    const pct = Math.min(100, Math.round((tSec / totalSec) * 100));
+    btn1.textContent = `Exporting ${pct}%`;
+    btn2.textContent = `${pct}%`;
+
+    // Background image with gentle zoom
+    ctx.fillStyle = "#111";
+    ctx.fillRect(0, 0, W, H);
+    if (img.naturalWidth > 0) {
+      const zoom = 1.03 + Math.min(localT / 8, 1) * 0.08;
+      const ir = img.naturalWidth / img.naturalHeight;
+      const cr = W / H;
+      let dw, dh;
+      if (ir > cr) { dh = H * zoom; dw = dh * ir; }
+      else { dw = W * zoom; dh = dw / ir; }
+      ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    }
+
+    // Editorial scrim
+    const sg = ctx.createLinearGradient(0, 0, 0, H);
+    sg.addColorStop(0, "rgba(0,0,0,0.52)");
+    sg.addColorStop(0.5, "rgba(0,0,0,0.24)");
+    sg.addColorStop(1, "rgba(0,0,0,0.72)");
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Top progress bar
+    ctx.fillStyle = "rgba(255,255,255,0.28)";
+    ctx.fillRect(72, 68, W - 144, 6);
+    ctx.fillStyle = accent;
+    ctx.fillRect(72, 68, (W - 144) * (tSec / totalSec), 6);
+
+    // Scene badge & watermark
+    ctx.font = `700 28px ${fontFam}`;
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "left";
+    ctx.fillText(sc.tag, 72, 132);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(255,255,255,0.88)";
+    ctx.fillText(state.channel, W - 72, 132);
+
+    // Center typography fade-in
+    const alpha = Math.min(1, localT / 0.45);
+    const dy = (1 - alpha) * 32;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const tx = isCenter ? W / 2 : 76;
+    const align = isCenter ? "center" : "left";
+
+    ctx.fillStyle = accent;
+    ctx.font = `700 32px ${fontFam}`;
+    ctx.textAlign = align;
+    ctx.fillText(sc.kicker || "", tx, 760 + dy);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `800 94px ${fontFam}`;
+    const cleanHead = String(sc.headline || "").replace(/\*/g, "");
+    const endY = drawWrappedText(ctx, cleanHead, tx, 880 + dy, W - 152, 114, align);
+
+    // Accent rule
+    ctx.fillStyle = accent;
+    ctx.fillRect(isCenter ? W / 2 - 58 : 76, endY + 12 + dy, 116, 6);
+
+    // Subtitle
+    ctx.fillStyle = "rgba(255,255,255,0.92)";
+    ctx.font = `500 40px ${fontFam}`;
+    drawWrappedText(ctx, sc.sub || "", tx, endY + 86 + dy, W - 180, 58, align);
+    ctx.restore();
+
+    // Bottom glass caption bar
+    ctx.fillStyle = "rgba(10,10,12,0.62)";
+    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(72, H - 240, W - 144, 140, 22);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = `600 34px ${fontFam}`;
+    drawWrappedText(ctx, sc.caption || "", W / 2, H - 158, W - 210, 46, "center");
+
+    if (tSec < totalSec) {
+      requestAnimationFrame(drawFrame);
+    } else {
+      rec.stop();
+    }
+  };
+  requestAnimationFrame(drawFrame);
+
+  await done;
+  const blob = new Blob(chunks, { type: mime || "video/webm" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${state.id || "cliphook"}-1080x1920.webm`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+
+  btn1.textContent = orig1;
+  btn2.textContent = orig2;
+  exporting = false;
+  toast("1080×1920 영상 파일(.webm)을 내려받았어요!");
+}
+
+document.getElementById("btn-export-video").onclick = exportVideo;
+document.getElementById("btn-export-video-2").onclick = exportVideo;
+
 document.querySelectorAll("[data-plan]").forEach(btn => {
   btn.onclick = () => {
     if (btn.dataset.plan === "Free") { document.querySelector('[data-view="studio"]').click(); return; }
