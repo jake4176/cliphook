@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&display=swap" />
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body>
   <header class="topbar">
@@ -39,6 +39,9 @@
       <button class="nav-tab" data-view="settings" type="button">설정</button>
     </nav>
     <div class="top-actions">
+      <button class="ghost-btn" id="btn-undo" type="button" title="실행취소 (Ctrl+Z)">↩ 취소</button>
+      <button class="ghost-btn" id="btn-redo" type="button" title="다시실행 (Ctrl+Y)">↪ 다시</button>
+      <button class="ghost-btn" id="btn-help" type="button">사용법</button>
       <button class="ghost-btn" id="btn-import-json" type="button">JSON 불러오기</button>
       <button class="ghost-btn" id="btn-export-json" type="button">JSON 내보내기</button>
       <button class="ghost-btn" id="btn-copy-prompt" type="button">프롬프트 복사</button>
@@ -161,7 +164,29 @@
           </div>
 
           <div class="insp-group">
-            <div class="insp-label">대본 프리셋</div>
+            <div class="insp-label">자막 스타일 <span class="hint">숏폼 자막 프리셋</span></div>
+            <div class="chip-row" id="caption-style-row"></div>
+          </div>
+          <div class="insp-group">
+            <div class="insp-label">씬 전환 · 음악 · 내보내기</div>
+            <div class="chip-row" id="transition-row"></div>
+            <label class="upload-bar"><span id="bgm-label">+ BGM 음악 파일 올리기 (mp3)</span><input type="file" id="bgm-upload" accept="audio/*" hidden /></label>
+            <div class="overlay-ctrl" id="bgm-ctrl" hidden>
+              <div class="bg-adjust-row"><span>BGM 볼륨</span><strong id="bgm-vol-val">35%</strong></div>
+              <input type="range" id="bgm-volume" min="0" max="100" step="5" value="35" />
+              <button class="ghost-btn" id="bgm-remove" type="button">BGM 제거</button>
+            </div>
+            <label class="field-lbl"><span>내보내기 해상도</span>
+              <select id="export-res">
+                <option value="720">720×1280 (빠름)</option>
+                <option value="1080" selected>1080×1920 (기본)</option>
+                <option value="2160">2160×3840 4K · Pro</option>
+              </select>
+            </label>
+          </div>
+          <div class="insp-group">
+            <div class="insp-label">템플릿 갤러리 <span class="hint">원클릭 샘플</span></div>
+            <div class="chip-row" id="preset-filter"></div>
             <div class="preset-stack" id="preset-row"></div>
           </div>
 
@@ -176,6 +201,7 @@
           <div class="insp-group">
             <div class="insp-label">씬 편집 <span class="hint">(*강조* · / 줄바꿈)</span></div>
             <div class="scene-list" id="scene-list"></div>
+            <button class="ghost-btn full" id="btn-add-scene" type="button">+ 씬 추가 (최대 8개)</button>
           </div>
         </aside>
       </div>
@@ -204,7 +230,8 @@
             <div class="p-name">Pro</div>
             <div class="p-num"><strong>₩14,900</strong><span>/ 월</span></div>
             <ul>
-              <li>워터마크 없는 1080×1920 영상 렌더</li>
+              <li>워터마크 없는 1080×1920 · 4K 영상 렌더</li>
+              <li>Pro 전용 템플릿·자막 스타일 전체</li>
               <li>브랜드 로고 · 폰트 프리셋 저장</li>
               <li>무제한 에피소드 클라우드 보관</li>
             </ul>
@@ -297,7 +324,19 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="onboard-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="onboard-title">
+      <div class="modal-head"><h3 id="onboard-title">ClipHook, 1분이면 첫 영상</h3><button class="modal-close" id="btn-close-onboard" type="button" aria-label="닫기">×</button></div>
+      <ol class="onboard-steps">
+        <li><strong>템플릿 고르기</strong> — 오른쪽 갤러리에서 주제별 샘플을 눌러 바로 시작하세요.</li>
+        <li><strong>글자만 바꾸기</strong> — 씬 헤드라인·자막을 고치면 미리보기가 바로 바뀝니다. 사진 업로드나 AI 배경도 씬마다 넣을 수 있어요.</li>
+        <li><strong>내보내기</strong> — 자막 스타일·전환·BGM을 고르고 영상 내보내기를 누르세요. 무료는 워터마크가 붙습니다.</li>
+      </ol>
+      <p class="modal-desc">단축키: Space 재생/일시정지 · ←/→ 씬 이동 · Ctrl+Z 실행취소 · Ctrl+S JSON 저장</p>
+      <div class="modal-actions"><button class="ghost-btn" id="btn-onboard-sample" type="button">샘플로 시작</button><button class="solid-btn" id="btn-onboard-start" type="button">바로 편집하기</button></div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

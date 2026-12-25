@@ -33,7 +33,7 @@ const BGS = Object.values(BG_BY_THEME);
 const PRESETS = [
   {
     id: "ai-team",
-    badge: "AI",
+    badge: "AI", cat: "AI·자동화",
     channel: "@CLIPHOOK",
     title: "혼자 일하는데 직원이 15명인 이유",
     theme: "theme-cinema-dark",
@@ -48,7 +48,7 @@ const PRESETS = [
   },
   {
     id: "bizkit-margin",
-    badge: "BIZ",
+    badge: "BIZ", cat: "소상공인",
     channel: "@BIZKIT.ALL",
     title: "많이 파는데 통장에 돈이 안 남는 이유",
     theme: "theme-neon-grad",
@@ -63,7 +63,7 @@ const PRESETS = [
   },
   {
     id: "tips-list",
-    badge: "LIFE",
+    badge: "LIFE", cat: "정보",
     channel: "@HOME.NOTE",
     title: "조명이 공간 분위기를 바꾸는 이유",
     theme: "theme-warm-wood",
@@ -76,11 +76,91 @@ const PRESETS = [
       { tag: "05", kicker: "SAVE", headline: "공간별 색온도\n*저장해 두고* 쓰세요", sub: "전구 바꿀 때 고민 시간을 확 줄여줍니다.", caption: "“저장해 두고 전구 고를 때 꺼내 보세요.”", sec: 6 }
     ]
   }
+  ,{
+    id: "cafe-promo", badge: "SHOP", cat: "소상공인", channel: "@CAFE.NOTE", title: "단골이 늘어나는 카페 릴스 공식",
+    theme: "theme-warm-wood", bg: "",
+    scenes: [
+      { tag: "01", kicker: "HOOK", headline: "이 카페, 왜\n*줄 서서* 먹을까?", sub: "첫 3초에 궁금증을 만드는 게 전부입니다.", caption: "“왜 줄 서서 먹는지, 30초만 보세요.”", sec: 4 },
+      { tag: "02", kicker: "MENU", headline: "시그니처는\n*하나만* 밀기", sub: "메뉴가 많으면 기억에 남는 게 없습니다.", caption: "“대표 메뉴 하나를 반복해서 보여주세요.”", sec: 6 },
+      { tag: "03", kicker: "PROCESS", headline: "만드는 과정을\n*그대로* 찍기", sub: "손이 움직이는 장면이 신뢰를 만듭니다.", caption: "“완성품보다 과정이 더 잘 팔립니다.”", sec: 7 },
+      { tag: "04", kicker: "REVIEW", headline: "손님 한마디가\n*광고 열 개*보다 셉니다", sub: "짧은 후기를 자막으로 크게 얹으세요.", caption: "“후기는 꾸미지 말고 그대로 올리세요.”", sec: 6 },
+      { tag: "05", kicker: "CTA", headline: "오늘 영업\n*저장*하고 오세요", sub: "위치와 영업시간은 마지막에 또렷하게.", caption: "“저장해 두고 주말에 오세요.”", sec: 5 }
+    ]
+  },
+  {
+    id: "product-hook", badge: "SELL", cat: "판매", pro: true, channel: "@SHOP.PICK", title: "3초 안에 팔리는 상품 소개법",
+    theme: "theme-magazine", bg: "",
+    scenes: [
+      { tag: "01", kicker: "HOOK", headline: "아직도 이거\n*손으로* 하세요?", sub: "불편함을 먼저 찌르는 게 훅입니다.", caption: "“아직도 손으로 하고 계세요?”", sec: 4 },
+      { tag: "02", kicker: "PROBLEM", headline: "시간은 가고\n*결과는* 그대로", sub: "문제 장면을 보여주면 내 얘기가 됩니다.", caption: "“매일 반복되는 그 불편함, 아시죠.”", sec: 6 },
+      { tag: "03", kicker: "SOLUTION", headline: "버튼 하나로\n*10초*면 끝", sub: "해결 장면은 짧고 크게 보여주세요.", caption: "“버튼 하나면 10초 만에 끝납니다.”", sec: 7 },
+      { tag: "04", kicker: "PROOF", headline: "전후 비교가\n*증거*입니다", sub: "숫자와 전후 사진이 설득을 끝냅니다.", caption: "“전후를 나란히 보여주세요.”", sec: 6 },
+      { tag: "05", kicker: "CTA", headline: "프로필 링크에서\n*확인*하세요", sub: "행동은 하나만 시키세요.", caption: "“프로필 링크에서 확인하세요.”", sec: 5 }
+    ]
+  },
+  {
+    id: "study-tip", badge: "STUDY", cat: "정보", channel: "@STUDY.LOG", title: "시험 전날 외우는 법",
+    theme: "theme-minimal-white", bg: "",
+    scenes: [
+      { tag: "01", kicker: "HOOK", headline: "벼락치기에도\n*순서*가 있습니다", sub: "무작정 읽으면 남는 게 없습니다.", caption: "“시험 전날, 순서부터 바꾸세요.”", sec: 4 },
+      { tag: "02", kicker: "STEP 1", headline: "기출부터\n*역으로* 보기", sub: "나오는 것만 먼저 좁히세요.", caption: "“기출에서 반복되는 것부터 보세요.”", sec: 6 },
+      { tag: "03", kicker: "STEP 2", headline: "소리 내어\n*설명*해 보기", sub: "설명 못 하면 모르는 겁니다.", caption: "“남에게 설명하듯 말해 보세요.”", sec: 7 },
+      { tag: "04", kicker: "STEP 3", headline: "틀린 것만\n*다시* 돌리기", sub: "아는 건 과감히 버리세요.", caption: "“틀린 문제만 반복하세요.”", sec: 6 },
+      { tag: "05", kicker: "SAVE", headline: "이 순서\n*저장*해 두세요", sub: "다음 시험에도 그대로 씁니다.", caption: "“저장해 두고 시험 전날 꺼내 보세요.”", sec: 5 }
+    ]
+  },
+  {
+    id: "realestate", badge: "HOME", cat: "소상공인", pro: true, channel: "@HOME.PICK", title: "집 보러 갈 때 꼭 확인할 5가지",
+    theme: "theme-glass", bg: "",
+    scenes: [
+      { tag: "01", kicker: "HOOK", headline: "이 집, 사진만 보고\n*계약*하면 안 됩니다", sub: "현장에서만 보이는 게 있습니다.", caption: "“사진만 보고 계약하면 안 돼요.”", sec: 4 },
+      { tag: "02", kicker: "CHECK 1", headline: "낮과 밤\n*두 번* 가보기", sub: "소음과 채광은 시간마다 다릅니다.", caption: "“낮과 밤, 두 번 가보세요.”", sec: 6 },
+      { tag: "03", kicker: "CHECK 2", headline: "수압과 배수\n*직접* 틀어보기", sub: "샤워기 수압은 살아봐야 압니다.", caption: "“물을 직접 틀어보세요.”", sec: 7 },
+      { tag: "04", kicker: "CHECK 3", headline: "관리비 내역\n*숫자*로 확인", sub: "월 고정비가 진짜 월세입니다.", caption: "“관리비 내역을 숫자로 확인하세요.”", sec: 6 },
+      { tag: "05", kicker: "SAVE", headline: "체크리스트\n*저장*하고 가세요", sub: "현장에서 하나씩 지워가세요.", caption: "“저장해 두고 현장에서 확인하세요.”", sec: 5 }
+    ]
+  }
+
 ];
 
 let state = structuredClone(PRESETS[0]);
+state.captionStyle = "cap-basic"; state.transition = "fade"; state.exportRes = 1080;
 let idx = 0, elapsed = 0, playing = true, last = performance.now(), customBg = false, uploadedBgSrc = "";
 const sceneGenState = {};
+const CAPTION_STYLES = [
+  { id: "cap-basic", name: "기본", desc: "깔끔한 박스" },
+  { id: "cap-bold-yellow", name: "굵은 노랑", desc: "숏폼 정석" },
+  { id: "cap-minimal", name: "미니멀", desc: "박스 없이 그림자" },
+  { id: "cap-neon", name: "네온", desc: "힙한 발광", pro: true },
+  { id: "cap-magazine", name: "매거진", desc: "빨간 강조", pro: true }
+];
+const TRANSITIONS = [
+  { id: "fade", name: "페이드" },
+  { id: "slide", name: "슬라이드" },
+  { id: "zoom", name: "줌인" },
+  { id: "pop", name: "팝", pro: true }
+];
+const PLAN_KEY = "cliphook_plan";
+const isPro = () => localStorage.getItem(PLAN_KEY) === "pro";
+let presetFilter = "전체";
+let bgmAudio = null, bgmUrl = "", bgmName = "";
+function applyCaptionStyle() {
+  const id = CAPTION_STYLES.some(c => c.id === state.captionStyle) ? state.captionStyle : "cap-basic";
+  state.captionStyle = id;
+  phone.classList.remove(...CAPTION_STYLES.map(c => c.id));
+  phone.classList.add(id);
+  document.querySelectorAll("[data-cap-style]").forEach(b => b.classList.toggle("active", b.dataset.capStyle === id));
+}
+function applyTransition() {
+  const id = TRANSITIONS.some(t => t.id === state.transition) ? state.transition : "fade";
+  state.transition = id;
+  phone.dataset.transition = id;
+  document.querySelectorAll("[data-transition]").forEach(b => b.classList.toggle("active", b.dataset.transition === id));
+}
+function goPricing(msg) {
+  toast(msg || "Pro에서 열리는 기능이에요. 대기열에 신청해 주세요.", 3500);
+  document.querySelector('[data-view="pricing"]').click();
+}
 
 const getGeminiKey = () => (localStorage.getItem(GEMINI_KEY_STORAGE) || "").trim();
 const getGeminiModel = () => (localStorage.getItem(GEMINI_MODEL_STORAGE) || DEFAULT_GEMINI_MODEL).trim() || DEFAULT_GEMINI_MODEL;
@@ -124,7 +204,32 @@ function downscaleImageDataUrl(src, maxW = 1080, maxH = 1920) {
 /* 작업 자동저장: 새로고침해도 이어서 편집할 수 있어요. (이 브라우저에만 저장) */
 const DRAFT_STORAGE = "cliphook_draft_v1";
 let draftTimer = null;
+const historyStack = [], redoStack = [];
+let historyLock = false, lastSnapshot = "";
+function snapshot() { try { return JSON.stringify(state); } catch { return ""; } }
+let lastHistAt = 0;
+function pushHistory() {
+  if (historyLock) return;
+  const now = Date.now(); if (now - lastHistAt < 700) { lastSnapshot = snapshot() || lastSnapshot; return; } lastHistAt = now;
+  const cur = snapshot();
+  if (!cur || cur === lastSnapshot) return;
+  if (lastSnapshot) { historyStack.push(lastSnapshot); if (historyStack.length > 40) historyStack.shift(); }
+  lastSnapshot = cur; redoStack.length = 0; refreshHistoryBtns();
+}
+function refreshHistoryBtns() {
+  const u = document.getElementById("btn-undo"), r = document.getElementById("btn-redo");
+  if (u) u.disabled = !historyStack.length;
+  if (r) r.disabled = !redoStack.length;
+}
+function restoreSnapshot(json) {
+  historyLock = true;
+  try { loadEpisode(JSON.parse(json)); } catch {}
+  historyLock = false; lastSnapshot = snapshot(); refreshHistoryBtns();
+}
+function undo() { if (!historyStack.length) return; redoStack.push(snapshot()); restoreSnapshot(historyStack.pop()); toast("실행취소했어요."); }
+function redo() { if (!redoStack.length) return; historyStack.push(snapshot()); restoreSnapshot(redoStack.pop()); toast("다시 실행했어요."); }
 function saveDraftSoon() {
+  pushHistory();
   clearTimeout(draftTimer);
   draftTimer = setTimeout(() => {
     try {
@@ -275,16 +380,28 @@ function setTheme(theme, bg) {
 }
 
 function renderPresets() {
-  presetRow.innerHTML = PRESETS.map(p => `
-    <button class="preset-btn ${p.id === state.id ? "active" : ""}" data-p="${p.id}" type="button">
-      <strong>${p.title}</strong>
-      <small>${p.badge}</small>
+  const cats = ["전체", ...new Set(PRESETS.map(p => p.cat || "기타"))];
+  const filterEl = document.getElementById("preset-filter");
+  if (filterEl) {
+    filterEl.innerHTML = cats.map(c => `<button class="mini-chip ${c === presetFilter ? "active" : ""}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`).join("");
+    filterEl.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { presetFilter = b.dataset.cat; renderPresets(); });
+  }
+  const list = PRESETS.filter(p => presetFilter === "전체" || (p.cat || "기타") === presetFilter);
+  presetRow.innerHTML = list.map(p => `
+    <button class="preset-btn ${p.id === state.id ? "active" : ""} ${p.pro && !isPro() ? "locked" : ""}" data-p="${p.id}" type="button">
+      <span class="preset-main"><strong>${esc(p.title)}</strong><small class="preset-sub">${esc(p.cat || "")} · ${p.scenes.length}씬 · ${p.scenes.reduce((a,b)=>a+(Number(b.sec)||5),0)}초</small></span>
+      <small>${p.pro && !isPro() ? "🔒 Pro" : p.badge}</small>
     </button>
-  `).join("");
+  `).join("") || '<p class="hint">이 카테고리 템플릿이 없어요.</p>';
   presetRow.querySelectorAll("[data-p]").forEach(btn => {
     btn.onclick = () => {
+      const preset = PRESETS.find(p => p.id === btn.dataset.p);
+      if (preset.pro && !isPro()) return goPricing("이 템플릿은 Pro 전용이에요. 대기열에 신청해 주세요.");
       customBg = false;
-      state = structuredClone(PRESETS.find(p => p.id === btn.dataset.p));
+      state = structuredClone(preset);
+      state.captionStyle = state.captionStyle || "cap-basic";
+      state.transition = state.transition || "fade";
+      state.exportRes = state.exportRes || 1080;
       idx = 0; elapsed = 0;
       setTheme(state.theme, state.bg);
       chInput.value = state.channel;
@@ -293,7 +410,9 @@ function renderPresets() {
       updateEpTitle();
       renderPresets();
       renderEditors();
+      applyCaptionStyle(); applyTransition(); syncExportRes();
       applyScene(0);
+      toast(`템플릿 "${state.title}" 을(를) 불러왔어요. 글자만 바꾸면 완성돼요.`);
     };
   });
 }
@@ -356,6 +475,12 @@ function renderEditors() {
         <label class="field">하단 자막
           <input type="text" value="${esc(s.caption)}" data-f="caption" data-i="${i}" placeholder="하단 자막" />
         </label>
+        <div class="scene-ops">
+          <button class="ghost-btn" type="button" data-scene-dup="${i}">복제</button>
+          <button class="ghost-btn" type="button" data-scene-up="${i}" ${i===0?"disabled":""}>↑ 위로</button>
+          <button class="ghost-btn" type="button" data-scene-down="${i}" ${i===state.scenes.length-1?"disabled":""}>↓ 아래로</button>
+          <button class="ghost-btn danger" type="button" data-scene-del="${i}" ${state.scenes.length<=2?"disabled":""}>삭제</button>
+        </div>
         <div class="scene-ai-box">
           <div class="bg-source-row">
             <span>현재 씬 배경</span>
@@ -402,6 +527,23 @@ function renderEditors() {
       </div>`;
   }).join("");
 
+  const retag = () => state.scenes.forEach((sc, k) => sc.tag = String(k + 1).padStart(2, "0"));
+  sceneList.querySelectorAll("[data-scene-dup]").forEach(btn => btn.onclick = () => {
+    const i = Number(btn.dataset.sceneDup);
+    if (state.scenes.length >= 8) return toast("씬은 최대 8개까지예요.");
+    state.scenes.splice(i + 1, 0, structuredClone(state.scenes[i])); retag(); jumpTo(i + 1); toast("씬을 복제했어요.");
+  });
+  sceneList.querySelectorAll("[data-scene-del]").forEach(btn => btn.onclick = () => {
+    const i = Number(btn.dataset.sceneDel);
+    if (state.scenes.length <= 2) return toast("씬은 최소 2개 필요해요.");
+    state.scenes.splice(i, 1); retag(); jumpTo(Math.max(0, i - 1)); toast("씬을 삭제했어요. Ctrl+Z로 되돌릴 수 있어요.");
+  });
+  sceneList.querySelectorAll("[data-scene-up],[data-scene-down]").forEach(btn => btn.onclick = () => {
+    const i = Number(btn.dataset.sceneUp ?? btn.dataset.sceneDown);
+    const j = btn.dataset.sceneUp !== undefined ? i - 1 : i + 1;
+    if (j < 0 || j >= state.scenes.length) return;
+    [state.scenes[i], state.scenes[j]] = [state.scenes[j], state.scenes[i]]; retag(); jumpTo(j);
+  });
   sceneList.querySelectorAll("[data-jump]").forEach(btn => {
     btn.onclick = () => jumpTo(Number(btn.dataset.jump));
   });
@@ -518,7 +660,7 @@ function applyScene(i, instant = false) {
     headlineEl.innerHTML = fmtH(s.headline);
     subEl.textContent = s.sub;
     captionEl.textContent = s.caption;
-    stage.classList.add("in");
+    stage.className = "p-center in tr-" + (state.transition || "fade");
     phone.classList.remove("kenburns");
     void phone.offsetWidth;
     if (playing) phone.classList.add("kenburns");
@@ -657,6 +799,9 @@ function loadEpisode(raw) {
     channel: String(raw.channel || "@CLIPHOOK").slice(0, 30),
     title: String(raw.title || "불러온 에피소드").slice(0, 60),
     theme, bg,
+    captionStyle: typeof raw.captionStyle === "string" ? raw.captionStyle : "cap-basic",
+    transition: typeof raw.transition === "string" ? raw.transition : "fade",
+    exportRes: [720,1080,2160].includes(Number(raw.exportRes)) ? Number(raw.exportRes) : 1080,
     overlay: Number.isFinite(Number(raw.overlay)) ? Math.max(0, Math.min(90, Number(raw.overlay))) : 45,
     scenes
   };
@@ -671,6 +816,7 @@ function loadEpisode(raw) {
   updateEpTitle();
   renderPresets();
   renderEditors();
+  applyCaptionStyle(); applyTransition(); syncExportRes();
   applyScene(0);
 }
 
@@ -954,7 +1100,8 @@ async function exportVideo() {
   const orig1 = btn1.textContent, orig2 = btn2.textContent;
   btn1.classList.add("busy"); btn2.classList.add("busy");
 
-  const W = 1080, H = 1920;
+  const resW = [720,1080,2160].includes(Number(state.exportRes)) ? Number(state.exportRes) : 1080;
+  const W = resW, H = Math.round(resW * 16 / 9);
   const canvas = document.createElement("canvas");
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
@@ -999,12 +1146,24 @@ async function exportVideo() {
 
   const mime = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find(m => MediaRecorder.isTypeSupported(m)) || "";
   const stream = canvas.captureStream(30);
-  const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6_000_000 } : undefined);
+  let recordStream = stream, bgmCtx = null, bgmSrc = null;
+  if (bgmAudio && bgmUrl) {
+    try {
+      bgmCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const dest = bgmCtx.createMediaStreamDestination();
+      bgmSrc = bgmCtx.createMediaElementSource(bgmAudio);
+      const gain = bgmCtx.createGain(); gain.gain.value = (Number(document.getElementById("bgm-volume")?.value) || 35) / 100;
+      bgmSrc.connect(gain); gain.connect(dest);
+      recordStream = new MediaStream([...stream.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+    } catch { recordStream = stream; }
+  }
+  const rec = new MediaRecorder(recordStream, mime ? { mimeType: mime, videoBitsPerSecond: W >= 2160 ? 16_000_000 : W >= 1080 ? 6_000_000 : 3_500_000 } : undefined);
   const chunks = [];
   rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
 
   const done = new Promise((resolve) => { rec.onstop = resolve; });
   const totalSec = Math.min(totalMs() / 1000, 60);
+  if (bgmAudio && bgmUrl) { try { bgmAudio.currentTime = 0; bgmAudio.loop = true; await bgmAudio.play(); } catch {} }
   rec.start();
   toast(`내보내기를 시작했어요. 약 ${Math.round(totalSec)}초 걸려요. 끝날 때까지 이 화면을 켜 두세요.`, 5000);
 
@@ -1101,10 +1260,12 @@ async function exportVideo() {
 
     // Center typography fade-in
     const alpha = Math.min(1, localT / 0.45);
-    const dy = (1 - alpha) * 32;
+    const tr = state.transition || "fade";
+    const dy = tr === "slide" ? (1 - alpha) * 90 : tr === "pop" ? (1 - alpha) * -24 : (1 - alpha) * 32;
+    const dx = tr === "slide" ? (1 - alpha) * 60 : 0;
     ctx.save();
     ctx.globalAlpha = alpha;
-    const tx = isCenter ? W / 2 : 72;
+    const tx = (isCenter ? W / 2 : 72) + dx;
     const align = isCenter ? "center" : "left";
 
     ctx.fillStyle = accentNow;
@@ -1133,21 +1294,23 @@ async function exportVideo() {
     // Bottom glass caption bar
     const capY = H - 250, capH = 152;
     ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-    ctx.fillStyle = isLightBg ? "rgba(255,255,255,0.95)" : "rgba(10,10,12,0.92)";
+    const capStyle = state.captionStyle || "cap-basic";
+    ctx.fillStyle = capStyle === "cap-bold-yellow" ? "#ffd400" : capStyle === "cap-neon" ? "rgba(20,8,48,0.94)" : capStyle === "cap-magazine" ? "#ff4d4f" : capStyle === "cap-minimal" ? "rgba(0,0,0,0)" : (isLightBg ? "rgba(255,255,255,0.95)" : "rgba(10,10,12,0.92)");
     ctx.strokeStyle = isLightBg ? "rgba(17,17,19,0.24)" : "rgba(255,255,255,0.24)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.roundRect(72, capY, W - 144, capH, 22);
     ctx.fill(); ctx.stroke();
-    ctx.fillStyle = isLightBg ? "#111113" : "#f8fafc";
-    ctx.font = `${mC.weight} ${mC.size}px ${mC.font}`;
+    ctx.fillStyle = (capStyle === "cap-bold-yellow") ? "#111113" : (capStyle === "cap-magazine" || capStyle === "cap-neon") ? "#ffffff" : (isLightBg ? "#111113" : "#f8fafc");
+    ctx.font = `${capStyle === "cap-bold-yellow" || capStyle === "cap-magazine" ? 800 : mC.weight} ${mC.size}px ${mC.font}`;
+    if (capStyle === "cap-minimal") { ctx.shadowColor = "rgba(0,0,0,0.9)"; ctx.shadowBlur = 18; }
     drawWrappedText(ctx, sc.caption || "", W / 2, capY + 26 + mC.size, W - 210, mC.lh, "center");
 
     // Free 워터마크 (Pro에서 제거 예정 — 요금제 안내와 일치)
     ctx.font = `700 30px ${mK.font}`;
     ctx.textAlign = "right";
     ctx.fillStyle = isLightBg ? "rgba(17,17,19,0.55)" : "rgba(255,255,255,0.55)";
-    ctx.fillText("Made with ClipHook", W - 72, H - 42);
+    if (!isPro()) ctx.fillText("Made with ClipHook", W - 72, H - 42);
 
     if (tSec < totalSec) {
       requestAnimationFrame(drawFrame);
@@ -1158,6 +1321,8 @@ async function exportVideo() {
   requestAnimationFrame(drawFrame);
 
   await done;
+  if (bgmAudio) { try { bgmAudio.pause(); } catch {} }
+  if (bgmCtx) { try { await bgmCtx.close(); } catch {} }
 
   btn1.classList.remove("busy"); btn2.classList.remove("busy");
   btn1.textContent = orig1;
@@ -1173,10 +1338,10 @@ async function exportVideo() {
   const blob = new Blob(chunks, { type: mime || "video/webm" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `${fileBase()}-1080x1920.webm`;
+  a.download = `${fileBase()}-${W}x${H}.webm`;
   a.click();
   URL.revokeObjectURL(a.href);
-  toast("1080×1920 영상(.webm)을 내려받았어요. 워터마크 없는 렌더는 Pro에서 준비 중이에요.", 3500);
+  toast(`${W}×${H} 영상(.webm)을 내려받았어요.${isPro() ? "" : " 워터마크 없는 렌더는 Pro에서 준비 중이에요."}`, 3500);
 }
 
 /* ---------- 요금제 · 대기열 ---------- */
@@ -1235,6 +1400,92 @@ try {
     }
   }
 } catch {}
+
+/* ---------- 업그레이드 UI: 자막 스타일·전환·BGM·해상도·온보딩·단축키 ---------- */
+function syncExportRes() {
+  const sel = document.getElementById("export-res");
+  if (sel) sel.value = String(state.exportRes || 1080);
+}
+function renderStyleChips() {
+  const capRow = document.getElementById("caption-style-row");
+  if (capRow) {
+    capRow.innerHTML = CAPTION_STYLES.map(c => `<button class="mini-chip cap-chip ${c.id} ${c.pro && !isPro() ? "locked" : ""}" data-cap-style="${c.id}" type="button" title="${esc(c.desc)}">${c.pro && !isPro() ? "🔒 " : ""}${esc(c.name)}</button>`).join("");
+    capRow.querySelectorAll("[data-cap-style]").forEach(b => b.onclick = () => {
+      const c = CAPTION_STYLES.find(x => x.id === b.dataset.capStyle);
+      if (c.pro && !isPro()) return goPricing("이 자막 스타일은 Pro 전용이에요.");
+      state.captionStyle = c.id; applyCaptionStyle(); saveDraftSoon(); toast(`자막 스타일: ${c.name}`);
+    });
+  }
+  const trRow = document.getElementById("transition-row");
+  if (trRow) {
+    trRow.innerHTML = TRANSITIONS.map(t => `<button class="mini-chip ${t.pro && !isPro() ? "locked" : ""}" data-transition="${t.id}" type="button">${t.pro && !isPro() ? "🔒 " : ""}${esc(t.name)} 전환</button>`).join("");
+    trRow.querySelectorAll("[data-transition]").forEach(b => b.onclick = () => {
+      const t = TRANSITIONS.find(x => x.id === b.dataset.transition);
+      if (t.pro && !isPro()) return goPricing("이 전환 효과는 Pro 전용이에요.");
+      state.transition = t.id; applyTransition(); saveDraftSoon(); applyScene(idx); toast(`씬 전환: ${t.name}`);
+    });
+  }
+}
+renderStyleChips();
+applyCaptionStyle(); applyTransition(); syncExportRes();
+document.getElementById("export-res")?.addEventListener("change", (ev) => {
+  const v = Number(ev.target.value);
+  if (v >= 2160 && !isPro()) { ev.target.value = String(state.exportRes || 1080); return goPricing("4K 내보내기는 Pro 전용이에요."); }
+  state.exportRes = v; saveDraftSoon(); toast(`내보내기 해상도 ${v}×${Math.round(v*16/9)}`);
+});
+document.getElementById("bgm-upload")?.addEventListener("change", (ev) => {
+  const f = ev.target.files?.[0]; if (!f) return;
+  if (bgmUrl) URL.revokeObjectURL(bgmUrl);
+  bgmUrl = URL.createObjectURL(f); bgmName = f.name;
+  bgmAudio = new Audio(bgmUrl); bgmAudio.loop = true;
+  bgmAudio.volume = (Number(document.getElementById("bgm-volume").value) || 35) / 100;
+  document.getElementById("bgm-label").textContent = `♪ ${bgmName}`;
+  document.getElementById("bgm-ctrl").hidden = false;
+  toast("BGM을 넣었어요. 영상 내보내기 때 함께 녹음됩니다. (음원 권리는 직접 확인하세요)", 4000);
+  ev.target.value = "";
+});
+document.getElementById("bgm-volume")?.addEventListener("input", (ev) => {
+  document.getElementById("bgm-vol-val").textContent = `${ev.target.value}%`;
+  if (bgmAudio) bgmAudio.volume = Number(ev.target.value) / 100;
+});
+document.getElementById("bgm-remove")?.addEventListener("click", () => {
+  if (bgmAudio) bgmAudio.pause();
+  if (bgmUrl) URL.revokeObjectURL(bgmUrl);
+  bgmAudio = null; bgmUrl = ""; bgmName = "";
+  document.getElementById("bgm-label").textContent = "+ BGM 음악 파일 올리기 (mp3)";
+  document.getElementById("bgm-ctrl").hidden = true;
+  toast("BGM을 제거했어요.");
+});
+document.getElementById("btn-add-scene")?.addEventListener("click", () => {
+  if (state.scenes.length >= 8) return toast("씬은 최대 8개까지예요.");
+  state.scenes.push({ tag: String(state.scenes.length + 1).padStart(2, "0"), kicker: "NEW", headline: "새 씬\n*헤드라인*", sub: "보조 문구를 입력하세요.", caption: "“하단 자막을 입력하세요.”", sec: 6 });
+  jumpTo(state.scenes.length - 1); toast("씬을 추가했어요.");
+});
+document.getElementById("btn-undo")?.addEventListener("click", undo);
+document.getElementById("btn-redo")?.addEventListener("click", redo);
+refreshHistoryBtns(); lastSnapshot = snapshot();
+const onboardModal = document.getElementById("onboard-modal");
+const closeOnboard = () => { onboardModal.hidden = true; localStorage.setItem("cliphook_onboarded", "1"); };
+document.getElementById("btn-help")?.addEventListener("click", () => { onboardModal.hidden = false; });
+document.getElementById("btn-close-onboard")?.addEventListener("click", closeOnboard);
+document.getElementById("btn-onboard-start")?.addEventListener("click", closeOnboard);
+document.getElementById("btn-onboard-sample")?.addEventListener("click", () => {
+  closeOnboard();
+  document.querySelector('[data-p="tips-list"]')?.click();
+});
+onboardModal?.addEventListener("click", (ev) => { if (ev.target === onboardModal) closeOnboard(); });
+if (!localStorage.getItem("cliphook_onboarded") && !localStorage.getItem(DRAFT_STORAGE)) onboardModal.hidden = false;
+document.addEventListener("keydown", (ev) => {
+  const tag = (ev.target.tagName || "").toLowerCase();
+  const typing = tag === "input" || tag === "textarea" || tag === "select" || ev.target.isContentEditable;
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z" && !typing) { ev.preventDefault(); ev.shiftKey ? redo() : undo(); return; }
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "y" && !typing) { ev.preventDefault(); redo(); return; }
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); document.getElementById("btn-export-json").click(); return; }
+  if (typing) return;
+  if (ev.code === "Space") { ev.preventDefault(); playBtn.click(); }
+  else if (ev.key === "ArrowRight") jumpTo(Math.min(state.scenes.length - 1, idx + 1));
+  else if (ev.key === "ArrowLeft") jumpTo(Math.max(0, idx - 1));
+});
 
 function tick(now) {
   const dt = Math.min(now - last, 100);

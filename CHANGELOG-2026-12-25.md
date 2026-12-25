@@ -34,3 +34,11 @@
 - 배경 이미지 6장(bg_*.jpg)이 현재 테마에서 미사용 — 쓰거나 요금제 문구에서 빼기
 - WebM만 내보냄 — MP4 변환은 서버/ffmpeg 또는 브라우저 인코더 필요
 - API 키 BYOK 구조라 AI 비용은 사용자 부담. 유료 플랜에서 서버 키로 제공하려면 비용·남용 방지 설계 필요
+
+## 경쟁 분석 기반 업그레이드 (2차)
+- 분석 문서: ANALYSIS-2026-12-25.md (CapCut/Canva/Vrew/Pictory/InVideo/Opus/Submagic/Descript/Captions/Runway/타입캐스트/브이캣)
+- 템플릿 3→7개 + 카테고리 필터 + Pro 잠금, 자막 스타일 5종, 씬 전환 4종
+- BGM 업로드·볼륨·내보내기 믹싱, 해상도 720/1080/4K(Pro)
+- 온보딩 모달, 씬 추가/복제/삭제/이동, 실행취소/다시실행, 단축키
+- Plan 플래그(localStorage cliphook_plan) — 결제 연동 시 서버 검증으로 교체 필요
+- jsdom 테스트 20개 통과, 실제 녹화·Gemini 생성은 미검증
