@@ -455,6 +455,31 @@ body {
   --p-shadow: 0 4px 18px rgba(15,23,42,0.4);
 }
 
+/* Auto-detected brightness override (placed after themes so specificity always wins) */
+.phone.auto-light-bg {
+  --p-ink: #111113;
+  --p-ink-sub: rgba(17,17,19,0.88);
+  --p-accent: #111113;
+  --p-hl-color: #111113;
+  --p-track: rgba(17,17,19,0.22);
+  --p-badge-border: rgba(17,17,19,0.55);
+  --p-badge-bg: rgba(255,255,255,0.82);
+  --p-center-bg: radial-gradient(ellipse at center, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.36) 65%, transparent 100%);
+  --p-shadow: 0 2px 12px rgba(255,255,255,0.88);
+  --p-cap-bg: rgba(255,255,255,0.95);
+  --p-cap-border: rgba(17,17,19,0.24);
+  --p-cap-ink: #111113;
+}
+.phone.theme-magazine.auto-light-bg {
+  --p-accent: #ff4d4f;
+}
+.phone.theme-magazine .p-title .hl {
+  background: #ff4d4f !important;
+  color: #ffffff !important;
+  padding: 0 7px;
+  text-shadow: none !important;
+}
+
 /* Transport Controls */
 .transport {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px;
