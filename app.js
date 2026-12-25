@@ -6,7 +6,7 @@ const PRESETS = [
     badge: "AI 자동화",
     channel: "@CLIPHOOK",
     title: "혼자 일하는데 직원이 15명인 이유",
-    theme: "theme-gold",
+    theme: "theme-linear",
     scenes: [
       { tag: "01 · HOOK", kicker: "TRIPLE HOOK", headline: "AI *하나씩* 쓰면\n진짜 느립니다", sub: "아직도 질문 하나씩 던지고 계신가요?", caption: "“아직도 AI한테 질문 하나씩 던지고 계신가요?”", sec: 4 },
       { tag: "02 · PROBLEM", kicker: "TIME LEAK", headline: "복붙만 하다가\n*하루가 끝*", sub: "글 창, 이미지 창, 개발 창… 새로 설명하는 시간이 아깝습니다.", caption: "“매번 복사·붙여넣기 하느라 내 시간은 다 날아갑니다.”", sec: 7 },
@@ -20,7 +20,7 @@ const PRESETS = [
     badge: "소상공인",
     channel: "@BIZKIT.ALL",
     title: "많이 파는데 통장에 돈이 안 남는 이유",
-    theme: "theme-toss",
+    theme: "theme-paper",
     scenes: [
       { tag: "01 · HOOK", kicker: "MARGIN CHECK", headline: "매출은 오르는데\n왜 *남는 게* 없을까?", sub: "범인은 90% ‘수수료·포장비 빠진 계산’입니다.", caption: "“많이 팔았는데 통장이 비었다면 이걸 확인하세요.”", sec: 4 },
       { tag: "02 · COST", kicker: "REAL COST", headline: "재료비만 보면\n*무조건* 착각합니다", sub: "포장재·카드 수수료·플랫폼 수수료까지 넣어야 진짜 원가.", caption: "“포장비와 수수료를 빼고 계산하면 마진이 부풀려집니다.”", sec: 7 },
@@ -34,7 +34,7 @@ const PRESETS = [
     badge: "정보 꿀팁",
     channel: "@TIP.FACTORY",
     title: "조회수 터지는 쇼츠 3초 공식",
-    theme: "theme-neon",
+    theme: "theme-swiss",
     scenes: [
       { tag: "01 · HOOK", kicker: "3SEC RULE", headline: "첫 3초 놓치면\n*끝까지* 안 봅니다", sub: "쇼츠 알고리즘은 초반 이탈률을 가장 먼저 봅니다.", caption: "“첫 3초 안에 시선을 못 잡으면 바로 넘어갑니다.”", sec: 4 },
       { tag: "02 · STEP 1", kicker: "LENGTH", headline: "억지로 60초보다\n*38~47초* 밀도", sub: "완청률을 높이려면 군더더기 문장부터 빼세요.", caption: "“60초 채우기보다 40초 안팎으로 밀도를 높이세요.”", sec: 6 },
