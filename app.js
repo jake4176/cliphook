@@ -1279,6 +1279,58 @@ if (document.getElementById("btn-save-sb")) {
   syncSbProfile();
 }
 
+/* ---------- Dual Payment Checkout (Lemon Squeezy + Toss Payments) ---------- */
+const BILLING_CONFIG = {
+  lemonProUrl: "",   // 예: "https://cliphook.lemonsqueezy.com/buy/..."
+  lemonTeamUrl: "",  // 예: "https://cliphook.lemonsqueezy.com/buy/..."
+  tossClientKey: ""  // 예: "test_ck_..." 또는 "live_ck_..." (공개 키만)
+};
+
+function startCheckout(provider, tier) {
+  const sess = getSbSession();
+  const planName = tier === "team" ? "Team" : "Pro";
+
+  if (provider === "lemon") {
+    const baseUrl = tier === "team" ? BILLING_CONFIG.lemonTeamUrl : BILLING_CONFIG.lemonProUrl;
+    if (!baseUrl) {
+      document.getElementById("wl-plan").value = planName;
+      document.getElementById("wl-box").scrollIntoView({ behavior: "smooth" });
+      toast(`${planName} Lemon Squeezy 결제는 준비 중입니다. 대기열에 등록해 주세요!`, 3500);
+      return;
+    }
+    if (!sess?.user?.id) {
+      toast("결제 후 자동 업그레이드를 위해 먼저 설정에서 로그인해 주세요.", 3500);
+      openSettingsView(false);
+      return;
+    }
+    const url = new URL(baseUrl);
+    url.searchParams.set("checkout[custom][user_id]", sess.user.id);
+    url.searchParams.set("checkout[custom][plan]", tier);
+    if (sess.user.email) url.searchParams.set("checkout[email]", sess.user.email);
+    window.open(url.toString(), "_blank", "noopener,noreferrer");
+    return;
+  }
+
+  if (provider === "toss") {
+    if (!BILLING_CONFIG.tossClientKey) {
+      document.getElementById("wl-plan").value = planName;
+      document.getElementById("wl-box").scrollIntoView({ behavior: "smooth" });
+      toast(`${planName} 토스페이먼츠 결제는 키 등록 후 바로 열립니다. 대기열에 등록해 주세요!`, 3500);
+      return;
+    }
+    if (!sess?.user?.id) {
+      toast("결제 후 자동 업그레이드를 위해 먼저 설정에서 로그인해 주세요.", 3500);
+      openSettingsView(false);
+      return;
+    }
+    toast("토스페이먼츠 결제창 연동 준비됨 (SDK 로드 필요).", 3000);
+  }
+}
+
+document.querySelectorAll("[data-checkout]").forEach(btn => {
+  btn.onclick = () => startCheckout(btn.dataset.checkout, btn.dataset.tier);
+});
+
 document.addEventListener("visibilitychange", () => {
   if (exporting && document.hidden) toast("탭을 벗어나면 녹화가 끊길 수 있어요. 화면을 켜 둬 주세요.", 4000);
 });

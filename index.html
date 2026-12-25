@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&display=swap" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
   <header class="topbar">
@@ -236,6 +236,10 @@
               <li>무제한 에피소드 클라우드 보관</li>
             </ul>
             <button class="solid-btn full" data-plan="Pro" type="button">대기열 신청</button>
+            <div class="pay-mini-row">
+              <button class="ghost-btn" data-checkout="lemon" data-tier="pro" type="button">Lemon Squeezy</button>
+              <button class="ghost-btn" data-checkout="toss" data-tier="pro" type="button">토스페이먼츠</button>
+            </div>
           </div>
           <div class="p-card">
             <div class="p-name">Team</div>
@@ -246,6 +250,10 @@
               <li>API · 자동 배치 렌더링</li>
             </ul>
             <button class="ghost-btn full" data-plan="Team" type="button">문의하기</button>
+            <div class="pay-mini-row">
+              <button class="ghost-btn" data-checkout="lemon" data-tier="team" type="button">Lemon Squeezy</button>
+              <button class="ghost-btn" data-checkout="toss" data-tier="team" type="button">토스페이먼츠</button>
+            </div>
           </div>
         </div>
         <p class="p-note">Pro·Team은 준비 중이에요. 지금은 결제 기능이 없고, 대기열 신청만 받고 있습니다.</p>
@@ -387,6 +395,6 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
