@@ -77,67 +77,85 @@ body {
   border: 1px solid var(--p-frame);
 }
 
-/* 1. Linear Obsidian: quiet technical dark, hairline rules, single muted indigo */
-.phone.theme-linear {
-  --p-bg: radial-gradient(90% 45% at 50% -10%, rgba(142,154,255,.11), transparent 60%), #0b0b0c;
-  --p-frame: rgba(255,255,255,.1);
-  --p-accent: #8e9aff;
-  --p-text: #ededed;
-  --p-sub: #8a8a93;
-  --p-tag-bg: rgba(142,154,255,.14);
-  --p-tag-ink: #b9c1ff;
-  --p-tag-radius: 6px;
-  --p-cap-bg: #121214;
-  --p-cap-line: rgba(255,255,255,.08);
-  --p-cap-radius: 10px;
-  --p-head-font: "Pretendard", system-ui, sans-serif;
-  --p-head-weight: 700;
-  --p-head-track: -0.03em;
-}
-
-/* 2. Editorial Paper: warm cotton print, serif headlines, rust ink */
-.phone.theme-paper {
-  --p-bg: #f6f2eb;
-  --p-frame: #d8d0c3;
-  --p-accent: #b84a27;
-  --p-text: #1e1b18;
-  --p-sub: #635b51;
-  --p-tag-bg: transparent;
-  --p-tag-ink: #b84a27;
-  --p-tag-radius: 2px;
-  --p-cap-bg: #fcfbf8;
-  --p-cap-line: #ddd6c9;
-  --p-cap-radius: 4px;
-  --p-head-font: "Noto Serif KR", Georgia, serif;
-  --p-head-weight: 900;
-  --p-head-track: -0.02em;
-}
-.phone.theme-paper .scene-tag { border: 1px solid #b84a27; }
-.phone.theme-paper .headline { font-size: 29px; line-height: 1.32; }
-
-/* 3. Swiss Studio: crisp white poster, pure black, signal vermilion, sharp geometry */
-.phone.theme-swiss {
-  --p-bg:
-    linear-gradient(rgba(10,10,10,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(10,10,10,.035) 1px, transparent 1px),
-    #ffffff;
-  --p-frame: #0a0a0a;
-  --p-accent: #e6392e;
-  --p-text: #0a0a0a;
-  --p-sub: #525252;
-  --p-tag-bg: #0a0a0a;
+/* 1. 무신사: stark monochrome lookbook, 0px sharp edges, inverted black accent */
+.phone.theme-musinsa {
+  --p-bg: #ffffff;
+  --p-frame: #000000;
+  --p-accent: #000000;
+  --p-text: #000000;
+  --p-sub: #666666;
+  --p-tag-bg: #000000;
   --p-tag-ink: #ffffff;
   --p-tag-radius: 0px;
-  --p-cap-bg: #ffffff;
-  --p-cap-line: #0a0a0a;
+  --p-cap-bg: #f5f5f5;
+  --p-cap-line: #e0e0e0;
   --p-cap-radius: 0px;
   --p-head-font: "Pretendard", system-ui, sans-serif;
   --p-head-weight: 900;
   --p-head-track: -0.04em;
-  background-size: 28px 28px, 28px 28px, auto;
+  border-radius: 16px;
 }
-.phone.theme-swiss .caption-pill { border-width: 1.5px; text-align: left; }
-.phone.theme-swiss .stage { border-top: 2px solid #0a0a0a; border-bottom: 2px solid #0a0a0a; padding: 18px 0; }
+.phone.theme-musinsa .headline .hl {
+  background: #000000;
+  color: #ffffff;
+  padding: 0 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.phone.theme-musinsa .stage {
+  border-top: 1px solid #000000;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 20px 0;
+}
+.phone.theme-musinsa .caption-pill { text-align: left; font-weight: 600; }
+
+/* 2. 애플: Cupertino silver canvas (#F5F5F7), glass card, #0071E3 blue */
+.phone.theme-apple {
+  --p-bg: radial-gradient(80% 45% at 50% 0%, rgba(255,255,255,0.95), transparent 65%), #f5f5f7;
+  --p-frame: #d2d2d7;
+  --p-accent: #0071e3;
+  --p-text: #1d1d1f;
+  --p-sub: #6e6e73;
+  --p-tag-bg: rgba(0,113,227,0.1);
+  --p-tag-ink: #0071e3;
+  --p-tag-radius: 999px;
+  --p-cap-bg: rgba(255,255,255,0.82);
+  --p-cap-line: rgba(0,0,0,0.06);
+  --p-cap-radius: 20px;
+  --p-head-font: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  --p-head-weight: 700;
+  --p-head-track: -0.035em;
+}
+.phone.theme-apple .caption-pill {
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+  padding: 15px 16px;
+}
+.phone.theme-apple .headline { font-size: 32px; line-height: 1.18; }
+
+/* 3. 오늘의집: airy white home canvas, #35C5F0 sky cyan, soft friendly rounded cards */
+.phone.theme-ohou {
+  --p-bg: radial-gradient(75% 40% at 90% 6%, rgba(53,197,240,0.14), transparent 65%), #ffffff;
+  --p-frame: #eaedef;
+  --p-accent: #35c5f0;
+  --p-text: #2f3438;
+  --p-sub: #828c94;
+  --p-tag-bg: #ebf9fe;
+  --p-tag-ink: #1aa8d6;
+  --p-tag-radius: 8px;
+  --p-cap-bg: #f7f9fa;
+  --p-cap-line: #eaedef;
+  --p-cap-radius: 14px;
+  --p-head-font: "Pretendard", system-ui, sans-serif;
+  --p-head-weight: 800;
+  --p-head-track: -0.025em;
+}
+.phone.theme-ohou .headline .hl {
+  color: #169bc7;
+  background: #ebf9fe;
+  padding: 0 4px;
+  border-radius: 6px;
+}
 
 .progress { height: 3px; border-radius: 999px; background: rgba(128,128,128,.2); overflow: hidden; }
 .bar { height: 100%; width: 0%; background: var(--p-accent); }
