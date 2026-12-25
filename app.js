@@ -1,3 +1,464 @@
+/* ---------- i18n: 한국어 / English ---------- */
+const LANG_STORAGE = "cliphook_lang";
+const I18N = {
+  ko: {
+    doc_title: "ClipHook — 9:16 쇼츠 모션 스튜디오",
+    meta_desc: "실사 에디토리얼 배경과 타이포그래피로 9:16 쇼츠·릴스 모션을 만드는 무료 웹 스튜디오. 대본만 넣으면 1080×1920 영상으로 바로 내보내요.",
+    subtitle: "9:16 모션 스튜디오", nav_label: "화면 전환",
+    nav_studio: "편집기", nav_pricing: "요금제", nav_settings: "설정",
+    undo: "↩ 취소", undo_title: "실행취소 (Ctrl+Z)", redo: "↪ 다시", redo_title: "다시실행 (Ctrl+Y)",
+    help: "사용법", import_json: "JSON 불러오기", export_json: "JSON 내보내기",
+    copy_prompt: "프롬프트 복사", export_video: "영상 내보내기",
+    cloud_save: "클라우드 저장", cloud_load: "클라우드 불러오기",
+    login: "로그인", logout: "로그아웃",
+    play: "재생", pause: "일시정지", restart: "처음으로",
+    bg_theme: "배경 · 테마", bg_theme_hint: "스타일 전체 적용", caption_style_word: "자막 스타일",
+    theme_cinema: "시네마틱 다크", theme_cinema_sub: "어두운 톤 · 골드", theme_cinema_mini: "시네마",
+    theme_minimal: "미니멀 화이트", theme_minimal_sub: "밝은 톤 · 블랙", theme_minimal_mini: "미니멀",
+    theme_neon: "네온 그라데이션", theme_neon_sub: "보라-파랑 · 힙", theme_neon_mini: "네온",
+    theme_wood: "웜 우드", theme_wood_sub: "베이지 · 브라운", theme_wood_mini: "웜 우드",
+    theme_mag: "매거진", theme_mag_sub: "큰 타이포 · 여백",
+    theme_glass: "글래스", theme_glass_sub: "유리 질감 · 블러", theme_glass_mini: "글래스",
+    overlay_label: "배경 어둡기 (오버레이 강도)",
+    upload_bg: "+ 전체 기본 배경 사진 올리기",
+    caption_group: "자막 스타일", caption_group_hint: "숏폼 자막 프리셋",
+    trans_group: "씬 전환 · 음악 · 내보내기",
+    bgm_upload: "+ BGM 음악 파일 올리기 (mp3)", bgm_volume: "BGM 볼륨", bgm_remove: "BGM 제거",
+    export_res: "내보내기 해상도", res_fast: "720×1280 (빠름)", res_default: "1080×1920 (기본)", res_4k: "2160×3840 4K · Pro",
+    templates: "템플릿 갤러리", templates_hint: "원클릭 샘플",
+    handle_title: "핸들 · 에피소드 제목", handle_ph: "@핸들", ep_title_ph: "에피소드 제목",
+    scene_edit: "씬 편집", scene_edit_hint: "(*강조* · / 줄바꿈)",
+    add_scene: "+ 씬 추가 (최대 8개)",
+    pricing_eyebrow: "요금제",
+    pricing_h1: "편집 프로그램 없이,<br/>감각적인 9:16 쇼츠를 매주.",
+    price_free: "₩0", price_free_per: "/ 평생",
+    price_pro: "₩14,900", price_team: "₩49,000", price_per_month: "/ 월",
+    free_f1: "6개 에디토리얼 실사 배경 & 테마", free_f2: "5개 씬 실시간 편집 · 미리보기",
+    free_f3: "1080×1920 영상 내보내기 (워터마크 포함 · WebM)", free_f4: "내 사진 배경 · JSON 저장·불러오기",
+    free_f5: "내 Gemini API 키로 AI 배경 생성 (키 비용은 본인 부담)",
+    pro_f1: "워터마크 없는 1080×1920 · 4K 영상 렌더", pro_f2: "Pro 전용 템플릿·자막 스타일 전체",
+    pro_f3: "브랜드 로고 · 폰트 프리셋 저장", pro_f4: "무제한 에피소드 클라우드 보관",
+    team_f1: "고객사별 브랜드 키트 무제한", team_f2: "팀 공유 · 승인 워크플로", team_f3: "API · 자동 배치 렌더링",
+    back_editor: "편집기로 돌아가기", join_waitlist: "대기열 신청", contact_us: "문의하기",
+    pricing_note: "Pro·Team은 준비 중이에요. 지금은 결제 기능이 없고, 대기열 신청만 받고 있습니다.",
+    wl_title: "얼리버드 대기열 신청", wl_contact_ph: "이메일 또는 연락처 (필수)", wl_topic_ph: "채널 주제 (예: 조명/패션/카페)",
+    wl_consent: "입력한 연락처는 ClipHook 얼리버드 대기열 안내에만 사용되고, 다른 곳에 공유하지 않아요. 원하시면 언제든 수신을 해지할 수 있습니다. (필수)",
+    wl_submit: "대기열 신청하기",
+    settings_eyebrow: "설정 · AI 이미지 생성",
+    settings_h1: "내 Gemini API 키로<br/>씬별 9:16 배경을 만드세요.",
+    gemini_key: "Gemini API 키", key_unset: "미설정", key_saved: "저장됨 (localStorage)",
+    settings_desc: "입력한 API 키는 <strong>이 브라우저의 localStorage에만 저장</strong>되며, ClipHook 서버 등 외부로 전송되지 않습니다. 이미지 생성 시 브라우저에서 Google Gemini API로 직접 요청합니다.",
+    api_key_label: "API 키", model_label: "이미지 모델 ID",
+    key_save: "키 저장", key_delete: "키 삭제", key_issue: "Google AI Studio에서 키 발급 ↗",
+    import_title: "JSON 대본 불러오기", close: "닫기",
+    import_desc: "AI가 준 JSON을 그대로 붙여넣으세요. (<code>```json</code> 코드블록이 붙어 있어도 자동으로 읽어옵니다)",
+    import_file: "+ .json 파일로 불러오기", cancel: "취소", apply: "적용하기",
+    onboard_title: "ClipHook, 1분이면 첫 영상",
+    onboard_1: "<strong>템플릿 고르기</strong> — 오른쪽 갤러리에서 주제별 샘플을 눌러 바로 시작하세요.",
+    onboard_2: "<strong>글자만 바꾸기</strong> — 씬 헤드라인·자막을 고치면 미리보기가 바로 바뀝니다. 사진 업로드나 AI 배경도 씬마다 넣을 수 있어요.",
+    onboard_3: "<strong>내보내기</strong> — 자막 스타일·전환·BGM을 고르고 영상 내보내기를 누르세요. 무료는 워터마크가 붙습니다.",
+    onboard_keys: "단축키: Space 재생/일시정지 · ←/→ 씬 이동 · Ctrl+Z 실행취소 · Ctrl+S JSON 저장",
+    onboard_sample: "샘플로 시작", onboard_start: "바로 편집하기",
+    auth_title: "ClipHook 로그인",
+    auth_desc: "로그인하면 에피소드를 클라우드에 저장하고, Pro 플랜·AI 크레딧이 계정에 반영돼요. 로그인 없이도 무료 편집은 그대로 쓸 수 있어요.",
+    email: "이메일", password: "비밀번호", password_ph: "6자 이상", signup: "회원가입",
+    cloud_title: "클라우드 에피소드", cloud_desc: "저장된 에피소드를 눌러 불러오세요.",
+    untitled: "제목 없음", imported_title: "불러온 에피소드",
+    cat_all: "전체", cat_other: "기타", cat_ai: "AI·자동화", cat_biz: "소상공인", cat_info: "정보", cat_sell: "판매",
+    scenes_unit: "{n}씬", sec_unit: "{n}초", no_template_cat: "이 카테고리 템플릿이 없어요.",
+    pro_template_locked: "이 템플릿은 Pro 전용이에요. 대기열에 신청해 주세요.",
+    template_loaded: "템플릿 \"{title}\" 을(를) 불러왔어요. 글자만 바꾸면 완성돼요.",
+    pro_feature: "Pro에서 열리는 기능이에요. 대기열에 신청해 주세요.",
+    src_ai: "AI 생성", src_upload: "업로드 사진", src_global: "전체 업로드", src_theme: "기본 테마",
+    scene_editing: "SCENE {tag} 편집 중", field_sec: "초",
+    field_headline: "헤드라인 (*강조* · / 줄바꿈)", ph_headline: "헤드라인",
+    field_sub: "보조 문구", field_caption: "하단 자막",
+    dup: "복제", move_up: "↑ 위로", move_down: "↓ 아래로", del: "삭제",
+    cur_bg: "현재 씬 배경", photo_upload: "사진 업로드", bg_remove: "배경 제거",
+    scene_overlay: "이 씬 오버레이 강도", scene_overlay_custom: "씬별 개별 설정 중", overlay_global: "전체 값으로",
+    zoom_label: "확대/축소", drag_hint: "미리보기 화면을 드래그해 위치 조정", pos_reset: "위치 초기화",
+    ai_prompt_label: "AI 배경 프롬프트 (9:16)", ai_prompt_ph: "이미지 생성 프롬프트",
+    generating: "생성 중...", regen: "다시 생성", ai_generate: "AI 이미지 생성",
+    generating_status: "Gemini로 9:16 배경 이미지를 생성하고 있어요...",
+    scene_max: "씬은 최대 8개까지예요.", scene_dup_done: "씬을 복제했어요.",
+    scene_min: "씬은 최소 2개 필요해요.", scene_del_done: "씬을 삭제했어요. Ctrl+Z로 되돌릴 수 있어요.",
+    photo_added: "씬 {tag}에 내 사진을 넣었어요. 미리보기를 드래그해 위치를 조절하세요.",
+    bg_removed: "이 씬의 배경을 제거했어요.",
+    global_bg_changed: "전체 기본 배경 사진을 바꿨어요. (개별 씬 사진이 없는 씬에 적용됩니다)",
+    json_saved: "에피소드 JSON을 저장했어요.",
+    prompt_copied: "대본 프롬프트를 복사했어요. AI에 붙여넣고 돌려받은 JSON을 [JSON 불러오기]로 넣어 주세요.",
+    clipboard_blocked: "클립보드가 막혀 있어요. 직접 복사해 주세요.",
+    import_empty: "JSON 내용을 붙여넣거나 .json 파일을 선택해 주세요.",
+    episode_loaded: "에피소드 \"{title}\" 을(를) 불러왔어요.",
+    import_no_scenes: "scenes 배열이 비어 있거나 없습니다. 프롬프트 형식을 확인해 주세요.",
+    import_bad_json: "JSON을 읽지 못했어요. 중괄호 { }와 따옴표가 맞는지 확인해 주세요.",
+    import_no_scenes_file: "scenes 배열이 비어 있거나 없습니다.",
+    import_bad_file: "JSON 파일을 읽지 못했어요. ClipHook에서 내보낸 형식인지 확인해 주세요.",
+    undo_done: "실행취소했어요.", redo_done: "다시 실행했어요.",
+    gemini_key_needed: "설정에서 Gemini API 키를 입력하세요",
+    req_failed: "요청 실패 (HTTP {status})",
+    gen_text_resp: "이미지 대신 텍스트 응답: {text}",
+    gen_no_image: "응답에 이미지 데이터가 없습니다. 모델 ID 또는 프롬프트를 확인해 주세요.",
+    gen_done: "씬 {tag} 배경 이미지를 생성했어요!",
+    gen_failed: "생성 실패: {msg}",
+    gen_failed_toast: "이미지 생성에 실패했어요. 에러 메시지를 확인해 주세요.",
+    key_enter: "API 키를 입력해 주세요.",
+    key_saved_msg: "이 브라우저(localStorage)에 저장했습니다.",
+    key_saved_toast: "Gemini API 키를 저장했어요.",
+    key_deleted_msg: "저장된 API 키를 삭제했습니다.",
+    key_deleted_toast: "Gemini API 키를 삭제했어요.",
+    export_tab_warn: "탭을 벗어나면 녹화가 끊길 수 있어요. 화면을 켜 둬 주세요.",
+    export_unsupported: "이 브라우저는 영상 내보내기를 지원하지 않아요. Chrome·Edge에서 해 주세요.",
+    export_started: "내보내기를 시작했어요. 약 {sec}초 걸려요. 끝날 때까지 이 화면을 켜 두세요.",
+    exporting_pct: "내보내는 중 {pct}%", cancel_pct: "취소 ({pct}%)",
+    export_cancelled: "내보내기를 취소했어요.",
+    export_done: "{w}×{h} 영상(.webm)을 내려받았어요.",
+    export_done_free: " 워터마크 없는 렌더는 Pro에서 준비 중이에요.",
+    wl_contact_needed: "이메일 또는 연락처를 입력해 주세요.",
+    wl_consent_needed: "개인정보 수집·이용 동의에 체크해 주세요.",
+    wl_done: "얼리버드 신청이 접수되었습니다.", wl_failed: "전송 실패. 잠시 후 다시 시도해 주세요.",
+    wl_done_toast: "신청 완료!", network_error: "네트워크 오류",
+    draft_restored: "지난 작업을 복원했어요. 새로 시작하려면 대본 프리셋을 고르세요.",
+    cap_style_locked: "이 자막 스타일은 Pro 전용이에요.",
+    cap_style_set: "자막 스타일: {name}",
+    transition_suffix: " 전환", transition_locked: "이 전환 효과는 Pro 전용이에요.",
+    transition_set: "씬 전환: {name}",
+    export_4k_locked: "4K 내보내기는 Pro 전용이에요.",
+    export_res_set: "내보내기 해상도 {w}×{h}",
+    bgm_added: "BGM을 넣었어요. 영상 내보내기 때 함께 녹음됩니다. (음원 권리는 직접 확인하세요)",
+    bgm_removed: "BGM을 제거했어요.",
+    new_scene_headline: "새 씬\n*헤드라인*", new_scene_sub: "보조 문구를 입력하세요.", new_scene_caption: "“하단 자막을 입력하세요.”",
+    scene_added: "씬을 추가했어요.",
+    ai_credits: "AI 크레딧 {n}", pro_open: "Pro 기능이 열려 있어요", free_plan: "Free 플랜이에요",
+    auth_bad_cred: "이메일 또는 비밀번호가 맞지 않아요.",
+    auth_exists: "이미 가입된 이메일이에요. 로그인해 주세요.",
+    auth_pw_short: "비밀번호는 6자 이상으로 입력해 주세요.",
+    auth_confirm: "이메일 인증이 필요해요. 받은 메일의 링크를 눌러 주세요.",
+    auth_error: "로그인 중 문제가 생겼어요.",
+    auth_module_fail: "로그인 모듈을 불러오지 못했어요. 새로고침해 주세요.",
+    auth_enter: "이메일과 비밀번호를 입력해 주세요.",
+    signup_done: "가입하고 로그인했어요.",
+    signup_confirm: "가입했어요. 이메일로 온 인증 링크를 누른 뒤 로그인해 주세요.",
+    login_done: "로그인했어요.", logout_done: "로그아웃했어요.",
+    cloud_login_save: "로그인 후 클라우드에 저장할 수 있어요.",
+    cloud_saved: "클라우드에 저장했어요.", cloud_save_failed: "클라우드 저장 실패: {msg}",
+    cloud_login_load: "로그인 후 클라우드에서 불러올 수 있어요.",
+    cloud_loading: "불러오는 중…", cloud_load_failed: "불러오기 실패: {msg}",
+    cloud_empty: "저장된 에피소드가 없어요. 먼저 [클라우드 저장]을 눌러 보세요.",
+    cloud_loaded: "클라우드 에피소드를 불러왔어요.",
+    cloud_bad_format: "에피소드 형식이 맞지 않아 불러오지 못했어요.",
+    date_locale: "ko-KR"
+  },
+  en: {
+    doc_title: "ClipHook — 9:16 Shorts Motion Studio",
+    meta_desc: "A free web studio for 9:16 Shorts and Reels motion graphics with editorial backgrounds and typography. Add your script and export a 1080×1920 video right away.",
+    subtitle: "9:16 Motion Studio", nav_label: "Switch view",
+    nav_studio: "Editor", nav_pricing: "Pricing", nav_settings: "Settings",
+    undo: "↩ Undo", undo_title: "Undo (Ctrl+Z)", redo: "↪ Redo", redo_title: "Redo (Ctrl+Y)",
+    help: "How to use", import_json: "Import JSON", export_json: "Export JSON",
+    copy_prompt: "Copy prompt", export_video: "Export video",
+    cloud_save: "Save to cloud", cloud_load: "Load from cloud",
+    login: "Log in", logout: "Log out",
+    play: "Play", pause: "Pause", restart: "Restart",
+    bg_theme: "Background · Theme", bg_theme_hint: "Applies to the whole style", caption_style_word: "Caption style",
+    theme_cinema: "Cinematic Dark", theme_cinema_sub: "Dark tone · Gold", theme_cinema_mini: "Cinema",
+    theme_minimal: "Minimal White", theme_minimal_sub: "Bright tone · Black", theme_minimal_mini: "Minimal",
+    theme_neon: "Neon Gradient", theme_neon_sub: "Purple-blue · Hip", theme_neon_mini: "Neon",
+    theme_wood: "Warm Wood", theme_wood_sub: "Beige · Brown", theme_wood_mini: "Warm Wood",
+    theme_mag: "Magazine", theme_mag_sub: "Big type · Whitespace",
+    theme_glass: "Glass", theme_glass_sub: "Glass texture · Blur", theme_glass_mini: "Glass",
+    overlay_label: "Background darkness (overlay)",
+    upload_bg: "+ Upload a default background photo",
+    caption_group: "Caption style", caption_group_hint: "Short-form caption presets",
+    trans_group: "Transitions · Music · Export",
+    bgm_upload: "+ Upload BGM music file (mp3)", bgm_volume: "BGM volume", bgm_remove: "Remove BGM",
+    export_res: "Export resolution", res_fast: "720×1280 (fast)", res_default: "1080×1920 (default)", res_4k: "2160×3840 4K · Pro",
+    templates: "Template gallery", templates_hint: "One-click samples",
+    handle_title: "Handle · Episode title", handle_ph: "@handle", ep_title_ph: "Episode title",
+    scene_edit: "Edit scenes", scene_edit_hint: "(*highlight* · / line break)",
+    add_scene: "+ Add scene (max 8)",
+    pricing_eyebrow: "Pricing",
+    pricing_h1: "Weekly 9:16 Shorts<br/>without editing software.",
+    price_free: "$0", price_free_per: "/ forever",
+    price_pro: "$9.99", price_team: "$34.99", price_per_month: "/ mo",
+    free_f1: "6 editorial photo backgrounds & themes", free_f2: "Edit 5 scenes live with preview",
+    free_f3: "1080×1920 video export (with watermark · WebM)", free_f4: "Your own photo backgrounds · JSON save/load",
+    free_f5: "AI backgrounds with your own Gemini API key (you pay for key usage)",
+    pro_f1: "Watermark-free 1080×1920 · 4K video renders", pro_f2: "All Pro templates & caption styles",
+    pro_f3: "Save brand logo · font presets", pro_f4: "Unlimited cloud episode storage",
+    team_f1: "Unlimited brand kits per client", team_f2: "Team sharing · approval workflow", team_f3: "API · automated batch rendering",
+    back_editor: "Back to editor", join_waitlist: "Join waitlist", contact_us: "Contact us",
+    pricing_note: "Pro and Team are coming soon. Payments aren't open yet — join the waitlist for now.",
+    wl_title: "Join the early-bird waitlist", wl_contact_ph: "Email or contact (required)", wl_topic_ph: "Channel topic (e.g. lighting/fashion/café)",
+    wl_consent: "Your contact info is used only for ClipHook early-bird waitlist updates and is never shared. You can unsubscribe at any time. (required)",
+    wl_submit: "Join the waitlist",
+    settings_eyebrow: "Settings · AI image generation",
+    settings_h1: "Create 9:16 scene backgrounds<br/>with your Gemini API key.",
+    gemini_key: "Gemini API key", key_unset: "Not set", key_saved: "Saved (localStorage)",
+    settings_desc: "Your API key is stored <strong>only in this browser's localStorage</strong> and is never sent to ClipHook servers or anywhere else. Image requests go directly from your browser to the Google Gemini API.",
+    api_key_label: "API key", model_label: "Image model ID",
+    key_save: "Save key", key_delete: "Delete key", key_issue: "Get a key at Google AI Studio ↗",
+    import_title: "Import a JSON script", close: "Close",
+    import_desc: "Paste the JSON your AI gave you. (A <code>```json</code> code block is read automatically.)",
+    import_file: "+ Load from a .json file", cancel: "Cancel", apply: "Apply",
+    onboard_title: "Your first ClipHook video in 1 minute",
+    onboard_1: "<strong>Pick a template</strong> — tap a topic sample in the gallery on the right to start instantly.",
+    onboard_2: "<strong>Just change the words</strong> — edit scene headlines and captions and the preview updates live. Add a photo or AI background per scene.",
+    onboard_3: "<strong>Export</strong> — choose a caption style, transition and BGM, then export your video. The free plan includes a watermark.",
+    onboard_keys: "Shortcuts: Space play/pause · ←/→ scenes · Ctrl+Z undo · Ctrl+S save JSON",
+    onboard_sample: "Start with a sample", onboard_start: "Start editing",
+    auth_title: "Log in to ClipHook",
+    auth_desc: "Log in to save episodes to the cloud and sync your Pro plan and AI credits. Free editing works without an account.",
+    email: "Email", password: "Password", password_ph: "6+ characters", signup: "Sign up",
+    cloud_title: "Cloud episodes", cloud_desc: "Tap a saved episode to load it.",
+    untitled: "Untitled", imported_title: "Imported episode",
+    cat_all: "All", cat_other: "Other", cat_ai: "AI · Automation", cat_biz: "Small business", cat_info: "Tips", cat_sell: "Selling",
+    scenes_unit: "{n} scenes", sec_unit: "{n}s", no_template_cat: "No templates in this category.",
+    pro_template_locked: "This template is Pro-only. Join the waitlist.",
+    template_loaded: "Loaded template \"{title}\". Just change the words and you're done.",
+    pro_feature: "This is a Pro feature. Join the waitlist.",
+    src_ai: "AI generated", src_upload: "Uploaded photo", src_global: "Global upload", src_theme: "Default theme",
+    scene_editing: "SCENE {tag} editing", field_sec: "Sec",
+    field_headline: "Headline (*highlight* · / line break)", ph_headline: "Headline",
+    field_sub: "Subtext", field_caption: "Bottom caption",
+    dup: "Duplicate", move_up: "↑ Up", move_down: "↓ Down", del: "Delete",
+    cur_bg: "Current scene background", photo_upload: "Upload photo", bg_remove: "Remove background",
+    scene_overlay: "Overlay for this scene", scene_overlay_custom: "Custom for this scene", overlay_global: "Use global",
+    zoom_label: "Zoom", drag_hint: "Drag the preview to reposition", pos_reset: "Reset position",
+    ai_prompt_label: "AI background prompt (9:16)", ai_prompt_ph: "Image generation prompt",
+    generating: "Generating...", regen: "Regenerate", ai_generate: "Generate AI image",
+    generating_status: "Generating a 9:16 background with Gemini...",
+    scene_max: "You can have up to 8 scenes.", scene_dup_done: "Scene duplicated.",
+    scene_min: "You need at least 2 scenes.", scene_del_done: "Scene deleted. Press Ctrl+Z to undo.",
+    photo_added: "Added your photo to scene {tag}. Drag the preview to reposition it.",
+    bg_removed: "Removed this scene's background.",
+    global_bg_changed: "Changed the default background photo. (Applies to scenes without their own photo.)",
+    json_saved: "Saved the episode JSON.",
+    prompt_copied: "Copied the script prompt. Paste it into your AI, then import the JSON it returns.",
+    clipboard_blocked: "Clipboard is blocked. Please copy it manually.",
+    import_empty: "Paste JSON or choose a .json file.",
+    episode_loaded: "Loaded episode \"{title}\".",
+    import_no_scenes: "The scenes array is empty or missing. Check the prompt format.",
+    import_bad_json: "Couldn't read the JSON. Check the braces { } and quotes.",
+    import_no_scenes_file: "The scenes array is empty or missing.",
+    import_bad_file: "Couldn't read the JSON file. Make sure it's in ClipHook format.",
+    undo_done: "Undone.", redo_done: "Redone.",
+    gemini_key_needed: "Enter your Gemini API key in Settings",
+    req_failed: "Request failed (HTTP {status})",
+    gen_text_resp: "Got text instead of an image: {text}",
+    gen_no_image: "No image data in the response. Check the model ID or prompt.",
+    gen_done: "Generated the background for scene {tag}!",
+    gen_failed: "Generation failed: {msg}",
+    gen_failed_toast: "Image generation failed. Check the error message.",
+    key_enter: "Please enter your API key.",
+    key_saved_msg: "Saved in this browser (localStorage).",
+    key_saved_toast: "Saved your Gemini API key.",
+    key_deleted_msg: "Deleted the saved API key.",
+    key_deleted_toast: "Deleted your Gemini API key.",
+    export_tab_warn: "Leaving this tab may interrupt recording. Keep the screen on.",
+    export_unsupported: "This browser doesn't support video export. Please use Chrome or Edge.",
+    export_started: "Export started. It takes about {sec}s. Keep this screen on until it finishes.",
+    exporting_pct: "Exporting {pct}%", cancel_pct: "Cancel ({pct}%)",
+    export_cancelled: "Export cancelled.",
+    export_done: "Downloaded the {w}×{h} video (.webm).",
+    export_done_free: " Watermark-free renders are coming with Pro.",
+    wl_contact_needed: "Please enter your email or contact info.",
+    wl_consent_needed: "Please check the privacy consent box.",
+    wl_done: "You're on the early-bird waitlist.", wl_failed: "Send failed. Please try again shortly.",
+    wl_done_toast: "You're in!", network_error: "Network error",
+    draft_restored: "Restored your last work. Pick a template to start fresh.",
+    cap_style_locked: "This caption style is Pro-only.",
+    cap_style_set: "Caption style: {name}",
+    transition_suffix: " transition", transition_locked: "This transition is Pro-only.",
+    transition_set: "Transition: {name}",
+    export_4k_locked: "4K export is Pro-only.",
+    export_res_set: "Export resolution {w}×{h}",
+    bgm_added: "BGM added. It will be recorded into your exported video. (Check music rights yourself.)",
+    bgm_removed: "BGM removed.",
+    new_scene_headline: "New scene\n*Headline*", new_scene_sub: "Enter subtext here.", new_scene_caption: "“Enter the bottom caption.”",
+    scene_added: "Scene added.",
+    ai_credits: "AI credits {n}", pro_open: "Pro features are unlocked", free_plan: "Free plan",
+    auth_bad_cred: "Email or password doesn't match.",
+    auth_exists: "This email is already registered. Please log in.",
+    auth_pw_short: "Password must be at least 6 characters.",
+    auth_confirm: "Email confirmation needed. Tap the link in your inbox.",
+    auth_error: "Something went wrong while logging in.",
+    auth_module_fail: "Couldn't load the login module. Please refresh.",
+    auth_enter: "Please enter your email and password.",
+    signup_done: "Signed up and logged in.",
+    signup_confirm: "Signed up. Tap the confirmation link in your email, then log in.",
+    login_done: "Logged in.", logout_done: "Logged out.",
+    cloud_login_save: "Log in to save to the cloud.",
+    cloud_saved: "Saved to the cloud.", cloud_save_failed: "Cloud save failed: {msg}",
+    cloud_login_load: "Log in to load from the cloud.",
+    cloud_loading: "Loading…", cloud_load_failed: "Load failed: {msg}",
+    cloud_empty: "No saved episodes yet. Tap [Save to cloud] first.",
+    cloud_loaded: "Loaded the cloud episode.",
+    cloud_bad_format: "That episode's format isn't valid, so it couldn't be loaded.",
+    date_locale: "en-US"
+  }
+};
+let lang = (() => {
+  const saved = localStorage.getItem(LANG_STORAGE);
+  if (saved === "ko" || saved === "en") return saved;
+  const nav = (navigator.language || "").toLowerCase();
+  return nav.startsWith("ko") ? "ko" : "en";
+})();
+const t = (key, vars) => {
+  let s = (I18N[lang] && I18N[lang][key]) ?? I18N.ko[key] ?? key;
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v));
+  return s;
+};
+const CAT_KEYS = { "전체": "cat_all", "기타": "cat_other", "AI·자동화": "cat_ai", "소상공인": "cat_biz", "정보": "cat_info", "판매": "cat_sell" };
+const catLabel = (cat) => t(CAT_KEYS[cat] || "cat_other");
+/* 정적 HTML 문자열: [선택자, 사전 키, 방식(text|html|placeholder|title|aria)] */
+const STATIC_I18N = [
+  [".sub-title", "subtitle"], [".mode-switch", "nav_label", "aria"],
+  ['[data-view="studio"]', "nav_studio"], ['[data-view="pricing"]', "nav_pricing"], ['[data-view="settings"]', "nav_settings"],
+  ["#btn-undo", "undo"], ["#btn-undo", "undo_title", "title"],
+  ["#btn-redo", "redo"], ["#btn-redo", "redo_title", "title"],
+  ["#btn-help", "help"], ["#btn-import-json", "import_json"], ["#btn-export-json", "export_json"],
+  ["#btn-copy-prompt", "copy_prompt"], ["#btn-export-video", "export_video"], ["#btn-export-video-2", "export_video"],
+  ["#btn-cloud-save", "cloud_save"], ["#btn-cloud-load", "cloud_load"],
+  ["#restart-btn", "restart"],
+  [".inspector .insp-group:nth-child(1) .insp-label", "bg_theme", "firstText"],
+  [".inspector .insp-group:nth-child(1) .hint", "bg_theme_hint"],
+  [".mt-cap", "caption_style_word", "all"],
+  ['[data-theme="theme-cinema-dark"] .tchip-meta strong', "theme_cinema"],
+  ['[data-theme="theme-cinema-dark"] .tchip-meta small', "theme_cinema_sub"],
+  ['[data-theme="theme-cinema-dark"] .mt-mid b', "theme_cinema_mini"],
+  ['[data-theme="theme-minimal-white"] .tchip-meta strong', "theme_minimal"],
+  ['[data-theme="theme-minimal-white"] .tchip-meta small', "theme_minimal_sub"],
+  ['[data-theme="theme-minimal-white"] .mt-mid b', "theme_minimal_mini"],
+  ['[data-theme="theme-neon-grad"] .tchip-meta strong', "theme_neon"],
+  ['[data-theme="theme-neon-grad"] .tchip-meta small', "theme_neon_sub"],
+  ['[data-theme="theme-neon-grad"] .mt-mid b', "theme_neon_mini"],
+  ['[data-theme="theme-warm-wood"] .tchip-meta strong', "theme_wood"],
+  ['[data-theme="theme-warm-wood"] .tchip-meta small', "theme_wood_sub"],
+  ['[data-theme="theme-warm-wood"] .mt-mid b', "theme_wood_mini"],
+  ['[data-theme="theme-magazine"] .tchip-meta strong', "theme_mag"],
+  ['[data-theme="theme-magazine"] .tchip-meta small', "theme_mag_sub"],
+  ['[data-theme="theme-glass"] .tchip-meta strong', "theme_glass"],
+  ['[data-theme="theme-glass"] .tchip-meta small', "theme_glass_sub"],
+  ['[data-theme="theme-glass"] .mt-mid b', "theme_glass_mini"],
+  [".overlay-ctrl .bg-adjust-row span", "overlay_label"],
+  [".upload-bar span", "upload_bg"],
+  [".inspector .insp-group:nth-child(2) .insp-label", "caption_group", "firstText"],
+  [".inspector .insp-group:nth-child(2) .hint", "caption_group_hint"],
+  [".inspector .insp-group:nth-child(3) .insp-label", "trans_group"],
+  ["#bgm-ctrl .bg-adjust-row span", "bgm_volume"],
+  ["#bgm-remove", "bgm_remove"],
+  ['label.field-lbl:has(#export-res) > span', "export_res"],
+  ['#export-res option[value="720"]', "res_fast"],
+  ['#export-res option[value="1080"]', "res_default"],
+  ['#export-res option[value="2160"]', "res_4k"],
+  [".inspector .insp-group:nth-child(4) .insp-label", "templates", "firstText"],
+  [".inspector .insp-group:nth-child(4) .hint", "templates_hint"],
+  [".inspector .insp-group:nth-child(5) .insp-label", "handle_title"],
+  ["#ch-input", "handle_ph", "placeholder"], ["#ch-input", "handle_title", "aria"],
+  ["#ep-input", "ep_title_ph", "placeholder"], ["#ep-input", "ep_title_ph", "aria"],
+  [".inspector .insp-group:nth-child(6) .insp-label", "scene_edit", "firstText"],
+  [".inspector .insp-group:nth-child(6) .hint", "scene_edit_hint"],
+  ["#btn-add-scene", "add_scene"],
+  ["#view-pricing .p-eyebrow", "pricing_eyebrow"],
+  ["#view-pricing .p-intro h1", "pricing_h1", "html"],
+  [".price-grid .p-card:nth-child(1) .p-num strong", "price_free"],
+  [".price-grid .p-card:nth-child(1) .p-num span", "price_free_per"],
+  [".price-grid .p-card:nth-child(2) .p-num strong", "price_pro"],
+  [".price-grid .p-card:nth-child(2) .p-num span", "price_per_month"],
+  [".price-grid .p-card:nth-child(3) .p-num strong", "price_team"],
+  [".price-grid .p-card:nth-child(3) .p-num span", "price_per_month"],
+  [".price-grid .p-card:nth-child(1) li:nth-child(1)", "free_f1"],
+  [".price-grid .p-card:nth-child(1) li:nth-child(2)", "free_f2"],
+  [".price-grid .p-card:nth-child(1) li:nth-child(3)", "free_f3"],
+  [".price-grid .p-card:nth-child(1) li:nth-child(4)", "free_f4"],
+  [".price-grid .p-card:nth-child(1) li:nth-child(5)", "free_f5"],
+  [".price-grid .p-card:nth-child(2) li:nth-child(1)", "pro_f1"],
+  [".price-grid .p-card:nth-child(2) li:nth-child(2)", "pro_f2"],
+  [".price-grid .p-card:nth-child(2) li:nth-child(3)", "pro_f3"],
+  [".price-grid .p-card:nth-child(2) li:nth-child(4)", "pro_f4"],
+  [".price-grid .p-card:nth-child(3) li:nth-child(1)", "team_f1"],
+  [".price-grid .p-card:nth-child(3) li:nth-child(2)", "team_f2"],
+  [".price-grid .p-card:nth-child(3) li:nth-child(3)", "team_f3"],
+  ['[data-plan="Free"]', "back_editor"], ['[data-plan="Pro"]', "join_waitlist"], ['[data-plan="Team"]', "contact_us"],
+  [".p-note", "pricing_note"],
+  ["#wl-box h3", "wl_title"],
+  ["#wl-contact", "wl_contact_ph", "placeholder"], ["#wl-contact", "wl_contact_ph", "aria"],
+  ["#wl-topic", "wl_topic_ph", "placeholder"], ["#wl-topic", "wl_topic_ph", "aria"],
+  [".consent span", "wl_consent"], ["#wl-submit", "wl_submit"],
+  ["#view-settings .p-eyebrow", "settings_eyebrow"],
+  ["#view-settings .p-intro h1", "settings_h1", "html"],
+  [".settings-head h3", "gemini_key"],
+  [".settings-desc", "settings_desc", "html"],
+  ['label.field-lbl:has(#gemini-key-input) > span', "api_key_label"],
+  ['label.field-lbl:has(#gemini-model-input) > span', "model_label"],
+  ["#btn-save-gemini", "key_save"], ["#btn-clear-gemini", "key_delete"],
+  [".settings-actions .link-btn", "key_issue"],
+  ["#import-title", "import_title"], ["#btn-close-import", "close", "aria"],
+  ["#import-modal .modal-desc", "import_desc", "html"],
+  ["#import-modal .file-btn", "import_file", "firstText"],
+  ["#btn-cancel-import", "cancel"], ["#btn-apply-import", "apply"],
+  ["#onboard-title", "onboard_title"], ["#btn-close-onboard", "close", "aria"],
+  [".onboard-steps li:nth-child(1)", "onboard_1", "html"],
+  [".onboard-steps li:nth-child(2)", "onboard_2", "html"],
+  [".onboard-steps li:nth-child(3)", "onboard_3", "html"],
+  ["#onboard-modal .modal-desc", "onboard_keys"],
+  ["#btn-onboard-sample", "onboard_sample"], ["#btn-onboard-start", "onboard_start"],
+  ["#auth-title", "auth_title"], ["#btn-close-auth", "close", "aria"],
+  ["#auth-modal .modal-desc", "auth_desc"],
+  ['label.field-lbl:has(#auth-email) > span', "email"],
+  ['label.field-lbl:has(#auth-password) > span', "password"],
+  ["#auth-password", "password_ph", "placeholder"],
+  ["#btn-auth-signup", "signup"], ["#btn-auth-signin", "login"],
+  ["#cloud-title", "cloud_title"], ["#btn-close-cloud", "close", "aria"],
+  ["#cloud-modal .modal-desc", "cloud_desc"]
+];
+function applyI18n() {
+  document.documentElement.lang = lang;
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute("content", t("meta_desc"));
+  for (const [sel, key, mode] of STATIC_I18N) {
+    const els = mode === "all" ? document.querySelectorAll(sel) : [document.querySelector(sel)];
+    els.forEach(el => {
+      if (!el) return;
+      const val = t(key);
+      if (mode === "html") el.innerHTML = val;
+      else if (mode === "placeholder") el.placeholder = val;
+      else if (mode === "title") el.title = val;
+      else if (mode === "aria") el.setAttribute("aria-label", val);
+      else if (mode === "firstText") {
+        const node = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+        if (node) node.textContent = val + " ";
+        else el.textContent = val;
+      } else el.textContent = val;
+    });
+  }
+  document.querySelectorAll("[data-lang-btn]").forEach(b => {
+    b.classList.toggle("active", b.dataset.langBtn === lang);
+    b.setAttribute("aria-pressed", String(b.dataset.langBtn === lang));
+  });
+  const bgmLabel = document.getElementById("bgm-label");
+  if (bgmLabel && bgmLabel.textContent.trim().startsWith("+")) bgmLabel.textContent = t("bgm_upload");
+}
+function setLang(next) {
+  if (next !== "ko" && next !== "en") return;
+  lang = next;
+  localStorage.setItem(LANG_STORAGE, lang);
+  applyI18n();
+  renderPresets();
+  renderEditors();
+  renderStyleChips();
+  refreshAuthUI();
+  refreshGeminiStatus();
+  updateEpTitle();
+  const pb = document.getElementById("play-btn");
+  if (pb) pb.textContent = playing ? t("pause") : t("play");
+}
+document.querySelectorAll("[data-lang-btn]").forEach(b => {
+  b.onclick = () => setLang(b.dataset.langBtn);
+});
+
+
 const WAITLIST_ENDPOINT = "https://formspree.io/f/maejanka";
 const GEMINI_KEY_STORAGE = "cliphook_gemini_api_key";
 const GEMINI_MODEL_STORAGE = "cliphook_gemini_model";
@@ -123,26 +584,117 @@ const PRESETS = [
 
 ];
 
-let state = structuredClone(PRESETS[0]);
+
+/* 영어 템플릿: id는 한국어 프리셋과 같고 문구만 영어예요. */
+const PRESETS_EN = {
+  "ai-team": {
+    title: "I work solo, but I have 15 employees",
+    scenes: [
+      { tag: "01", kicker: "TRIPLE HOOK", headline: "Using AI *one by one*\nis painfully slow", sub: "Still asking it one question at a time?", caption: "“Still asking AI one question at a time?”", sec: 4 },
+      { tag: "02", kicker: "TIME LEAK", headline: "Copy-paste all day,\n*day over*", sub: "Writing window, image window, dev window… re-explaining everything wastes time.", caption: "“Copy-pasting between tools eats my whole day.”", sec: 7 },
+      { tag: "03", kicker: "SYSTEM", headline: "*15 AI employees*\nas one team", sub: "Strategy, dev, writing, marketing, 3D — grouped by role.", caption: "“I put 15 role-based AI employees in one folder.”", sec: 10 },
+      { tag: "04", kicker: "ONE CLICK", headline: "Pick a goal →\n*team auto-assembles*", sub: "One prompt handles photos, captions and localization.", caption: "“One goal button and the right people move in order.”", sec: 11 },
+      { tag: "05", kicker: "NEXT", headline: "Solo, but a\n*full company*", sub: "Next episode: shipping it for real.", caption: "“Next time I'll show the actual launch. Still…”", sec: 10 }
+    ]
+  },
+  "bizkit-margin": {
+    title: "Selling a lot, but no money left — why?",
+    scenes: [
+      { tag: "01", kicker: "MARGIN CHECK", headline: "Sales are up, so\nwhy is *nothing left*?", sub: "90% of the time: fees and packaging left out of the math.", caption: "“Sold a lot but the account is empty? Check this.”", sec: 4 },
+      { tag: "02", kicker: "REAL COST", headline: "Ingredient cost only?\n*Always* an illusion", sub: "Packaging, card fees, platform fees — that's the real cost.", caption: "“Skip packaging and fees and your margin inflates.”", sec: 7 },
+      { tag: "03", kicker: "EXAMPLE", headline: "Sell it for $4.80,\nkeep *$2.48*", sub: "After 44.8% cost & packaging and 3.5% fees: a real 51.7% margin.", caption: "“One $4.80 item leaves $2.48 in real profit.”", sec: 8 },
+      { tag: "04", kicker: "ALERT", headline: "Costs go up,\n*losing items* flagged", sub: "Spot loss-making menu items from your saved price list.", caption: "“See which items lose money the day costs rise.”", sec: 7 },
+      { tag: "05", kicker: "FREE TOOL", headline: "No sign-up,\ncalculate *right now*", sub: "Open all 9 business types free from the profile link.", caption: "“Check it at BizKit All, link in profile.”", sec: 6 }
+    ]
+  },
+  "tips-list": {
+    title: "Why lighting changes the whole room",
+    scenes: [
+      { tag: "01", kicker: "LIGHTING", headline: "Before furniture,\nchange the *light*", sub: "One color temperature shift changes the whole mood.", caption: "“Want a new vibe at home? Start with the light.”", sec: 4 },
+      { tag: "02", kicker: "3000K", headline: "Evenings love warm\n*3000K* light", sub: "Indirect light washing the wall rests your eyes.", caption: "“Living rooms and bedrooms feel best at 3000K.”", sec: 7 },
+      { tag: "03", kicker: "4000K", headline: "Kitchens & closets:\n*4000K* neutral white", sub: "Where food and clothing colors look most natural.", caption: "“Kitchens and closets suit clean 4000K.”", sec: 7 },
+      { tag: "04", kicker: "TIP", headline: "Main light off,\n*indirect only*", sub: "Low light plus shadow contrast creates a hotel mood.", caption: "“At night, turn the main light off. Indirect only.”", sec: 7 },
+      { tag: "05", kicker: "SAVE", headline: "Color temp by room —\n*save this*", sub: "Saves you the guesswork when buying bulbs.", caption: "“Save this for your next bulb run.”", sec: 6 }
+    ]
+  },
+  "cafe-promo": {
+    title: "The café Reels formula that builds regulars",
+    scenes: [
+      { tag: "01", kicker: "HOOK", headline: "Why do people\n*line up* here?", sub: "Curiosity in the first 3 seconds is everything.", caption: "“Why the line? Give me 30 seconds.”", sec: 4 },
+      { tag: "02", kicker: "MENU", headline: "Push *one*\nsignature item", sub: "Too many menu items, nothing sticks.", caption: "“Show one signature item, again and again.”", sec: 6 },
+      { tag: "03", kicker: "PROCESS", headline: "Film the process\n*as it happens*", sub: "Hands at work build trust.", caption: "“The process sells better than the final plate.”", sec: 7 },
+      { tag: "04", kicker: "REVIEW", headline: "One customer quote\nbeats *ten ads*", sub: "Put short reviews on screen, big.", caption: "“Post reviews as-is. Don't polish them.”", sec: 6 },
+      { tag: "05", kicker: "CTA", headline: "We're open today —\n*save* this & come", sub: "Location and hours, clear at the end.", caption: "“Save this and come by this weekend.”", sec: 5 }
+    ]
+  },
+  "product-hook": {
+    title: "How to sell a product in 3 seconds",
+    scenes: [
+      { tag: "01", kicker: "HOOK", headline: "Still doing this\n*by hand*?", sub: "Poke the pain first. That's the hook.", caption: "“Still doing this by hand?”", sec: 4 },
+      { tag: "02", kicker: "PROBLEM", headline: "Time passes,\n*results* don't", sub: "Show the problem and it becomes their story.", caption: "“That daily annoyance — you know it.”", sec: 6 },
+      { tag: "03", kicker: "SOLUTION", headline: "One button,\ndone in *10 seconds*", sub: "Show the fix short and big.", caption: "“One button. Done in 10 seconds.”", sec: 7 },
+      { tag: "04", kicker: "PROOF", headline: "Before & after\nis the *proof*", sub: "Numbers and before/after shots close the sale.", caption: "“Show before and after side by side.”", sec: 6 },
+      { tag: "05", kicker: "CTA", headline: "*Check it* at the\nprofile link", sub: "Ask for exactly one action.", caption: "“Check it at the profile link.”", sec: 5 }
+    ]
+  },
+  "study-tip": {
+    title: "How to memorize the night before an exam",
+    scenes: [
+      { tag: "01", kicker: "HOOK", headline: "Even cramming\nhas an *order*", sub: "Reading at random leaves nothing behind.", caption: "“Night before the exam? Change the order.”", sec: 4 },
+      { tag: "02", kicker: "STEP 1", headline: "Start from past papers,\nwork *backwards*", sub: "Narrow down to what actually gets asked.", caption: "“Start with what repeats in past papers.”", sec: 6 },
+      { tag: "03", kicker: "STEP 2", headline: "Explain it\n*out loud*", sub: "If you can't explain it, you don't know it.", caption: "“Talk it through like you're teaching someone.”", sec: 7 },
+      { tag: "04", kicker: "STEP 3", headline: "Redo only\nwhat you *got wrong*", sub: "Drop what you already know.", caption: "“Repeat only the wrong ones.”", sec: 6 },
+      { tag: "05", kicker: "SAVE", headline: "*Save* this order", sub: "Use it again next exam.", caption: "“Save this for the night before.”", sec: 5 }
+    ]
+  },
+  "realestate": {
+    title: "5 things to check when viewing a home",
+    scenes: [
+      { tag: "01", kicker: "HOOK", headline: "Never sign based\non *photos alone*", sub: "Some things only show up in person.", caption: "“Don't sign based on photos alone.”", sec: 4 },
+      { tag: "02", kicker: "CHECK 1", headline: "Visit *twice*:\nday and night", sub: "Noise and sunlight change by the hour.", caption: "“Go twice — daytime and nighttime.”", sec: 6 },
+      { tag: "03", kicker: "CHECK 2", headline: "Test water pressure\n& drainage *yourself*", sub: "You only learn shower pressure by living there.", caption: "“Turn the water on yourself.”", sec: 7 },
+      { tag: "04", kicker: "CHECK 3", headline: "Check the fees\nin *numbers*", sub: "Monthly fixed costs are the real rent.", caption: "“Check the fee breakdown in numbers.”", sec: 6 },
+      { tag: "05", kicker: "SAVE", headline: "*Save* the checklist\nbefore you go", sub: "Tick items off on site.", caption: "“Save this and check on site.”", sec: 5 }
+    ]
+  }
+};
+const localizedPreset = (p) => {
+  if (lang !== "en" || !PRESETS_EN[p.id]) return p;
+  const en = PRESETS_EN[p.id];
+  return { ...p, title: en.title, scenes: structuredClone(en.scenes) };
+};
+
+let state = structuredClone(localizedPreset(PRESETS[0]));
 state.captionStyle = "cap-basic"; state.transition = "fade"; state.exportRes = 1080;
 let idx = 0, elapsed = 0, playing = true, last = performance.now(), customBg = false, uploadedBgSrc = "";
 const sceneGenState = {};
 const CAPTION_STYLES = [
-  { id: "cap-basic", name: "기본", desc: "깔끔한 박스" },
-  { id: "cap-bold-yellow", name: "굵은 노랑", desc: "숏폼 정석" },
-  { id: "cap-minimal", name: "미니멀", desc: "박스 없이 그림자" },
-  { id: "cap-neon", name: "네온", desc: "힙한 발광", pro: true },
-  { id: "cap-magazine", name: "매거진", desc: "빨간 강조", pro: true }
+  { id: "cap-basic", name: "기본", nameEn: "Basic", desc: "깔끔한 박스", descEn: "Clean box" },
+  { id: "cap-bold-yellow", name: "굵은 노랑", nameEn: "Bold Yellow", desc: "숏폼 정석", descEn: "Short-form classic" },
+  { id: "cap-minimal", name: "미니멀", nameEn: "Minimal", desc: "박스 없이 그림자", descEn: "Shadow, no box" },
+  { id: "cap-neon", name: "네온", nameEn: "Neon", desc: "힙한 발광", descEn: "Hip glow", pro: true },
+  { id: "cap-magazine", name: "매거진", nameEn: "Magazine", desc: "빨간 강조", descEn: "Red accent", pro: true }
 ];
 const TRANSITIONS = [
-  { id: "fade", name: "페이드" },
-  { id: "slide", name: "슬라이드" },
-  { id: "zoom", name: "줌인" },
-  { id: "pop", name: "팝", pro: true }
+  { id: "fade", name: "페이드", nameEn: "Fade" },
+  { id: "slide", name: "슬라이드", nameEn: "Slide" },
+  { id: "zoom", name: "줌인", nameEn: "Zoom in" },
+  { id: "pop", name: "팝", nameEn: "Pop", pro: true }
 ];
-const PLAN_KEY = "cliphook_plan";
-const isPro = () => localStorage.getItem(PLAN_KEY) === "pro";
+/* Supabase 계정 상태. 플랜은 profiles 테이블이 기준이며, 비로그인은 Free로 취급해요. */
+let currentUser = null;
+let currentProfile = null;
+let currentCloudEpisodeId = null;
+const isPro = () => {
+  if (!currentUser || !currentProfile) return false;
+  if (!["pro", "team"].includes(currentProfile.plan)) return false;
+  if (!currentProfile.plan_expires_at) return true;
+  return new Date(currentProfile.plan_expires_at).getTime() > Date.now();
+};
 let presetFilter = "전체";
+const capName = (c) => lang === "en" ? (c.nameEn || c.name) : c.name;
+const capDesc = (c) => lang === "en" ? (c.descEn || c.desc) : c.desc;
+const trName = (x) => lang === "en" ? (x.nameEn || x.name) : x.name;
 let bgmAudio = null, bgmUrl = "", bgmName = "";
 function applyCaptionStyle() {
   const id = CAPTION_STYLES.some(c => c.id === state.captionStyle) ? state.captionStyle : "cap-basic";
@@ -158,7 +710,7 @@ function applyTransition() {
   document.querySelectorAll("[data-transition]").forEach(b => b.classList.toggle("active", b.dataset.transition === id));
 }
 function goPricing(msg) {
-  toast(msg || "Pro에서 열리는 기능이에요. 대기열에 신청해 주세요.", 3500);
+  toast(msg || t("pro_feature"), 3500);
   document.querySelector('[data-view="pricing"]').click();
 }
 
@@ -226,8 +778,8 @@ function restoreSnapshot(json) {
   try { loadEpisode(JSON.parse(json)); } catch {}
   historyLock = false; lastSnapshot = snapshot(); refreshHistoryBtns();
 }
-function undo() { if (!historyStack.length) return; redoStack.push(snapshot()); restoreSnapshot(historyStack.pop()); toast("실행취소했어요."); }
-function redo() { if (!redoStack.length) return; historyStack.push(snapshot()); restoreSnapshot(redoStack.pop()); toast("다시 실행했어요."); }
+function undo() { if (!historyStack.length) return; redoStack.push(snapshot()); restoreSnapshot(historyStack.pop()); toast(t("undo_done")); }
+function redo() { if (!redoStack.length) return; historyStack.push(snapshot()); restoreSnapshot(redoStack.pop()); toast(t("redo_done")); }
 function saveDraftSoon() {
   pushHistory();
   clearTimeout(draftTimer);
@@ -351,8 +903,8 @@ const totalMs = () => state.scenes.reduce((a, b) => a + Math.max(2, Number(b.sec
 const fileBase = () => String(state.title || "").trim().replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "-").slice(0, 40) || state.id || "cliphook";
 
 function updateEpTitle() {
-  epTitleView.textContent = state.title || "제목 없음";
-  document.title = state.title ? `${state.title} · ClipHook` : "ClipHook — 9:16 쇼츠 모션 스튜디오";
+  epTitleView.textContent = state.title || t("untitled");
+  document.title = state.title ? `${state.title} · ClipHook` : t("doc_title");
 }
 
 document.querySelectorAll(".nav-tab").forEach(btn => {
@@ -383,22 +935,22 @@ function renderPresets() {
   const cats = ["전체", ...new Set(PRESETS.map(p => p.cat || "기타"))];
   const filterEl = document.getElementById("preset-filter");
   if (filterEl) {
-    filterEl.innerHTML = cats.map(c => `<button class="mini-chip ${c === presetFilter ? "active" : ""}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`).join("");
+    filterEl.innerHTML = cats.map(c => `<button class="mini-chip ${c === presetFilter ? "active" : ""}" data-cat="${esc(c)}" type="button">${esc(catLabel(c))}</button>`).join("");
     filterEl.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { presetFilter = b.dataset.cat; renderPresets(); });
   }
   const list = PRESETS.filter(p => presetFilter === "전체" || (p.cat || "기타") === presetFilter);
   presetRow.innerHTML = list.map(p => `
     <button class="preset-btn ${p.id === state.id ? "active" : ""} ${p.pro && !isPro() ? "locked" : ""}" data-p="${p.id}" type="button">
-      <span class="preset-main"><strong>${esc(p.title)}</strong><small class="preset-sub">${esc(p.cat || "")} · ${p.scenes.length}씬 · ${p.scenes.reduce((a,b)=>a+(Number(b.sec)||5),0)}초</small></span>
+      <span class="preset-main"><strong>${esc(localizedPreset(p).title)}</strong><small class="preset-sub">${esc(catLabel(p.cat || "기타"))} · ${t("scenes_unit",{n:p.scenes.length})} · ${t("sec_unit",{n:p.scenes.reduce((a,b)=>a+(Number(b.sec)||5),0)})}</small></span>
       <small>${p.pro && !isPro() ? "🔒 Pro" : p.badge}</small>
     </button>
-  `).join("") || '<p class="hint">이 카테고리 템플릿이 없어요.</p>';
+  `).join("") || `<p class="hint">${t("no_template_cat")}</p>`;
   presetRow.querySelectorAll("[data-p]").forEach(btn => {
     btn.onclick = () => {
       const preset = PRESETS.find(p => p.id === btn.dataset.p);
-      if (preset.pro && !isPro()) return goPricing("이 템플릿은 Pro 전용이에요. 대기열에 신청해 주세요.");
+      if (preset.pro && !isPro()) return goPricing(t("pro_template_locked"));
       customBg = false;
-      state = structuredClone(preset);
+      state = structuredClone(localizedPreset(preset));
       state.captionStyle = state.captionStyle || "cap-basic";
       state.transition = state.transition || "fade";
       state.exportRes = state.exportRes || 1080;
@@ -412,7 +964,7 @@ function renderPresets() {
       renderEditors();
       applyCaptionStyle(); applyTransition(); syncExportRes();
       applyScene(0);
-      toast(`템플릿 "${state.title}" 을(를) 불러왔어요. 글자만 바꾸면 완성돼요.`);
+      toast(t("template_loaded", { title: state.title }));
     };
   });
 }
@@ -442,7 +994,7 @@ function renderEditors() {
 
   // 지금 편집 중인 씬만 펼치고, 나머지는 한 줄로 접어요.
   sceneList.innerHTML = state.scenes.map((s, i) => {
-    const srcLabel = s.bgImage ? (s.bgSource === "ai" ? "AI 생성" : "업로드 사진") : (customBg ? "전체 업로드" : "기본 테마");
+    const srcLabel = s.bgImage ? (s.bgSource === "ai" ? t("src_ai") : t("src_upload")) : (customBg ? t("src_global") : t("src_theme"));
     const srcCls = s.bgImage ? (s.bgSource === "ai" ? "ai" : "upload") : "";
     if (i !== idx) {
       const peek = esc(String(s.headline || "").replace(/\n/g, " ").replace(/\*/g, "").slice(0, 20));
@@ -450,7 +1002,7 @@ function renderEditors() {
         <div class="scene-box">
           <button class="scene-box-head" type="button" data-jump="${i}" aria-expanded="false">
             <span>SCENE ${s.tag}</span>
-            <span class="sb-peek">${srcLabel} · ${s.sec}초 · ${peek}</span>
+            <span class="sb-peek">${srcLabel} · ${t("sec_unit",{n:s.sec})} · ${peek}</span>
           </button>
         </div>`;
     }
@@ -460,68 +1012,68 @@ function renderEditors() {
     return `
       <div class="scene-box open">
         <button class="scene-box-head" type="button" data-jump="${i}" aria-expanded="true">
-          <span>SCENE ${s.tag} 편집 중</span>
-          <span class="sb-peek">${s.sec}초</span>
+          <span>${t("scene_editing",{tag:s.tag})}</span>
+          <span class="sb-peek">${t("sec_unit",{n:s.sec})}</span>
         </button>
-        <label class="field">초
+        <label class="field">${t("field_sec")}
           <input type="number" min="2" max="20" value="${s.sec}" data-f="sec" data-i="${i}" style="width:70px" />
         </label>
-        <label class="field">헤드라인 (*강조* · / 줄바꿈)
-          <input type="text" value="${esc(s.headline.replace(/\n/g," / "))}" data-f="headline" data-i="${i}" placeholder="헤드라인" />
+        <label class="field">${t("field_headline")}
+          <input type="text" value="${esc(s.headline.replace(/\n/g," / "))}" data-f="headline" data-i="${i}" placeholder="${t("ph_headline")}" />
         </label>
-        <label class="field">보조 문구
-          <input type="text" value="${esc(s.sub)}" data-f="sub" data-i="${i}" placeholder="보조 문구" />
+        <label class="field">${t("field_sub")}
+          <input type="text" value="${esc(s.sub)}" data-f="sub" data-i="${i}" placeholder="${t("field_sub")}" />
         </label>
-        <label class="field">하단 자막
-          <input type="text" value="${esc(s.caption)}" data-f="caption" data-i="${i}" placeholder="하단 자막" />
+        <label class="field">${t("field_caption")}
+          <input type="text" value="${esc(s.caption)}" data-f="caption" data-i="${i}" placeholder="${t("field_caption")}" />
         </label>
         <div class="scene-ops">
-          <button class="ghost-btn" type="button" data-scene-dup="${i}">복제</button>
-          <button class="ghost-btn" type="button" data-scene-up="${i}" ${i===0?"disabled":""}>↑ 위로</button>
-          <button class="ghost-btn" type="button" data-scene-down="${i}" ${i===state.scenes.length-1?"disabled":""}>↓ 아래로</button>
-          <button class="ghost-btn danger" type="button" data-scene-del="${i}" ${state.scenes.length<=2?"disabled":""}>삭제</button>
+          <button class="ghost-btn" type="button" data-scene-dup="${i}">${t("dup")}</button>
+          <button class="ghost-btn" type="button" data-scene-up="${i}" ${i===0?"disabled":""}>${t("move_up")}</button>
+          <button class="ghost-btn" type="button" data-scene-down="${i}" ${i===state.scenes.length-1?"disabled":""}>${t("move_down")}</button>
+          <button class="ghost-btn danger" type="button" data-scene-del="${i}" ${state.scenes.length<=2?"disabled":""}>${t("del")}</button>
         </div>
         <div class="scene-ai-box">
           <div class="bg-source-row">
-            <span>현재 씬 배경</span>
+            <span>${t("cur_bg")}</span>
             <span class="bg-src-badge ${srcCls}">${srcLabel}</span>
           </div>
           <div class="scene-ai-actions">
-            <label class="ghost-btn file-btn">사진 업로드
+            <label class="ghost-btn file-btn">${t("photo_upload")}
               <input type="file" accept="image/*" data-upload-scene="${i}" hidden />
             </label>
-          ${s.bgImage ? `<button class="ghost-btn" type="button" data-clear-bg="${i}">배경 제거</button>` : ""}
+          ${s.bgImage ? `<button class="ghost-btn" type="button" data-clear-bg="${i}">${t("bg_remove")}</button>` : ""}
           </div>
           <div class="bg-adjust-box">
             <div class="bg-adjust-row">
-              <span>이 씬 오버레이 강도</span>
+              <span>${t("scene_overlay")}</span>
               <input type="range" min="0" max="90" step="5" value="${ovPct}" data-overlay-scene="${i}" />
               <span id="scene-ov-val">${ovPct}%</span>
             </div>
-            ${hasOvOverride ? `<div class="bg-adjust-row"><span class="bg-drag-hint">씬별 개별 설정 중</span><button class="ghost-btn" type="button" data-reset-ov="${i}" style="padding:2px 8px;font-size:11px">전체 값으로</button></div>` : ""}
+            ${hasOvOverride ? `<div class="bg-adjust-row"><span class="bg-drag-hint">${t("scene_overlay_custom")}</span><button class="ghost-btn" type="button" data-reset-ov="${i}" style="padding:2px 8px;font-size:11px">${t("overlay_global")}</button></div>` : ""}
           </div>
           ${s.bgImage ? `
             <div class="bg-adjust-box">
               <div class="bg-adjust-row">
-                <span>확대/축소</span>
+                <span>${t("zoom_label")}</span>
                 <input type="range" min="100" max="250" step="5" value="${scPct}" data-scale-scene="${i}" />
                 <span id="bg-scale-val">${scPct}%</span>
               </div>
               <div class="bg-adjust-row">
-                <span class="bg-drag-hint">미리보기 화면을 드래그해 위치 조정</span>
-                <button class="ghost-btn" type="button" data-reset-pos="${i}" style="padding:3px 8px;font-size:11px">위치 초기화</button>
+                <span class="bg-drag-hint">${t("drag_hint")}</span>
+                <button class="ghost-btn" type="button" data-reset-pos="${i}" style="padding:3px 8px;font-size:11px">${t("pos_reset")}</button>
               </div>
             </div>
           ` : ""}
-          <label class="field">AI 배경 프롬프트 (9:16)
-            <textarea rows="2" data-f="imgPrompt" data-i="${i}" placeholder="이미지 생성 프롬프트">${esc(s.imgPrompt || defaultScenePrompt(s))}</textarea>
+          <label class="field">${t("ai_prompt_label")}
+            <textarea rows="2" data-f="imgPrompt" data-i="${i}" placeholder="${t("ai_prompt_ph")}">${esc(s.imgPrompt || defaultScenePrompt(s))}</textarea>
           </label>
           <div class="scene-ai-actions">
             <button class="solid-btn btn-ai-gen" type="button" data-gen="${i}" ${sceneGenState[i]?.loading ? "disabled" : ""}>
-              ${sceneGenState[i]?.loading ? '<span class="spinner"></span> 생성 중...' : (s.bgSource === "ai" && s.bgImage ? "다시 생성" : "AI 이미지 생성")}
+              ${sceneGenState[i]?.loading ? `<span class="spinner"></span> ${t("generating")}` : (s.bgSource === "ai" && s.bgImage ? t("regen") : t("ai_generate"))}
             </button>
           </div>
-          ${sceneGenState[i]?.loading ? '<div class="scene-ai-status">Gemini로 9:16 배경 이미지를 생성하고 있어요...</div>' : ""}
+          ${sceneGenState[i]?.loading ? `<div class="scene-ai-status">${t("generating_status")}</div>` : ""}
           ${sceneGenState[i]?.err ? `<div class="scene-ai-err">${esc(sceneGenState[i].err)}</div>` : ""}
         </div>
       </div>`;
@@ -530,13 +1082,13 @@ function renderEditors() {
   const retag = () => state.scenes.forEach((sc, k) => sc.tag = String(k + 1).padStart(2, "0"));
   sceneList.querySelectorAll("[data-scene-dup]").forEach(btn => btn.onclick = () => {
     const i = Number(btn.dataset.sceneDup);
-    if (state.scenes.length >= 8) return toast("씬은 최대 8개까지예요.");
-    state.scenes.splice(i + 1, 0, structuredClone(state.scenes[i])); retag(); jumpTo(i + 1); toast("씬을 복제했어요.");
+    if (state.scenes.length >= 8) return toast(t("scene_max"));
+    state.scenes.splice(i + 1, 0, structuredClone(state.scenes[i])); retag(); jumpTo(i + 1); toast(t("scene_dup_done"));
   });
   sceneList.querySelectorAll("[data-scene-del]").forEach(btn => btn.onclick = () => {
     const i = Number(btn.dataset.sceneDel);
-    if (state.scenes.length <= 2) return toast("씬은 최소 2개 필요해요.");
-    state.scenes.splice(i, 1); retag(); jumpTo(Math.max(0, i - 1)); toast("씬을 삭제했어요. Ctrl+Z로 되돌릴 수 있어요.");
+    if (state.scenes.length <= 2) return toast(t("scene_min"));
+    state.scenes.splice(i, 1); retag(); jumpTo(Math.max(0, i - 1)); toast(t("scene_del_done"));
   });
   sceneList.querySelectorAll("[data-scene-up],[data-scene-down]").forEach(btn => btn.onclick = () => {
     const i = Number(btn.dataset.sceneUp ?? btn.dataset.sceneDown);
@@ -565,7 +1117,7 @@ function renderEditors() {
         delete sceneGenState[i];
         applyScene(i, true);
         renderEditors();
-        toast(`씬 ${state.scenes[i].tag}에 내 사진을 넣었어요. 미리보기를 드래그해 위치를 조절하세요.`);
+        toast(t("photo_added", { tag: state.scenes[i].tag }));
       };
       reader.readAsDataURL(f);
       ev.target.value = "";
@@ -620,7 +1172,7 @@ function renderEditors() {
       delete sceneGenState[i];
       applyScene(i, true);
       renderEditors();
-      toast("이 씬의 배경을 제거했어요.");
+      toast(t("bg_removed"));
     };
   });
 
@@ -676,7 +1228,7 @@ function applyScene(i, instant = false) {
 function jumpTo(i) {
   elapsed = state.scenes.slice(0, i).reduce((a, b) => a + Math.max(2, Number(b.sec) || 5) * 1000, 0);
   // 씬을 직접 골라 편집할 때는 자동 재생을 멈춰요. (편집 중에 화면이 넘어가지 않게)
-  if (playing) { playing = false; playBtn.textContent = "재생"; }
+  if (playing) { playing = false; playBtn.textContent = t("play"); }
   applyScene(i);
   renderEditors();
 }
@@ -737,15 +1289,15 @@ document.getElementById("bg-upload").addEventListener("change", (ev) => {
     uploadedBgSrc = await downscaleImageDataUrl(reader.result);
     applyScene(idx, true);
     renderEditors();
-    toast("전체 기본 배경 사진을 바꿨어요. (개별 씬 사진이 없는 씬에 적용됩니다)");
+    toast(t("global_bg_changed"));
   };
   reader.readAsDataURL(f);
   ev.target.value = "";
 });
 chInput.oninput = () => { state.channel = chInput.value; wmEl.textContent = state.channel; saveDraftSoon(); };
 epInput.oninput = () => { state.title = epInput.value; updateEpTitle(); saveDraftSoon(); };
-playBtn.onclick = () => { playing = !playing; playBtn.textContent = playing ? "일시정지" : "재생"; };
-document.getElementById("restart-btn").onclick = () => { jumpTo(0); playing = true; playBtn.textContent = "일시정지"; };
+playBtn.onclick = () => { playing = !playing; playBtn.textContent = playing ? t("pause") : t("play"); };
+document.getElementById("restart-btn").onclick = () => { jumpTo(0); playing = true; playBtn.textContent = t("pause"); };
 
 document.getElementById("btn-export-json").onclick = () => {
   const a = document.createElement("a");
@@ -753,12 +1305,19 @@ document.getElementById("btn-export-json").onclick = () => {
   a.download = `${fileBase()}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
-  toast("에피소드 JSON을 저장했어요.");
+  toast(t("json_saved"));
 };
 
 document.getElementById("btn-copy-prompt").onclick = async () => {
-  const prompt =
-`ClipHook 9:16 쇼츠 대본을 JSON 하나로만 답해 줘. 설명 문장 없이 JSON만.
+  const prompt = lang === "en" ? `Reply with a single JSON for a ClipHook 9:16 Shorts script. JSON only, no explanation.
+Topic: "${state.title || ""}"
+5 scenes (hook → problem → twist → core → loop ending), 35-42 seconds total. Wrap words to highlight in *asterisks* and use \\n for line breaks.
+
+Use exactly this format:
+{"channel":"@CLIPHOOK","title":"Episode title","theme":"theme-musinsa","bg":"bg_musinsa_mono.jpg","scenes":[{"tag":"01","kicker":"HOOK","headline":"First line\\n*highlight* word","sub":"Subtext","caption":"Bottom caption","sec":4},{"tag":"02","kicker":"","headline":"","sub":"","caption":"","sec":7},{"tag":"03","kicker":"","headline":"","sub":"","caption":"","sec":8},{"tag":"04","kicker":"","headline":"","sub":"","caption":"","sec":7},{"tag":"05","kicker":"","headline":"","sub":"","caption":"","sec":6}]}
+
+theme must be one of theme-cinema-dark, theme-minimal-white, theme-neon-grad, theme-warm-wood, theme-magazine, theme-glass.
+Paste the finished JSON into ClipHook's [Import JSON] to apply it instantly.` : `ClipHook 9:16 쇼츠 대본을 JSON 하나로만 답해 줘. 설명 문장 없이 JSON만.
 주제: "${state.title || ""}"
 씬 5개(훅 → 문제 → 반전 → 핵심 → 루프 엔딩), 총 35~42초. 강조할 단어는 *별표*로 감싸고, 줄바꿈은 \\n으로 넣어 줘.
 
@@ -767,8 +1326,8 @@ document.getElementById("btn-copy-prompt").onclick = async () => {
 
 theme은 theme-cinema-dark, theme-minimal-white, theme-neon-grad, theme-warm-wood, theme-magazine, theme-glass 중 하나로.
 완성한 JSON은 ClipHook의 [JSON 불러오기]에 넣으면 바로 적용돼.`;
-  try { await navigator.clipboard.writeText(prompt); toast("대본 프롬프트를 복사했어요. AI에 붙여넣고 돌려받은 JSON을 [JSON 불러오기]로 넣어 주세요.", 4000); }
-  catch { toast("클립보드가 막혀 있어요. 직접 복사해 주세요."); }
+  try { await navigator.clipboard.writeText(prompt); toast(t("prompt_copied"), 4000); }
+  catch { toast(t("clipboard_blocked")); }
 };
 
 /* ---------- JSON 불러오기 ---------- */
@@ -797,7 +1356,7 @@ function loadEpisode(raw) {
     id: typeof raw.id === "string" ? raw.id : "imported",
     badge: typeof raw.badge === "string" ? raw.badge : "JSON",
     channel: String(raw.channel || "@CLIPHOOK").slice(0, 30),
-    title: String(raw.title || "불러온 에피소드").slice(0, 60),
+    title: String(raw.title || t("imported_title")).slice(0, 60),
     theme, bg,
     captionStyle: typeof raw.captionStyle === "string" ? raw.captionStyle : "cap-basic",
     transition: typeof raw.transition === "string" ? raw.transition : "fade",
@@ -854,19 +1413,19 @@ document.getElementById("btn-apply-import").onclick = () => {
   const rawText = jsonPaste.value.trim();
   if (!rawText) {
     importErr.hidden = false;
-    importErr.textContent = "JSON 내용을 붙여넣거나 .json 파일을 선택해 주세요.";
+    importErr.textContent = t("import_empty");
     return;
   }
   try {
     loadEpisode(parseLooseJson(rawText));
     jsonPaste.value = "";
     closeImportModal();
-    toast(`에피소드 "${state.title}" 을(를) 불러왔어요.`, 3000);
+    toast(t("episode_loaded", { title: state.title }), 3000);
   } catch (e) {
     importErr.hidden = false;
     importErr.textContent = e.message === "no scenes"
-      ? "scenes 배열이 비어 있거나 없습니다. 프롬프트 형식을 확인해 주세요."
-      : "JSON을 읽지 못했어요. 중괄호 { }와 따옴표가 맞는지 확인해 주세요.";
+      ? t("import_no_scenes")
+      : t("import_bad_json");
   }
 };
 
@@ -879,12 +1438,12 @@ jsonImport.addEventListener("change", async (ev) => {
     loadEpisode(parseLooseJson(text));
     jsonPaste.value = "";
     closeImportModal();
-    toast(`에피소드 "${state.title}" 을(를) 불러왔어요.`, 3000);
+    toast(t("episode_loaded", { title: state.title }), 3000);
   } catch (e) {
     importErr.hidden = false;
     importErr.textContent = e.message === "no scenes"
-      ? "scenes 배열이 비어 있거나 없습니다."
-      : "JSON 파일을 읽지 못했어요. ClipHook에서 내보낸 형식인지 확인해 주세요.";
+      ? t("import_no_scenes_file")
+      : t("import_bad_file");
   } finally {
     ev.target.value = "";
   }
@@ -993,7 +1552,7 @@ document.getElementById("btn-export-video-2").onclick = () => {
 async function generateSceneImage(i) {
   const apiKey = getGeminiKey();
   if (!apiKey) {
-    toast("설정에서 Gemini API 키를 입력하세요", 3500);
+    toast(t("gemini_key_needed"), 3500);
     openSettingsView(true);
     return;
   }
@@ -1020,13 +1579,13 @@ async function generateSceneImage(i) {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      throw new Error(data?.error?.message || `요청 실패 (HTTP ${res.status})`);
+      throw new Error(data?.error?.message || t("req_failed", { status: res.status }));
     }
     const parts = data?.candidates?.[0]?.content?.parts || [];
     const imgPart = parts.find(p => p?.inlineData?.data || p?.inline_data?.data);
     if (!imgPart) {
       const txt = parts.find(p => p?.text)?.text;
-      throw new Error(txt ? `이미지 대신 텍스트 응답: ${String(txt).slice(0, 120)}` : "응답에 이미지 데이터가 없습니다. 모델 ID 또는 프롬프트를 확인해 주세요.");
+      throw new Error(txt ? t("gen_text_resp", { text: String(txt).slice(0, 120) }) : t("gen_no_image"));
     }
     const inline = imgPart.inlineData || imgPart.inline_data;
     const mime = inline.mimeType || inline.mime_type || "image/png";
@@ -1039,11 +1598,11 @@ async function generateSceneImage(i) {
     sceneGenState[i] = { loading: false, err: "" };
     if (i === idx) applyScene(i, true);
     renderEditors();
-    toast(`씬 ${s.tag} 배경 이미지를 생성했어요!`);
+    toast(t("gen_done", { tag: s.tag }));
   } catch (err) {
-    sceneGenState[i] = { loading: false, err: `생성 실패: ${err.message || err}` };
+    sceneGenState[i] = { loading: false, err: t("gen_failed", { msg: err.message || err }) };
     renderEditors();
-    toast("이미지 생성에 실패했어요. 에러 메시지를 확인해 주세요.", 3500);
+    toast(t("gen_failed_toast"), 3500);
   }
 }
 
@@ -1054,7 +1613,7 @@ const geminiKeyStatus = document.getElementById("gemini-key-status");
 const geminiMsg = document.getElementById("gemini-msg");
 function refreshGeminiStatus() {
   const hasKey = !!getGeminiKey();
-  geminiKeyStatus.textContent = hasKey ? "저장됨 (localStorage)" : "미설정";
+  geminiKeyStatus.textContent = hasKey ? t("key_saved") : t("key_unset");
   geminiKeyStatus.classList.toggle("ok", hasKey);
   geminiKeyInput.value = getGeminiKey();
   geminiModelInput.value = getGeminiModel();
@@ -1064,281 +1623,33 @@ document.getElementById("btn-save-gemini").onclick = () => {
   const m = geminiModelInput.value.trim() || DEFAULT_GEMINI_MODEL;
   if (!k) {
     geminiMsg.hidden = false;
-    geminiMsg.textContent = "API 키를 입력해 주세요.";
+    geminiMsg.textContent = t("key_enter");
     return;
   }
   localStorage.setItem(GEMINI_KEY_STORAGE, k);
   localStorage.setItem(GEMINI_MODEL_STORAGE, m);
   refreshGeminiStatus();
   geminiMsg.hidden = false;
-  geminiMsg.textContent = "이 브라우저(localStorage)에 저장했습니다.";
-  toast("Gemini API 키를 저장했어요.");
+  geminiMsg.textContent = t("key_saved_msg");
+  toast(t("key_saved_toast"));
 };
 document.getElementById("btn-clear-gemini").onclick = () => {
   localStorage.removeItem(GEMINI_KEY_STORAGE);
   refreshGeminiStatus();
   geminiMsg.hidden = false;
-  geminiMsg.textContent = "저장된 API 키를 삭제했습니다.";
-  toast("Gemini API 키를 삭제했어요.");
+  geminiMsg.textContent = t("key_deleted_msg");
+  toast(t("key_deleted_toast"));
 };
 refreshGeminiStatus();
 
-/* ---------- Supabase Auth + Plan Sync + Cloud Episodes (client-safe anon key) ---------- */
-const DEFAULT_SB_URL = "https://accdkjxfjnasmsoixzeq.supabase.co";
-const DEFAULT_SB_ANON = "sb_publishable_xN1n4oJIUsh6VFIT5C6F0Q_IlSm9-5J";
-const SB_URL_KEY = "cliphook_supabase_url";
-const SB_ANON_KEY = "cliphook_supabase_anon_key";
-const SB_SESSION_KEY = "cliphook_supabase_session";
-
-const getSbUrl = () => (localStorage.getItem(SB_URL_KEY) || DEFAULT_SB_URL).trim().replace(/\/+$/, "");
-const getSbAnon = () => (localStorage.getItem(SB_ANON_KEY) || DEFAULT_SB_ANON).trim();
-const getSbSession = () => {
-  try { return JSON.parse(localStorage.getItem(SB_SESSION_KEY) || "null"); } catch { return null; }
-};
-const setSbSession = (sess) => {
-  if (sess) localStorage.setItem(SB_SESSION_KEY, JSON.stringify(sess));
-  else localStorage.removeItem(SB_SESSION_KEY);
-};
-
-const sbUrlInput = document.getElementById("sb-url-input");
-const sbKeyInput = document.getElementById("sb-key-input");
-const sbStatus = document.getElementById("sb-status");
-const sbAuthBox = document.getElementById("sb-auth-box");
-const sbUserBadge = document.getElementById("sb-user-badge");
-const sbLoginFields = document.getElementById("sb-login-fields");
-const sbEmailInput = document.getElementById("sb-email-input");
-const sbPassInput = document.getElementById("sb-pass-input");
-const sbMsg = document.getElementById("sb-msg");
-const sbEpList = document.getElementById("sb-ep-list");
-const btnSbLogin = document.getElementById("btn-sb-login");
-const btnSbSignup = document.getElementById("btn-sb-signup");
-const btnSbLogout = document.getElementById("btn-sb-logout");
-const btnSbSaveEp = document.getElementById("btn-sb-save-ep");
-const btnSbLoadEp = document.getElementById("btn-sb-load-ep");
-
-function showSbMsg(text, isErr = false) {
-  if (!sbMsg) return;
-  sbMsg.hidden = false;
-  sbMsg.style.color = isErr ? "#fca5a5" : "#86efac";
-  sbMsg.textContent = text;
-}
-
-async function sbFetch(path, opts = {}) {
-  const url = getSbUrl(), anon = getSbAnon();
-  if (!url || !anon) throw new Error("Supabase URL/Anon 키를 먼저 저장하세요.");
-  const sess = getSbSession();
-  const headers = {
-    "apikey": anon,
-    "Content-Type": "application/json",
-    ...(sess?.access_token ? { "Authorization": `Bearer ${sess.access_token}` } : {}),
-    ...(opts.headers || {})
-  };
-  const r = await fetch(url + path, { ...opts, headers });
-  const text = await r.text();
-  let data = {};
-  try { data = text ? JSON.parse(text) : {}; } catch { data = { raw: text }; }
-  if (!r.ok) throw new Error(data?.msg || data?.error_description || data?.message || data?.error || `HTTP ${r.status}`);
-  return data;
-}
-
-async function syncSbProfile() {
-  const sess = getSbSession();
-  if (!sess?.user?.id || !sess?.access_token) return;
-  try {
-    const rows = await sbFetch(`/rest/v1/profiles?id=eq.${encodeURIComponent(sess.user.id)}&select=plan,ai_credits`, { method: "GET" });
-    const p = Array.isArray(rows) ? rows[0] : null;
-    if (p && typeof p.plan === "string") {
-      localStorage.setItem(PLAN_KEY, p.plan === "free" ? "free" : "pro");
-      sbUserBadge.textContent = `${sess.user.email} · ${p.plan.toUpperCase()} (${p.ai_credits ?? 0}크레딧)`;
-      sbUserBadge.classList.add("ok");
-      renderPresets();
-    }
-  } catch (e) {
-    console.warn("Profile sync failed:", e.message);
-  }
-}
-
-function refreshSbUi() {
-  if (!sbStatus) return;
-  const connected = !!(getSbUrl() && getSbAnon());
-  const sess = getSbSession();
-  const loggedIn = !!(sess?.access_token && sess?.user?.email);
-  sbUrlInput.value = getSbUrl();
-  sbKeyInput.value = getSbAnon();
-  sbStatus.textContent = connected ? "연결됨" : "미연결";
-  sbStatus.classList.toggle("ok", connected);
-  sbAuthBox.hidden = !connected;
-  sbLoginFields.hidden = loggedIn;
-  btnSbLogin.hidden = loggedIn;
-  btnSbSignup.hidden = loggedIn;
-  btnSbLogout.hidden = !loggedIn;
-  btnSbSaveEp.hidden = !loggedIn;
-  btnSbLoadEp.hidden = !loggedIn;
-  if (loggedIn) {
-    sbUserBadge.textContent = sess.user.email;
-    sbUserBadge.classList.add("ok");
-  } else {
-    sbUserBadge.textContent = "로그아웃됨";
-    sbUserBadge.classList.remove("ok");
-    sbEpList.innerHTML = "";
-  }
-}
-
-if (document.getElementById("btn-save-sb")) {
-  document.getElementById("btn-save-sb").onclick = () => {
-    const u = sbUrlInput.value.trim().replace(/\/+$/, "");
-    const k = sbKeyInput.value.trim();
-    if (!u || !k) return showSbMsg("Project URL과 Anon Key를 모두 입력하세요.", true);
-    if (!u.startsWith("https://")) return showSbMsg("Project URL은 https:// 로 시작해야 합니다.", true);
-    if (k.includes("service_role")) return showSbMsg("service_role 비밀 키는 입력할 수 없습니다. 공개용 Anon Key를 입력하세요.", true);
-    localStorage.setItem(SB_URL_KEY, u);
-    localStorage.setItem(SB_ANON_KEY, k);
-    refreshSbUi();
-    showSbMsg("Supabase 연결 정보를 저장했습니다. 이제 로그인/회원가입을 진행할 수 있어요.");
-    toast("Supabase 연결 저장 완료!");
-  };
-  document.getElementById("btn-clear-sb").onclick = () => {
-    localStorage.removeItem(SB_URL_KEY);
-    localStorage.removeItem(SB_ANON_KEY);
-    setSbSession(null);
-    refreshSbUi();
-    showSbMsg("Supabase 연결을 해제했습니다.");
-  };
-  btnSbSignup.onclick = async () => {
-    const email = sbEmailInput.value.trim(), password = sbPassInput.value;
-    if (!email || password.length < 6) return showSbMsg("이메일과 6자 이상 비밀번호를 입력하세요.", true);
-    try {
-      const data = await sbFetch("/auth/v1/signup", { method: "POST", body: JSON.stringify({ email, password }) });
-      if (data?.access_token) {
-        setSbSession(data);
-        refreshSbUi();
-        await syncSbProfile();
-        showSbMsg("회원가입 및 로그인 완료!");
-      } else {
-        showSbMsg("가입 요청을 보냈습니다. 이메일 인증 링크를 확인해 주세요.");
-      }
-    } catch (e) { showSbMsg(`회원가입 실패: ${e.message}`, true); }
-  };
-  btnSbLogin.onclick = async () => {
-    const email = sbEmailInput.value.trim(), password = sbPassInput.value;
-    if (!email || !password) return showSbMsg("이메일과 비밀번호를 입력하세요.", true);
-    try {
-      const data = await sbFetch("/auth/v1/token?grant_type=password", { method: "POST", body: JSON.stringify({ email, password }) });
-      setSbSession(data);
-      refreshSbUi();
-      await syncSbProfile();
-      showSbMsg("로그인 완료! 플랜 정보를 동기화했습니다.");
-      toast("로그인 완료!");
-    } catch (e) { showSbMsg(`로그인 실패: ${e.message}`, true); }
-  };
-  btnSbLogout.onclick = () => {
-    setSbSession(null);
-    localStorage.setItem(PLAN_KEY, "free");
-    refreshSbUi();
-    renderPresets();
-    showSbMsg("로그아웃했습니다.");
-  };
-  btnSbSaveEp.onclick = async () => {
-    const sess = getSbSession();
-    if (!sess?.user?.id) return showSbMsg("먼저 로그인해 주세요.", true);
-    try {
-      await sbFetch("/rest/v1/episodes", {
-        method: "POST",
-        headers: { "Prefer": "return=representation" },
-        body: JSON.stringify({ user_id: sess.user.id, title: state.title || "제목 없음", data: state })
-      });
-      showSbMsg(`"${state.title || "제목 없음"}" 을(를) 클라우드에 저장했습니다.`);
-      toast("클라우드 저장 완료!");
-    } catch (e) { showSbMsg(`클라우드 저장 실패: ${e.message}`, true); }
-  };
-  btnSbLoadEp.onclick = async () => {
-    try {
-      const rows = await sbFetch("/rest/v1/episodes?select=id,title,data,updated_at&order=updated_at.desc&limit=10", { method: "GET" });
-      if (!Array.isArray(rows) || !rows.length) {
-        sbEpList.innerHTML = `<div class="settings-desc" style="margin:0">저장된 클라우드 에피소드가 아직 없습니다.</div>`;
-        return;
-      }
-      sbEpList.innerHTML = rows.map(r => `
-        <button class="preset-btn" type="button" data-cloud-id="${esc(r.id)}">
-          <strong>${esc(r.title || "제목 없음")}</strong>
-          <small>${esc(String(r.updated_at || "").slice(0, 10))}</small>
-        </button>
-      `).join("");
-      sbEpList.querySelectorAll("[data-cloud-id]").forEach(btn => {
-        btn.onclick = () => {
-          const hit = rows.find(x => x.id === btn.dataset.cloudId);
-          if (!hit?.data) return;
-          loadEpisode(hit.data);
-          toast(`클라우드에서 "${hit.title}" 을(를) 불러왔어요!`);
-        };
-      });
-      showSbMsg(`클라우드 에피소드 ${rows.length}개를 불러왔습니다.`);
-    } catch (e) { showSbMsg(`목록 불러오기 실패: ${e.message}`, true); }
-  };
-  refreshSbUi();
-  syncSbProfile();
-}
-
-/* ---------- Dual Payment Checkout (Lemon Squeezy + Toss Payments) ---------- */
-const BILLING_CONFIG = {
-  lemonProUrl: "",   // 예: "https://cliphook.lemonsqueezy.com/buy/..."
-  lemonTeamUrl: "",  // 예: "https://cliphook.lemonsqueezy.com/buy/..."
-  tossClientKey: ""  // 예: "test_ck_..." 또는 "live_ck_..." (공개 키만)
-};
-
-function startCheckout(provider, tier) {
-  const sess = getSbSession();
-  const planName = tier === "team" ? "Team" : "Pro";
-
-  if (provider === "lemon") {
-    const baseUrl = tier === "team" ? BILLING_CONFIG.lemonTeamUrl : BILLING_CONFIG.lemonProUrl;
-    if (!baseUrl) {
-      document.getElementById("wl-plan").value = planName;
-      document.getElementById("wl-box").scrollIntoView({ behavior: "smooth" });
-      toast(`${planName} Lemon Squeezy 결제는 준비 중입니다. 대기열에 등록해 주세요!`, 3500);
-      return;
-    }
-    if (!sess?.user?.id) {
-      toast("결제 후 자동 업그레이드를 위해 먼저 설정에서 로그인해 주세요.", 3500);
-      openSettingsView(false);
-      return;
-    }
-    const url = new URL(baseUrl);
-    url.searchParams.set("checkout[custom][user_id]", sess.user.id);
-    url.searchParams.set("checkout[custom][plan]", tier);
-    if (sess.user.email) url.searchParams.set("checkout[email]", sess.user.email);
-    window.open(url.toString(), "_blank", "noopener,noreferrer");
-    return;
-  }
-
-  if (provider === "toss") {
-    if (!BILLING_CONFIG.tossClientKey) {
-      document.getElementById("wl-plan").value = planName;
-      document.getElementById("wl-box").scrollIntoView({ behavior: "smooth" });
-      toast(`${planName} 토스페이먼츠 결제는 키 등록 후 바로 열립니다. 대기열에 등록해 주세요!`, 3500);
-      return;
-    }
-    if (!sess?.user?.id) {
-      toast("결제 후 자동 업그레이드를 위해 먼저 설정에서 로그인해 주세요.", 3500);
-      openSettingsView(false);
-      return;
-    }
-    toast("토스페이먼츠 결제창 연동 준비됨 (SDK 로드 필요).", 3000);
-  }
-}
-
-document.querySelectorAll("[data-checkout]").forEach(btn => {
-  btn.onclick = () => startCheckout(btn.dataset.checkout, btn.dataset.tier);
-});
-
 document.addEventListener("visibilitychange", () => {
-  if (exporting && document.hidden) toast("탭을 벗어나면 녹화가 끊길 수 있어요. 화면을 켜 둬 주세요.", 4000);
+  if (exporting && document.hidden) toast(t("export_tab_warn"), 4000);
 });
 
 async function exportVideo() {
   if (exporting) return;
   if (typeof MediaRecorder === "undefined") {
-    toast("이 브라우저는 영상 내보내기를 지원하지 않아요. Chrome·Edge에서 해 주세요.", 3500);
+    toast(t("export_unsupported"), 3500);
     return;
   }
   exporting = true;
@@ -1413,7 +1724,7 @@ async function exportVideo() {
   const totalSec = Math.min(totalMs() / 1000, 60);
   if (bgmAudio && bgmUrl) { try { bgmAudio.currentTime = 0; bgmAudio.loop = true; await bgmAudio.play(); } catch {} }
   rec.start();
-  toast(`내보내기를 시작했어요. 약 ${Math.round(totalSec)}초 걸려요. 끝날 때까지 이 화면을 켜 두세요.`, 5000);
+  toast(t("export_started", { sec: Math.round(totalSec) }), 5000);
 
   const startWall = performance.now();
   const drawFrame = () => {
@@ -1430,8 +1741,8 @@ async function exportVideo() {
     }
     const sc = state.scenes[sIdx];
     const pct = Math.min(100, Math.round((tSec / totalSec) * 100));
-    btn1.textContent = `내보내는 중 ${pct}%`;
-    btn2.textContent = `취소 (${pct}%)`;
+    btn1.textContent = t("exporting_pct", { pct });
+    btn2.textContent = t("cancel_pct", { pct });
 
     // Background art gradient (rich layered theme background)
     const drawThemeBackdrop = () => {
@@ -1579,7 +1890,7 @@ async function exportVideo() {
 
   if (cancelRequested) {
     cancelRequested = false;
-    toast("내보내기를 취소했어요.");
+    toast(t("export_cancelled"));
     return;
   }
 
@@ -1589,7 +1900,7 @@ async function exportVideo() {
   a.download = `${fileBase()}-${W}x${H}.webm`;
   a.click();
   URL.revokeObjectURL(a.href);
-  toast(`${W}×${H} 영상(.webm)을 내려받았어요.${isPro() ? "" : " 워터마크 없는 렌더는 Pro에서 준비 중이에요."}`, 3500);
+  toast(t("export_done", { w: W, h: H }) + (isPro() ? "" : t("export_done_free")), 3500);
 }
 
 /* ---------- 요금제 · 대기열 ---------- */
@@ -1607,8 +1918,8 @@ document.getElementById("wl-submit").onclick = async () => {
   const contact = document.getElementById("wl-contact").value.trim();
   const topic = document.getElementById("wl-topic").value.trim();
   const consent = document.getElementById("wl-consent").checked;
-  if (!contact) return toast("이메일 또는 연락처를 입력해 주세요.");
-  if (!consent) return toast("개인정보 수집·이용 동의에 체크해 주세요.");
+  if (!contact) return toast(t("wl_contact_needed"));
+  if (!consent) return toast(t("wl_consent_needed"));
   const msg = document.getElementById("wl-msg");
   try {
     const r = await fetch(WAITLIST_ENDPOINT, {
@@ -1617,16 +1928,16 @@ document.getElementById("wl-submit").onclick = async () => {
       body: JSON.stringify({ product: "ClipHook", plan, contact, topic, consent: true, at: new Date().toISOString() })
     });
     msg.hidden = false;
-    msg.textContent = r.ok ? "얼리버드 신청이 접수되었습니다." : "전송 실패. 잠시 후 다시 시도해 주세요.";
+    msg.textContent = r.ok ? t("wl_done") : t("wl_failed");
     if (r.ok) {
       document.getElementById("wl-contact").value = "";
       document.getElementById("wl-topic").value = "";
       document.getElementById("wl-consent").checked = false;
-      toast("신청 완료!");
+      toast(t("wl_done_toast"));
     }
   } catch {
     msg.hidden = false;
-    msg.textContent = "네트워크 오류";
+    msg.textContent = t("network_error");
   }
 };
 
@@ -1644,7 +1955,7 @@ try {
     const parsed = JSON.parse(draft);
     if (parsed && Array.isArray(parsed.scenes) && parsed.scenes.length) {
       loadEpisode(parsed);
-      toast("지난 작업을 복원했어요. 새로 시작하려면 대본 프리셋을 고르세요.", 3500);
+      toast(t("draft_restored"), 3500);
     }
   }
 } catch {}
@@ -1657,20 +1968,20 @@ function syncExportRes() {
 function renderStyleChips() {
   const capRow = document.getElementById("caption-style-row");
   if (capRow) {
-    capRow.innerHTML = CAPTION_STYLES.map(c => `<button class="mini-chip cap-chip ${c.id} ${c.pro && !isPro() ? "locked" : ""}" data-cap-style="${c.id}" type="button" title="${esc(c.desc)}">${c.pro && !isPro() ? "🔒 " : ""}${esc(c.name)}</button>`).join("");
+    capRow.innerHTML = CAPTION_STYLES.map(c => `<button class="mini-chip cap-chip ${c.id} ${c.pro && !isPro() ? "locked" : ""}" data-cap-style="${c.id}" type="button" title="${esc(capDesc(c))}">${c.pro && !isPro() ? "🔒 " : ""}${esc(capName(c))}</button>`).join("");
     capRow.querySelectorAll("[data-cap-style]").forEach(b => b.onclick = () => {
       const c = CAPTION_STYLES.find(x => x.id === b.dataset.capStyle);
-      if (c.pro && !isPro()) return goPricing("이 자막 스타일은 Pro 전용이에요.");
-      state.captionStyle = c.id; applyCaptionStyle(); saveDraftSoon(); toast(`자막 스타일: ${c.name}`);
+      if (c.pro && !isPro()) return goPricing(t("cap_style_locked"));
+      state.captionStyle = c.id; applyCaptionStyle(); saveDraftSoon(); toast(t("cap_style_set", { name: capName(c) }));
     });
   }
   const trRow = document.getElementById("transition-row");
   if (trRow) {
-    trRow.innerHTML = TRANSITIONS.map(t => `<button class="mini-chip ${t.pro && !isPro() ? "locked" : ""}" data-transition="${t.id}" type="button">${t.pro && !isPro() ? "🔒 " : ""}${esc(t.name)} 전환</button>`).join("");
+    trRow.innerHTML = TRANSITIONS.map(tr => `<button class="mini-chip ${tr.pro && !isPro() ? "locked" : ""}" data-transition="${tr.id}" type="button">${tr.pro && !isPro() ? "🔒 " : ""}${esc(trName(tr))}${t("transition_suffix")}</button>`).join("");
     trRow.querySelectorAll("[data-transition]").forEach(b => b.onclick = () => {
-      const t = TRANSITIONS.find(x => x.id === b.dataset.transition);
-      if (t.pro && !isPro()) return goPricing("이 전환 효과는 Pro 전용이에요.");
-      state.transition = t.id; applyTransition(); saveDraftSoon(); applyScene(idx); toast(`씬 전환: ${t.name}`);
+      const tr = TRANSITIONS.find(x => x.id === b.dataset.transition);
+      if (tr.pro && !isPro()) return goPricing(t("transition_locked"));
+      state.transition = tr.id; applyTransition(); saveDraftSoon(); applyScene(idx); toast(t("transition_set", { name: trName(tr) }));
     });
   }
 }
@@ -1678,8 +1989,8 @@ renderStyleChips();
 applyCaptionStyle(); applyTransition(); syncExportRes();
 document.getElementById("export-res")?.addEventListener("change", (ev) => {
   const v = Number(ev.target.value);
-  if (v >= 2160 && !isPro()) { ev.target.value = String(state.exportRes || 1080); return goPricing("4K 내보내기는 Pro 전용이에요."); }
-  state.exportRes = v; saveDraftSoon(); toast(`내보내기 해상도 ${v}×${Math.round(v*16/9)}`);
+  if (v >= 2160 && !isPro()) { ev.target.value = String(state.exportRes || 1080); return goPricing(t("export_4k_locked")); }
+  state.exportRes = v; saveDraftSoon(); toast(t("export_res_set", { w: v, h: Math.round(v*16/9) }));
 });
 document.getElementById("bgm-upload")?.addEventListener("change", (ev) => {
   const f = ev.target.files?.[0]; if (!f) return;
@@ -1689,7 +2000,7 @@ document.getElementById("bgm-upload")?.addEventListener("change", (ev) => {
   bgmAudio.volume = (Number(document.getElementById("bgm-volume").value) || 35) / 100;
   document.getElementById("bgm-label").textContent = `♪ ${bgmName}`;
   document.getElementById("bgm-ctrl").hidden = false;
-  toast("BGM을 넣었어요. 영상 내보내기 때 함께 녹음됩니다. (음원 권리는 직접 확인하세요)", 4000);
+  toast(t("bgm_added"), 4000);
   ev.target.value = "";
 });
 document.getElementById("bgm-volume")?.addEventListener("input", (ev) => {
@@ -1700,14 +2011,14 @@ document.getElementById("bgm-remove")?.addEventListener("click", () => {
   if (bgmAudio) bgmAudio.pause();
   if (bgmUrl) URL.revokeObjectURL(bgmUrl);
   bgmAudio = null; bgmUrl = ""; bgmName = "";
-  document.getElementById("bgm-label").textContent = "+ BGM 음악 파일 올리기 (mp3)";
+  document.getElementById("bgm-label").textContent = t("bgm_upload");
   document.getElementById("bgm-ctrl").hidden = true;
-  toast("BGM을 제거했어요.");
+  toast(t("bgm_removed"));
 });
 document.getElementById("btn-add-scene")?.addEventListener("click", () => {
-  if (state.scenes.length >= 8) return toast("씬은 최대 8개까지예요.");
-  state.scenes.push({ tag: String(state.scenes.length + 1).padStart(2, "0"), kicker: "NEW", headline: "새 씬\n*헤드라인*", sub: "보조 문구를 입력하세요.", caption: "“하단 자막을 입력하세요.”", sec: 6 });
-  jumpTo(state.scenes.length - 1); toast("씬을 추가했어요.");
+  if (state.scenes.length >= 8) return toast(t("scene_max"));
+  state.scenes.push({ tag: String(state.scenes.length + 1).padStart(2, "0"), kicker: "NEW", headline: t("new_scene_headline"), sub: t("new_scene_sub"), caption: t("new_scene_caption"), sec: 6 });
+  jumpTo(state.scenes.length - 1); toast(t("scene_added"));
 });
 document.getElementById("btn-undo")?.addEventListener("click", undo);
 document.getElementById("btn-redo")?.addEventListener("click", redo);
@@ -1734,6 +2045,195 @@ document.addEventListener("keydown", (ev) => {
   else if (ev.key === "ArrowRight") jumpTo(Math.min(state.scenes.length - 1, idx + 1));
   else if (ev.key === "ArrowLeft") jumpTo(Math.max(0, idx - 1));
 });
+
+/* ---------- Supabase 로그인 · 플랜 · 클라우드 저장 ---------- */
+const SUPABASE_URL = "https://accdkjxfjnasmsoixzeq.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xN1n4oJIUsh6VFIT5C6F0Q_IlSm9-5J";
+const supabaseClient = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+  : null;
+
+const authModal = document.getElementById("auth-modal");
+const authErr = document.getElementById("auth-err");
+const cloudModal = document.getElementById("cloud-modal");
+const cloudErr = document.getElementById("cloud-err");
+
+function planLabel() {
+  if (!currentProfile) return "Free";
+  const p = String(currentProfile.plan || "free");
+  return p.charAt(0).toUpperCase() + p.slice(1);
+}
+function refreshAuthUI() {
+  const btn = document.getElementById("btn-auth");
+  const status = document.getElementById("auth-status");
+  const saveBtn = document.getElementById("btn-cloud-save");
+  const loadBtn = document.getElementById("btn-cloud-load");
+  const loggedIn = !!currentUser;
+  if (btn) btn.textContent = loggedIn ? t("logout") : t("login");
+  if (status) {
+    status.hidden = !loggedIn;
+    if (loggedIn) {
+      const credits = Number(currentProfile?.ai_credits ?? 0);
+      status.textContent = `${currentUser.email || ""} · ${planLabel()} · ${t("ai_credits", { n: credits })}`;
+      status.title = isPro() ? t("pro_open") : t("free_plan");
+    }
+  }
+  if (saveBtn) saveBtn.hidden = !loggedIn;
+  if (loadBtn) loadBtn.hidden = !loggedIn;
+  document.querySelectorAll(".p-madewith").forEach(el => { el.style.display = isPro() ? "none" : ""; });
+  renderPresets();
+  renderStyleChips();
+}
+async function fetchProfile() {
+  currentProfile = null;
+  if (!supabaseClient || !currentUser) return;
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select("plan, plan_expires_at, ai_credits")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+  if (error) { console.warn("profiles 조회 실패", error); return; }
+  currentProfile = data || { plan: "free", ai_credits: 0 };
+}
+async function handleAuthUser(user) {
+  currentUser = user || null;
+  if (!currentUser) currentCloudEpisodeId = null;
+  await fetchProfile();
+  refreshAuthUI();
+}
+function authErrorText(error) {
+  const m = String(error?.message || error || "");
+  if (/invalid login credentials/i.test(m)) return t("auth_bad_cred");
+  if (/already registered|already exists/i.test(m)) return t("auth_exists");
+  if (/password/i.test(m) && /6|short|weak/i.test(m)) return t("auth_pw_short");
+  if (/email/i.test(m) && /confirm/i.test(m)) return t("auth_confirm");
+  return m || t("auth_error");
+}
+function showAuthError(msg) {
+  if (!authErr) return;
+  authErr.hidden = !msg;
+  authErr.textContent = msg || "";
+}
+async function doAuth(mode) {
+  if (!supabaseClient) return showAuthError(t("auth_module_fail"));
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+  if (!email || !password) return showAuthError(t("auth_enter"));
+  showAuthError("");
+  const btn = document.getElementById(mode === "signup" ? "btn-auth-signup" : "btn-auth-signin");
+  btn.disabled = true;
+  try {
+    if (mode === "signup") {
+      const { data, error } = await supabaseClient.auth.signUp({ email, password });
+      if (error) throw error;
+      if (data.session?.user) {
+        authModal.hidden = true;
+        toast(t("signup_done"));
+      } else {
+        showAuthError(t("signup_confirm"));
+      }
+    } else {
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      authModal.hidden = true;
+      toast(t("login_done"));
+    }
+  } catch (e) {
+    showAuthError(authErrorText(e));
+  } finally {
+    btn.disabled = false;
+  }
+}
+document.getElementById("btn-auth")?.addEventListener("click", async () => {
+  if (currentUser) {
+    await supabaseClient?.auth.signOut();
+    toast(t("logout_done"));
+    return;
+  }
+  if (!supabaseClient) return toast(t("auth_module_fail"), 3500);
+  showAuthError("");
+  authModal.hidden = false;
+  setTimeout(() => document.getElementById("auth-email")?.focus(), 50);
+});
+document.getElementById("btn-close-auth")?.addEventListener("click", () => { authModal.hidden = true; });
+authModal?.addEventListener("click", (ev) => { if (ev.target === authModal) authModal.hidden = true; });
+document.getElementById("btn-auth-signin")?.addEventListener("click", () => doAuth("signin"));
+document.getElementById("btn-auth-signup")?.addEventListener("click", () => doAuth("signup"));
+document.getElementById("auth-password")?.addEventListener("keydown", (ev) => { if (ev.key === "Enter") doAuth("signin"); });
+
+document.getElementById("btn-cloud-save")?.addEventListener("click", async () => {
+  if (!supabaseClient || !currentUser) return toast(t("cloud_login_save"));
+  const btn = document.getElementById("btn-cloud-save");
+  btn.disabled = true;
+  try {
+    const payload = { user_id: currentUser.id, title: state.title || t("untitled"), data: state, updated_at: new Date().toISOString() };
+    let result;
+    if (currentCloudEpisodeId) {
+      result = await supabaseClient.from("episodes").update(payload).eq("id", currentCloudEpisodeId).eq("user_id", currentUser.id).select("id").single();
+    } else {
+      result = await supabaseClient.from("episodes").insert(payload).select("id").single();
+    }
+    if (result.error) throw result.error;
+    currentCloudEpisodeId = result.data.id;
+    toast(t("cloud_saved"));
+  } catch (e) {
+    toast(t("cloud_save_failed", { msg: e.message || e }), 4000);
+  } finally {
+    btn.disabled = false;
+  }
+});
+async function openCloudList() {
+  if (!supabaseClient || !currentUser) return toast(t("cloud_login_load"));
+  const list = document.getElementById("cloud-list");
+  cloudErr.hidden = true;
+  list.innerHTML = `<p class='modal-desc'>${t("cloud_loading")}</p>`;
+  cloudModal.hidden = false;
+  const { data, error } = await supabaseClient
+    .from("episodes")
+    .select("id, title, updated_at")
+    .eq("user_id", currentUser.id)
+    .order("updated_at", { ascending: false })
+    .limit(20);
+  if (error) {
+    list.innerHTML = "";
+    cloudErr.hidden = false;
+    cloudErr.textContent = t("cloud_load_failed", { msg: error.message });
+    return;
+  }
+  if (!data.length) {
+    list.innerHTML = `<p class='modal-desc'>${t("cloud_empty")}</p>`;
+    return;
+  }
+  list.innerHTML = data.map(ep => `<button class="cloud-item" type="button" data-cloud-id="${esc(ep.id)}"><strong>${esc(ep.title || t("untitled"))}</strong><small>${esc(new Date(ep.updated_at).toLocaleString(t("date_locale")))}</small></button>`).join("");
+  list.querySelectorAll("[data-cloud-id]").forEach(b => b.onclick = async () => {
+    const { data: ep, error: err } = await supabaseClient
+      .from("episodes").select("id, data").eq("id", b.dataset.cloudId).eq("user_id", currentUser.id).single();
+    if (err) { cloudErr.hidden = false; cloudErr.textContent = t("cloud_load_failed", { msg: err.message }); return; }
+    try {
+      loadEpisode(ep.data);
+      currentCloudEpisodeId = ep.id;
+      cloudModal.hidden = true;
+      toast(t("cloud_loaded"));
+    } catch {
+      cloudErr.hidden = false;
+      cloudErr.textContent = t("cloud_bad_format");
+    }
+  });
+}
+document.getElementById("btn-cloud-load")?.addEventListener("click", openCloudList);
+document.getElementById("btn-close-cloud")?.addEventListener("click", () => { cloudModal.hidden = true; });
+cloudModal?.addEventListener("click", (ev) => { if (ev.target === cloudModal) cloudModal.hidden = true; });
+
+if (supabaseClient) {
+  supabaseClient.auth.getSession().then(({ data }) => handleAuthUser(data.session?.user || null)).catch(() => refreshAuthUI());
+  supabaseClient.auth.onAuthStateChange((_event, session) => { handleAuthUser(session?.user || null); });
+} else {
+  refreshAuthUI();
+}
+
+
+applyI18n();
+playBtn.textContent = playing ? t("pause") : t("play");
 
 function tick(now) {
   const dt = Math.min(now - last, 100);
