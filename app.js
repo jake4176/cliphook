@@ -1084,12 +1084,14 @@ document.getElementById("btn-clear-gemini").onclick = () => {
 refreshGeminiStatus();
 
 /* ---------- Supabase Auth + Plan Sync + Cloud Episodes (client-safe anon key) ---------- */
+const DEFAULT_SB_URL = "https://accdkjxfjnasmsoixzeq.supabase.co";
+const DEFAULT_SB_ANON = "sb_publishable_xN1n4oJIUsh6VFIT5C6F0Q_IlSm9-5J";
 const SB_URL_KEY = "cliphook_supabase_url";
 const SB_ANON_KEY = "cliphook_supabase_anon_key";
 const SB_SESSION_KEY = "cliphook_supabase_session";
 
-const getSbUrl = () => (localStorage.getItem(SB_URL_KEY) || "").trim().replace(/\/+$/, "");
-const getSbAnon = () => (localStorage.getItem(SB_ANON_KEY) || "").trim();
+const getSbUrl = () => (localStorage.getItem(SB_URL_KEY) || DEFAULT_SB_URL).trim().replace(/\/+$/, "");
+const getSbAnon = () => (localStorage.getItem(SB_ANON_KEY) || DEFAULT_SB_ANON).trim();
 const getSbSession = () => {
   try { return JSON.parse(localStorage.getItem(SB_SESSION_KEY) || "null"); } catch { return null; }
 };
