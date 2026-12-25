@@ -400,6 +400,51 @@ input:focus { border-color: var(--line-hi); }
 }
 .consent input { margin-top: 3px; width: 16px; height: 16px; flex: none; accent-color: #fff; }
 
+/* Scene AI image generation */
+.scene-ai-box {
+  margin-top: 4px; padding-top: 10px;
+  border-top: 1px dashed var(--line-hi);
+  display: flex; flex-direction: column; gap: 7px;
+}
+.scene-ai-box textarea {
+  width: 100%; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: #0c0c0e; color: var(--ink);
+  font-family: inherit; font-size: 12px; line-height: 1.45; resize: vertical; outline: none;
+}
+.scene-ai-box textarea:focus { border-color: var(--line-hi); }
+.scene-ai-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.scene-ai-status { font-size: 11.5px; color: var(--ink-2); }
+.scene-ai-err { font-size: 11.5px; color: #fca5a5; line-height: 1.4; }
+.btn-ai-gen {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-ai-gen:disabled { opacity: 0.65; cursor: wait; }
+.spinner {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid rgba(9,9,11,0.25); border-top-color: #09090b;
+  display: inline-block; animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Settings view */
+.settings-wrap { max-width: 680px; margin: 0 auto; padding: 56px 24px 80px; }
+.settings-card { margin-top: 0; }
+.settings-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.settings-head h3 { margin: 0; font-size: 17px; }
+.key-badge {
+  font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: var(--panel-2); border: 1px solid var(--line-hi); color: var(--ink-2);
+}
+.key-badge.ok { color: #86efac; border-color: rgba(134,239,172,0.45); }
+.settings-desc { margin: 0 0 16px; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+.field-lbl {
+  display: flex; flex-direction: column; gap: 6px;
+  font-size: 12px; font-weight: 600; color: var(--ink-2);
+}
+.settings-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+.link-btn { text-decoration: none; display: inline-flex; align-items: center; }
+.settings-msg { margin-top: 12px; font-size: 13px; color: #86efac; }
+
 /* Import Modal */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 70;

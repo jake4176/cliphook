@@ -1,4 +1,7 @@
 const WAITLIST_ENDPOINT = "https://formspree.io/f/maejanka";
+const GEMINI_KEY_STORAGE = "cliphook_gemini_api_key";
+const GEMINI_MODEL_STORAGE = "cliphook_gemini_model";
+const DEFAULT_GEMINI_MODEL = "gemini-nano-banana-3";
 
 const THEMES = ["theme-musinsa", "theme-apple", "theme-ohou", "theme-cine", "theme-aurora", "theme-noir"];
 const BG_BY_THEME = {
@@ -60,7 +63,26 @@ const PRESETS = [
 ];
 
 let state = structuredClone(PRESETS[0]);
-let idx = 0, elapsed = 0, playing = true, last = performance.now(), customBg = false;
+let idx = 0, elapsed = 0, playing = true, last = performance.now(), customBg = false, uploadedBgSrc = "";
+const sceneGenState = {};
+
+const getGeminiKey = () => (localStorage.getItem(GEMINI_KEY_STORAGE) || "").trim();
+const getGeminiModel = () => (localStorage.getItem(GEMINI_MODEL_STORAGE) || DEFAULT_GEMINI_MODEL).trim() || DEFAULT_GEMINI_MODEL;
+const defaultScenePrompt = (s) => {
+  const head = String(s?.headline || "").replace(/\*/g, "").replace(/\n/g, " ").trim();
+  const title = String(state.title || "").trim();
+  const topic = [title, head].filter(Boolean).join(" - ") || "editorial studio mood";
+  return `${topic}. Vertical 9:16 editorial photography background, clean uncluttered center for typography, cinematic natural lighting, no text, no watermark.`;
+};
+const bgSrcForScene = (s) => (s && s.bgImage) ? s.bgImage : (customBg && uploadedBgSrc ? uploadedBgSrc : state.bg);
+
+function openSettingsView(focusInput = false) {
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.view === "settings"));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-settings"));
+  if (focusInput) {
+    setTimeout(() => document.getElementById("gemini-key-input")?.focus(), 80);
+  }
+}
 
 const phone = document.getElementById("phone");
 const bgPhoto = document.getElementById("bg-photo");
@@ -180,14 +202,40 @@ function renderEditors() {
         <label class="field">하단 자막
           <input type="text" value="${esc(s.caption)}" data-f="caption" data-i="${i}" placeholder="하단 자막" />
         </label>
+        <div class="scene-ai-box">
+          <label class="field">AI 배경 프롬프트 (9:16)
+            <textarea rows="2" data-f="imgPrompt" data-i="${i}" placeholder="이미지 생성 프롬프트">${esc(s.imgPrompt || defaultScenePrompt(s))}</textarea>
+          </label>
+          <div class="scene-ai-actions">
+            <button class="solid-btn btn-ai-gen" type="button" data-gen="${i}" ${sceneGenState[i]?.loading ? "disabled" : ""}>
+              ${sceneGenState[i]?.loading ? '<span class="spinner"></span> 생성 중...' : (s.bgImage ? "다시 생성" : "이미지 생성")}
+            </button>
+            ${s.bgImage ? `<button class="ghost-btn" type="button" data-clear-bg="${i}">기본 배경으로</button>` : ""}
+          </div>
+          ${sceneGenState[i]?.loading ? '<div class="scene-ai-status">Gemini로 9:16 배경 이미지를 생성하고 있어요...</div>' : ""}
+          ${sceneGenState[i]?.err ? `<div class="scene-ai-err">${esc(sceneGenState[i].err)}</div>` : ""}
+        </div>
       </div>`;
   }).join("");
 
   sceneList.querySelectorAll("[data-jump]").forEach(btn => {
     btn.onclick = () => jumpTo(Number(btn.dataset.jump));
   });
+  sceneList.querySelectorAll("[data-gen]").forEach(btn => {
+    btn.onclick = () => generateSceneImage(Number(btn.dataset.gen));
+  });
+  sceneList.querySelectorAll("[data-clear-bg]").forEach(btn => {
+    btn.onclick = () => {
+      const i = Number(btn.dataset.clearBg);
+      delete state.scenes[i].bgImage;
+      delete sceneGenState[i];
+      applyScene(i, true);
+      renderEditors();
+      toast("이 씬의 배경을 기본 배경으로 되돌렸어요.");
+    };
+  });
 
-  sceneList.querySelectorAll("input").forEach(inp => {
+  sceneList.querySelectorAll("input, textarea").forEach(inp => {
     inp.oninput = () => {
       const i = Number(inp.dataset.i);
       const f = inp.dataset.f;
@@ -198,7 +246,7 @@ function renderEditors() {
         totalTimeEl.textContent = `${Math.round(totalMs() / 1000)}s`;
       }
       state.scenes[i][f] = v;
-      if (i === idx) applyScene(idx, true);
+      if (i === idx && f !== "imgPrompt") applyScene(idx, true);
     };
   });
 }
@@ -207,6 +255,8 @@ function applyScene(i, instant = false) {
   idx = i;
   const s = state.scenes[i];
   wmEl.textContent = state.channel;
+  const targetBg = bgSrcForScene(s);
+  if (bgPhoto.getAttribute("src") !== targetBg) bgPhoto.src = targetBg;
   const update = () => {
     tagEl.textContent = s.tag;
     kickerEl.textContent = s.kicker;
@@ -244,6 +294,7 @@ document.getElementById("bg-upload").addEventListener("change", (ev) => {
   const reader = new FileReader();
   reader.onload = () => {
     customBg = true;
+    uploadedBgSrc = reader.result;
     bgPhoto.src = reader.result;
     toast("배경 사진을 바꿨어요.");
   };
@@ -289,7 +340,9 @@ function loadEpisode(raw) {
     headline: String(s.headline ?? "").slice(0, 120),
     sub: String(s.sub ?? "").slice(0, 160),
     caption: String(s.caption ?? "").slice(0, 160),
-    sec: Math.min(20, Math.max(2, Number(s.sec) || 5))
+    sec: Math.min(20, Math.max(2, Number(s.sec) || 5)),
+    ...(typeof s.imgPrompt === "string" && s.imgPrompt.trim() ? { imgPrompt: s.imgPrompt } : {}),
+    ...(typeof s.bgImage === "string" && s.bgImage.trim() ? { bgImage: s.bgImage } : {})
   }));
   const theme = THEMES.includes(raw.theme) ? raw.theme : state.theme;
   const bg = BGS.includes(raw.bg) ? raw.bg : (BG_BY_THEME[theme] || state.bg);
@@ -481,6 +534,92 @@ document.getElementById("btn-export-video-2").onclick = () => {
   exportVideo();
 };
 
+async function generateSceneImage(i) {
+  const apiKey = getGeminiKey();
+  if (!apiKey) {
+    toast("설정에서 Gemini API 키를 입력하세요", 3500);
+    openSettingsView(true);
+    return;
+  }
+  const s = state.scenes[i];
+  if (!s) return;
+  const prompt = (s.imgPrompt || defaultScenePrompt(s)).trim();
+  const model = getGeminiModel();
+  sceneGenState[i] = { loading: true, err: "" };
+  renderEditors();
+
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseModalities: ["IMAGE"],
+          imageConfig: { aspectRatio: "9:16" }
+        }
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data?.error?.message || `요청 실패 (HTTP ${res.status})`);
+    }
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    const imgPart = parts.find(p => p?.inlineData?.data);
+    if (!imgPart) {
+      throw new Error("응답에 이미지 데이터가 없습니다. 모델 ID 또는 프롬프트를 확인해 주세요.");
+    }
+    const mime = imgPart.inlineData.mimeType || "image/png";
+    s.bgImage = `data:${mime};base64,${imgPart.inlineData.data}`;
+    s.imgPrompt = prompt;
+    sceneGenState[i] = { loading: false, err: "" };
+    if (i === idx) applyScene(i, true);
+    renderEditors();
+    toast(`씬 ${s.tag} 배경 이미지를 생성했어요!`);
+  } catch (err) {
+    sceneGenState[i] = { loading: false, err: `생성 실패: ${err.message || err}` };
+    renderEditors();
+    toast("이미지 생성에 실패했어요. 에러 메시지를 확인해 주세요.", 3500);
+  }
+}
+
+// Settings UI wiring (localStorage only, never sent to any server except Google Gemini API)
+const geminiKeyInput = document.getElementById("gemini-key-input");
+const geminiModelInput = document.getElementById("gemini-model-input");
+const geminiKeyStatus = document.getElementById("gemini-key-status");
+const geminiMsg = document.getElementById("gemini-msg");
+function refreshGeminiStatus() {
+  const hasKey = !!getGeminiKey();
+  geminiKeyStatus.textContent = hasKey ? "저장됨 (localStorage)" : "미설정";
+  geminiKeyStatus.classList.toggle("ok", hasKey);
+  geminiKeyInput.value = getGeminiKey();
+  geminiModelInput.value = getGeminiModel();
+}
+document.getElementById("btn-save-gemini").onclick = () => {
+  const k = geminiKeyInput.value.trim();
+  const m = geminiModelInput.value.trim() || DEFAULT_GEMINI_MODEL;
+  if (!k) {
+    geminiMsg.hidden = false;
+    geminiMsg.textContent = "API 키를 입력해 주세요.";
+    return;
+  }
+  localStorage.setItem(GEMINI_KEY_STORAGE, k);
+  localStorage.setItem(GEMINI_MODEL_STORAGE, m);
+  refreshGeminiStatus();
+  geminiMsg.hidden = false;
+  geminiMsg.textContent = "이 브라우저(localStorage)에 저장했습니다.";
+  toast("Gemini API 키를 저장했어요.");
+};
+document.getElementById("btn-clear-gemini").onclick = () => {
+  localStorage.removeItem(GEMINI_KEY_STORAGE);
+  refreshGeminiStatus();
+  geminiMsg.hidden = false;
+  geminiMsg.textContent = "저장된 API 키를 삭제했습니다.";
+  toast("Gemini API 키를 삭제했어요.");
+};
+refreshGeminiStatus();
+
 document.addEventListener("visibilitychange", () => {
   if (exporting && document.hidden) toast("탭을 벗어나면 녹화가 끊길 수 있어요. 화면을 켜 둬 주세요.", 4000);
 });
@@ -503,14 +642,23 @@ async function exportVideo() {
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
 
-  // Ensure backdrop image is ready
-  const img = new Image();
-  img.crossOrigin = "anonymous";
-  await new Promise((resolve) => {
-    img.onload = resolve;
-    img.onerror = resolve;
-    img.src = bgPhoto.currentSrc || bgPhoto.src;
+  // Preload default & per-scene backdrop images
+  const loadImg = (src) => new Promise((resolve) => {
+    const im = new Image();
+    im.crossOrigin = "anonymous";
+    im.onload = () => resolve(im);
+    im.onerror = () => resolve(im);
+    im.src = src;
   });
+  const imgMap = new Map();
+  const uniqueSrcs = [...new Set([
+    bgPhoto.currentSrc || bgPhoto.src,
+    ...state.scenes.map(s => bgSrcForScene(s))
+  ].filter(Boolean))];
+  await Promise.all(uniqueSrcs.map(async (src) => {
+    imgMap.set(src, await loadImg(src));
+  }));
+  const fallbackImg = imgMap.get(bgPhoto.currentSrc || bgPhoto.src) || new Image();
 
   // 미리보기와 같은 글자 크기·굵기·정렬을 그대로 가져와요.
   const k = W / (phone.clientWidth || 340);
@@ -558,7 +706,8 @@ async function exportVideo() {
     btn1.textContent = `내보내는 중 ${pct}%`;
     btn2.textContent = `취소 (${pct}%)`;
 
-    // Background image with gentle zoom
+    // Background image with gentle zoom (per-scene if generated)
+    const img = imgMap.get(bgSrcForScene(sc)) || fallbackImg;
     ctx.fillStyle = "#111";
     ctx.fillRect(0, 0, W, H);
     if (img.naturalWidth > 0) {
