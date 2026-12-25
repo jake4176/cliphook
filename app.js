@@ -99,6 +99,47 @@ const getSceneOverlayPct = (s) => {
   if (s && Number.isFinite(Number(s.overlay))) return Math.max(0, Math.min(90, Number(s.overlay)));
   return Number.isFinite(Number(state.overlay)) ? Math.max(0, Math.min(90, Number(state.overlay))) : 45;
 };
+/* 업로드/AI 이미지를 1080×1920 이하 JPEG로 줄여 JSON·자동저장 용량을 관리해요. */
+function downscaleImageDataUrl(src, maxW = 1080, maxH = 1920) {
+  return new Promise((resolve) => {
+    const im = new Image();
+    const timer = setTimeout(() => resolve(src), 4000);
+    const done = (v) => { clearTimeout(timer); resolve(v); };
+    im.onload = () => {
+      try {
+        const scale = Math.min(1, maxW / im.naturalWidth, maxH / im.naturalHeight);
+        if (scale >= 1 && src.length < 900000) return done(src);
+        const c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(im.naturalWidth * scale));
+        c.height = Math.max(1, Math.round(im.naturalHeight * scale));
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        done(c.toDataURL("image/jpeg", 0.85));
+      } catch { done(src); }
+    };
+    im.onerror = () => done(src);
+    im.src = src;
+  });
+}
+
+/* 작업 자동저장: 새로고침해도 이어서 편집할 수 있어요. (이 브라우저에만 저장) */
+const DRAFT_STORAGE = "cliphook_draft_v1";
+let draftTimer = null;
+function saveDraftSoon() {
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(DRAFT_STORAGE, JSON.stringify(state));
+    } catch {
+      // 이미지 때문에 용량이 넘치면 글자만이라도 저장해요.
+      try {
+        const slim = structuredClone(state);
+        slim.scenes.forEach(s => { delete s.bgImage; });
+        localStorage.setItem(DRAFT_STORAGE, JSON.stringify(slim));
+      } catch {}
+    }
+  }, 600);
+}
+
 const lumaCache = new Map();
 function measureImageLuma(src) {
   if (!src) return Promise.resolve(null);
@@ -199,7 +240,7 @@ function toast(msg, ms = 2200) {
   clearTimeout(toast._t);
   toast._t = setTimeout(() => toastEl.classList.remove("show"), ms);
 }
-const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const fmtH = s => esc(s).replace(/\*([^*]+)\*/g, '<span class="hl">$1</span>');
 const totalMs = () => state.scenes.reduce((a, b) => a + Math.max(2, Number(b.sec) || 5) * 1000, 0);
 const fileBase = () => String(state.title || "").trim().replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "-").slice(0, 40) || state.id || "cliphook";
@@ -228,6 +269,8 @@ function setTheme(theme, bg) {
   if (src) { bgPhoto.hidden = false; bgPhoto.src = src; }
   else { bgPhoto.hidden = true; bgPhoto.removeAttribute("src"); }
   applyOverlayStyle(!!src);
+  applySceneBgTransform(s);
+  saveDraftSoon();
   document.querySelectorAll(".tchip").forEach(b => b.classList.toggle("active", b.dataset.theme === norm));
 }
 
@@ -322,14 +365,6 @@ function renderEditors() {
             <label class="ghost-btn file-btn">사진 업로드
               <input type="file" accept="image/*" data-upload-scene="${i}" hidden />
             </label>
-            <div class="bg-adjust-box">
-            <div class="bg-adjust-row">
-              <span>이 씬 오버레이 강도</span>
-              <input type="range" min="0" max="90" step="5" value="${ovPct}" data-overlay-scene="${i}" />
-              <span id="scene-ov-val">${ovPct}%</span>
-            </div>
-            ${hasOvOverride ? `<div class="bg-adjust-row"><span class="bg-drag-hint">씬별 개별 설정 중</span><button class="ghost-btn" type="button" data-reset-ov="${i}" style="padding:2px 8px;font-size:11px">전체 값으로</button></div>` : ""}
-          </div>
           ${s.bgImage ? `<button class="ghost-btn" type="button" data-clear-bg="${i}">배경 제거</button>` : ""}
           </div>
           <div class="bg-adjust-box">
@@ -379,8 +414,8 @@ function renderEditors() {
       const i = Number(inp.dataset.uploadScene);
       if (!f || !state.scenes[i]) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        state.scenes[i].bgImage = reader.result;
+      reader.onload = async () => {
+        state.scenes[i].bgImage = await downscaleImageDataUrl(reader.result);
         state.scenes[i].bgSource = "upload";
         state.scenes[i].bgX = 0;
         state.scenes[i].bgY = 0;
@@ -453,14 +488,14 @@ function renderEditors() {
       const f = inp.dataset.f;
       let v = inp.value;
       if (f === "headline") v = v.replace(/\s*\/\s*/g, "\n");
-      if (f === "sec") {
-        v = Math.max(2, Math.min(20, Number(v) || 5));
-        totalTimeEl.textContent = `${Math.round(totalMs() / 1000)}s`;
-      }
+      if (f === "sec") v = Math.max(2, Math.min(20, Number(v) || 5));
       state.scenes[i][f] = v;
+      if (f === "sec") totalTimeEl.textContent = `${Math.round(totalMs() / 1000)}s`;
+      saveDraftSoon();
       if (i === idx && f !== "imgPrompt") applyScene(idx, true);
     };
   });
+  saveDraftSoon();
 }
 
 function applyScene(i, instant = false) {
@@ -555,17 +590,18 @@ document.getElementById("bg-upload").addEventListener("change", (ev) => {
   const f = ev.target.files?.[0];
   if (!f) return;
   const reader = new FileReader();
-  reader.onload = () => {
+  reader.onload = async () => {
     customBg = true;
-    uploadedBgSrc = reader.result;
-    if (!state.scenes[idx]?.bgImage) bgPhoto.src = reader.result;
+    uploadedBgSrc = await downscaleImageDataUrl(reader.result);
+    applyScene(idx, true);
     renderEditors();
     toast("전체 기본 배경 사진을 바꿨어요. (개별 씬 사진이 없는 씬에 적용됩니다)");
   };
   reader.readAsDataURL(f);
+  ev.target.value = "";
 });
-chInput.oninput = () => { state.channel = chInput.value; wmEl.textContent = state.channel; };
-epInput.oninput = () => { state.title = epInput.value; updateEpTitle(); };
+chInput.oninput = () => { state.channel = chInput.value; wmEl.textContent = state.channel; saveDraftSoon(); };
+epInput.oninput = () => { state.title = epInput.value; updateEpTitle(); saveDraftSoon(); };
 playBtn.onclick = () => { playing = !playing; playBtn.textContent = playing ? "일시정지" : "재생"; };
 document.getElementById("restart-btn").onclick = () => { jumpTo(0); playing = true; playBtn.textContent = "일시정지"; };
 
@@ -823,10 +859,11 @@ async function generateSceneImage(i) {
   renderEditors();
 
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    // 키는 URL이 아닌 헤더로 보내요. (주소창·로그에 키가 남지 않게)
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const res = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
@@ -840,12 +877,14 @@ async function generateSceneImage(i) {
       throw new Error(data?.error?.message || `요청 실패 (HTTP ${res.status})`);
     }
     const parts = data?.candidates?.[0]?.content?.parts || [];
-    const imgPart = parts.find(p => p?.inlineData?.data);
+    const imgPart = parts.find(p => p?.inlineData?.data || p?.inline_data?.data);
     if (!imgPart) {
-      throw new Error("응답에 이미지 데이터가 없습니다. 모델 ID 또는 프롬프트를 확인해 주세요.");
+      const txt = parts.find(p => p?.text)?.text;
+      throw new Error(txt ? `이미지 대신 텍스트 응답: ${String(txt).slice(0, 120)}` : "응답에 이미지 데이터가 없습니다. 모델 ID 또는 프롬프트를 확인해 주세요.");
     }
-    const mime = imgPart.inlineData.mimeType || "image/png";
-    s.bgImage = `data:${mime};base64,${imgPart.inlineData.data}`;
+    const inline = imgPart.inlineData || imgPart.inline_data;
+    const mime = inline.mimeType || inline.mime_type || "image/png";
+    s.bgImage = await downscaleImageDataUrl(`data:${mime};base64,${inline.data}`);
     s.bgSource = "ai";
     s.bgX = 0;
     s.bgY = 0;
@@ -937,6 +976,9 @@ async function exportVideo() {
     imgMap.set(src, await loadImg(src));
   }));
   const fallbackImg = imgMap.get(bgPhoto.currentSrc || bgPhoto.src) || new Image();
+  // 씬별 배경 밝기를 재서 내보낸 영상에서도 글자 색을 자동으로 맞춰요.
+  const lumaMap = new Map();
+  await Promise.all(uniqueSrcs.map(async (src) => { lumaMap.set(src, await measureImageLuma(src)); }));
 
   // 미리보기와 같은 글자 크기·굵기·정렬을 그대로 가져와요.
   const k = W / (phone.clientWidth || 340);
@@ -1032,19 +1074,29 @@ async function exportVideo() {
     ctx.fillStyle = `rgba(0,0,0,${scrimAlpha})`;
     ctx.fillRect(0, 0, W, H);
 
+    // 미리보기와 같은 자동 대비: 밝은 배경이면 어두운 글자
+    const baseLuma = hasPhotoNow ? (lumaMap.get(scSrc) ?? 120) : (state.theme === "theme-minimal-white" ? 240 : 40);
+    const isLightBg = baseLuma * (1 - scrimAlpha) > 145;
+    const ink = isLightBg ? "#111113" : "#ffffff";
+    const inkSub = isLightBg ? "rgba(17,17,19,0.88)" : "rgba(255,255,255,0.92)";
+    const accentNow = isLightBg && state.theme !== "theme-magazine" ? "#111113" : accent;
+    ctx.shadowColor = isLightBg ? "rgba(255,255,255,0.85)" : "rgba(0,0,0,0.65)";
+    ctx.shadowBlur = isLightBg ? 18 : 26;
+    ctx.shadowOffsetY = 4;
+
     // Top progress bar
-    ctx.fillStyle = "rgba(255,255,255,0.28)";
+    ctx.fillStyle = isLightBg ? "rgba(17,17,19,0.22)" : "rgba(255,255,255,0.28)";
     ctx.fillRect(72, 68, W - 144, 6);
-    ctx.fillStyle = accent;
+    ctx.fillStyle = accentNow;
     ctx.fillRect(72, 68, (W - 144) * (tSec / totalSec), 6);
 
     // Scene badge & watermark
     ctx.font = `700 ${Math.round(mK.size)}px ${mK.font}`;
-    ctx.fillStyle = "#fff";
+    ctx.fillStyle = ink;
     ctx.textAlign = "left";
     ctx.fillText(sc.tag, 72, 132);
     ctx.textAlign = "right";
-    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    ctx.fillStyle = inkSub;
     ctx.fillText(state.channel, W - 72, 132);
 
     // Center typography fade-in
@@ -1055,7 +1107,7 @@ async function exportVideo() {
     const tx = isCenter ? W / 2 : 72;
     const align = isCenter ? "center" : "left";
 
-    ctx.fillStyle = accent;
+    ctx.fillStyle = accentNow;
     ctx.font = `700 ${mK.size}px ${mK.font}`;
     ctx.textAlign = align;
     const kickY = 752 + dy;
@@ -1064,31 +1116,38 @@ async function exportVideo() {
     const headY = kickY + mK.size * 0.8 + mT.size * 0.9;
     ctx.font = `${mT.weight} ${mT.size}px ${mT.font}`;
     const endY = drawRich(ctx, sc.headline || "", tx, headY, W - 144, mT.lh, align, {
-      size: mT.size, color: "#ffffff", hlColor, hlBg: hlBg || null, hlPad
+      size: mT.size, color: ink, hlColor: isLightBg && !hlBg ? "#111113" : hlColor, hlBg: hlBg || null, hlPad
     });
 
     // Accent rule
     const ruleY = endY + 10;
-    ctx.fillStyle = accent;
+    ctx.fillStyle = accentNow;
     ctx.fillRect(isCenter ? W / 2 - 58 : 72, ruleY, 116, 6);
 
     // Subtitle
-    ctx.fillStyle = "rgba(255,255,255,0.92)";
+    ctx.fillStyle = inkSub;
     ctx.font = `${mS.weight} ${mS.size}px ${mS.font}`;
     drawWrappedText(ctx, sc.sub || "", tx, ruleY + 26 + mS.size, W - 180, mS.lh, align);
     ctx.restore();
 
     // Bottom glass caption bar
     const capY = H - 250, capH = 152;
-    ctx.fillStyle = "rgba(10,10,12,0.62)";
-    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.fillStyle = isLightBg ? "rgba(255,255,255,0.95)" : "rgba(10,10,12,0.92)";
+    ctx.strokeStyle = isLightBg ? "rgba(17,17,19,0.24)" : "rgba(255,255,255,0.24)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.roundRect(72, capY, W - 144, capH, 22);
     ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#f8fafc";
+    ctx.fillStyle = isLightBg ? "#111113" : "#f8fafc";
     ctx.font = `${mC.weight} ${mC.size}px ${mC.font}`;
     drawWrappedText(ctx, sc.caption || "", W / 2, capY + 26 + mC.size, W - 210, mC.lh, "center");
+
+    // Free 워터마크 (Pro에서 제거 예정 — 요금제 안내와 일치)
+    ctx.font = `700 30px ${mK.font}`;
+    ctx.textAlign = "right";
+    ctx.fillStyle = isLightBg ? "rgba(17,17,19,0.55)" : "rgba(255,255,255,0.55)";
+    ctx.fillText("Made with ClipHook", W - 72, H - 42);
 
     if (tSec < totalSec) {
       requestAnimationFrame(drawFrame);
@@ -1165,6 +1224,17 @@ renderPresets();
 renderEditors();
 applyScene(0);
 updateEpTitle();
+// 지난 작업 자동 복원
+try {
+  const draft = localStorage.getItem(DRAFT_STORAGE);
+  if (draft) {
+    const parsed = JSON.parse(draft);
+    if (parsed && Array.isArray(parsed.scenes) && parsed.scenes.length) {
+      loadEpisode(parsed);
+      toast("지난 작업을 복원했어요. 새로 시작하려면 대본 프리셋을 고르세요.", 3500);
+    }
+  }
+} catch {}
 
 function tick(now) {
   const dt = Math.min(now - last, 100);
