@@ -55,7 +55,11 @@ const tagEl = document.getElementById("tag");
 const wmEl = document.getElementById("wm");
 const kickerEl = document.getElementById("kicker");
 const headlineEl = document.getElementById("headline");
+const visualSlotEl = document.getElementById("visual-slot");
 const subEl = document.getElementById("sub");
+const bgPhotoEl = document.getElementById("bg-photo");
+const bgUploadEl = document.getElementById("bg-upload");
+const bgClearEl = document.getElementById("bg-clear");
 const captionEl = document.getElementById("caption");
 const playBtn = document.getElementById("play-btn");
 const totalTimeEl = document.getElementById("total-time");
@@ -87,8 +91,9 @@ document.querySelectorAll(".nav-tab").forEach(btn => {
 
 function setTheme(theme) {
   state.theme = theme;
-  phone.className = "phone " + theme;
-  document.querySelectorAll(".tchip").forEach(b => b.classList.toggle("active", b.dataset.theme === theme));
+  const keepPhoto = phone.classList.contains("has-photo");
+  phone.className = "phone " + theme + (keepPhoto ? " has-photo" : "");
+  document.querySelectorAll(".tchip[data-theme]").forEach(b => b.classList.toggle("active", b.dataset.theme === theme));
 }
 
 function renderPresets() {
@@ -158,6 +163,36 @@ function renderEditors() {
   });
 }
 
+function buildVisual(i) {
+  if (i === 0) {
+    return `<div class="v-stack">
+      <div class="v-pill"><span>01 · 원가 계산기</span><b>따로</b></div>
+      <div class="v-pill"><span>02 · 엑셀 견적서</span><b>따로</b></div>
+      <div class="v-pill"><span>03 · 체크리스트 메모</span><b>따로</b></div>
+    </div>`;
+  }
+  if (i === 1) {
+    return `<div class="v-meter">
+      <div class="v-meter-top"><strong>-42%</strong><span>반복 작업 시간 손실</span></div>
+      <div class="v-bar"><i style="width:58%;background:#9ca3af"></i><i style="width:42%;background:#f04452"></i></div>
+    </div>`;
+  }
+  if (i === 2) {
+    return `<div class="v-grid">
+      <div class="v-tile on">베이커리</div><div class="v-tile on">전기·조명</div><div class="v-tile">음식점</div>
+      <div class="v-tile on">쇼핑몰</div><div class="v-tile">뷰티</div><div class="v-tile">학원</div>
+      <div class="v-tile">청소</div><div class="v-tile">정비</div><div class="v-tile">부동산</div>
+    </div>`;
+  }
+  if (i === 3) {
+    return `<div class="v-meter">
+      <div class="v-meter-top"><strong>2,482원</strong><span>마진율 51.7%</span></div>
+      <div class="v-bar"><i style="width:44.8%;background:#cbd5e1"></i><i style="width:3.5%;background:#f59e0b"></i><i style="width:51.7%;background:var(--p-accent)"></i></div>
+    </div>`;
+  }
+  return `<div class="v-cta">프로필 링크에서 무료로 열기 →</div>`;
+}
+
 function applyScene(i, instant = false) {
   idx = i;
   const s = state.scenes[i];
@@ -166,6 +201,7 @@ function applyScene(i, instant = false) {
     tagEl.textContent = s.tag;
     kickerEl.textContent = s.kicker;
     headlineEl.innerHTML = fmtH(s.headline);
+    visualSlotEl.innerHTML = buildVisual(i);
     subEl.textContent = s.sub;
     captionEl.textContent = s.caption;
     stage.classList.add("in");
@@ -183,7 +219,27 @@ function jumpTo(i) {
   applyScene(i);
 }
 
-document.querySelectorAll(".tchip").forEach(b => b.onclick = () => setTheme(b.dataset.theme));
+document.querySelectorAll(".tchip[data-theme]").forEach(b => b.onclick = () => setTheme(b.dataset.theme));
+bgUploadEl.addEventListener("change", () => {
+  const f = bgUploadEl.files?.[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    bgPhotoEl.src = reader.result;
+    bgPhotoEl.hidden = false;
+    phone.classList.add("has-photo");
+    bgClearEl.hidden = false;
+    toast("배경 사진을 적용했어요.");
+  };
+  reader.readAsDataURL(f);
+});
+bgClearEl.addEventListener("click", () => {
+  bgPhotoEl.src = "";
+  bgPhotoEl.hidden = true;
+  phone.classList.remove("has-photo");
+  bgClearEl.hidden = true;
+  bgUploadEl.value = "";
+});
 document.querySelectorAll(".jbtn").forEach(b => b.onclick = () => jumpTo(Number(b.dataset.j)));
 chInput.oninput = () => { state.channel = chInput.value; wmEl.textContent = state.channel; };
 epInput.oninput = () => { state.title = epInput.value; };

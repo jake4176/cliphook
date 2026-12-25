@@ -38,6 +38,9 @@
         <!-- Left: Live 9:16 Preview -->
         <div class="preview-col">
           <div class="phone theme-musinsa" id="phone">
+            <img class="bg-photo" id="bg-photo" alt="" hidden />
+            <div class="bg-art" id="bg-art" aria-hidden="true"></div>
+            <div class="bg-scrim" id="bg-scrim" aria-hidden="true"></div>
             <div class="p-top">
               <div class="progress"><div class="bar" id="bar"></div></div>
               <div class="meta-row">
@@ -48,6 +51,7 @@
             <div class="stage in" id="stage">
               <div class="kicker" id="kicker"></div>
               <h1 class="headline" id="headline"></h1>
+              <div class="visual-slot" id="visual-slot"></div>
               <p class="sub" id="sub"></p>
             </div>
             <div class="caption-pill" id="caption"></div>
@@ -80,6 +84,11 @@
               <button class="tchip active" data-theme="theme-musinsa">무신사</button>
               <button class="tchip" data-theme="theme-apple">애플</button>
               <button class="tchip" data-theme="theme-ohou">오늘의집</button>
+              <label class="upload-pill">
+                배경 사진 넣기
+                <input type="file" id="bg-upload" accept="image/*" hidden />
+              </label>
+              <button class="tchip" id="bg-clear" type="button" hidden>사진 빼기</button>
             </div>
             <div class="row-2">
               <label>채널 워터마크
