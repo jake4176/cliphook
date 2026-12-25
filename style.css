@@ -217,6 +217,31 @@ body {
 .phone.theme-ohou .bg-scrim {
   background: linear-gradient(180deg, rgba(28,22,16,0.42) 0%, rgba(28,22,16,0.2) 50%, rgba(28,22,16,0.68) 100%);
 }
+.phone.theme-cine {
+  --p-accent: #fbbf24;
+  --p-font: "Pretendard", sans-serif;
+  --p-rad: 2px;
+  --p-cap-rad: 6px;
+  --p-align: left;
+  --p-flex: flex-start;
+}
+.phone.theme-aurora {
+  --p-accent: #e9d5ff;
+  --p-font: "Pretendard", sans-serif;
+  --p-rad: 999px;
+  --p-cap-rad: 18px;
+  --p-align: center;
+  --p-flex: center;
+}
+.phone.theme-noir {
+  --p-accent: #f4ce86;
+  --p-font: "Noto Serif KR", Georgia, serif;
+  --p-rad: 4px;
+  --p-cap-rad: 8px;
+  --p-align: center;
+  --p-flex: center;
+}
+.phone.theme-noir .p-title { font-size: 30px; line-height: 1.3; }
 
 /* Transport Controls */
 .transport {
@@ -271,6 +296,9 @@ body {
 .sw1 { background: linear-gradient(120deg, #000 0%, #3a3a3d 100%); }
 .sw2 { background: linear-gradient(120deg, #1e293b 0%, #60a5fa 100%); }
 .sw3 { background: linear-gradient(120deg, #a8947d 0%, #e7d8c5 100%); }
+.sw4 { background: linear-gradient(120deg, #0d2630 0%, #f59e0b 100%); }
+.sw5 { background: linear-gradient(120deg, #6366f1 0%, #7dd3fc 55%, #fdba74 100%); }
+.sw6 { background: linear-gradient(120deg, #14100b 0%, #f4ce86 100%); }
 
 .upload-bar {
   display: flex; align-items: center; justify-content: center;
