@@ -67,6 +67,7 @@ const I18N = {
     onboard_sample: "샘플로 시작", onboard_start: "바로 편집하기",
     auth_title: "ClipHook 로그인",
     auth_desc: "로그인하면 에피소드를 클라우드에 저장하고, Pro 플랜·AI 크레딧이 계정에 반영돼요. 로그인 없이도 무료 편집은 그대로 쓸 수 있어요.",
+    auth_google: "Google로 계속하기", auth_or_email: "또는 이메일로 로그인",
     email: "이메일", password: "비밀번호", password_ph: "6자 이상", signup: "회원가입",
     cloud_title: "클라우드 에피소드", cloud_desc: "저장된 에피소드를 눌러 불러오세요.",
     untitled: "제목 없음", imported_title: "불러온 에피소드",
@@ -221,6 +222,7 @@ const I18N = {
     onboard_sample: "Start with a sample", onboard_start: "Start editing",
     auth_title: "Log in to ClipHook",
     auth_desc: "Log in to save episodes to the cloud and sync your Pro plan and AI credits. Free editing works without an account.",
+    auth_google: "Continue with Google", auth_or_email: "Or sign in with email",
     email: "Email", password: "Password", password_ph: "6+ characters", signup: "Sign up",
     cloud_title: "Cloud episodes", cloud_desc: "Tap a saved episode to load it.",
     untitled: "Untitled", imported_title: "Imported episode",
@@ -418,6 +420,8 @@ const STATIC_I18N = [
   ["#btn-onboard-sample", "onboard_sample"], ["#btn-onboard-start", "onboard_start"],
   ["#auth-title", "auth_title"], ["#btn-close-auth", "close", "aria"],
   ["#auth-modal .modal-desc", "auth_desc"],
+  ["#btn-auth-google-label", "auth_google"],
+  ["#auth-divider-text", "auth_or_email"],
   ['label.field-lbl:has(#auth-email) > span', "email"],
   ['label.field-lbl:has(#auth-password) > span', "password"],
   ["#auth-password", "password_ph", "placeholder"],
@@ -2331,9 +2335,39 @@ document.getElementById("btn-cloud-load")?.addEventListener("click", openCloudLi
 document.getElementById("btn-close-cloud")?.addEventListener("click", () => { cloudModal.hidden = true; });
 cloudModal?.addEventListener("click", (ev) => { if (ev.target === cloudModal) cloudModal.hidden = true; });
 
+document.getElementById("btn-auth-google")?.addEventListener("click", async () => {
+  if (!supabaseClient) {
+    showAuthError(lang === "ko" ? "Supabase 클라이언트가 아직 준비되지 않았어요." : "Supabase client is not ready yet.");
+    return;
+  }
+  const btn = document.getElementById("btn-auth-google");
+  if (authErr) authErr.hidden = true;
+  if (btn) btn.disabled = true;
+  try {
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: "https://jake4176.github.io/cliphook/" }
+    });
+    if (error) throw error;
+  } catch (e) {
+    showAuthError(authErrorText(e));
+    if (btn) btn.disabled = false;
+  }
+});
+
 if (supabaseClient) {
-  supabaseClient.auth.getSession().then(({ data }) => handleAuthUser(data.session?.user || null)).catch(() => refreshAuthUI());
-  supabaseClient.auth.onAuthStateChange((_event, session) => { handleAuthUser(session?.user || null); });
+  supabaseClient.auth.getSession().then(({ data }) => {
+    const user = data.session?.user || null;
+    handleAuthUser(user);
+    if (user && authModal && !authModal.hidden) authModal.hidden = true;
+  }).catch(() => refreshAuthUI());
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    const user = session?.user || null;
+    handleAuthUser(user);
+    if (user && authModal && (event === "SIGNED_IN" || !authModal.hidden)) {
+      authModal.hidden = true;
+    }
+  });
 } else {
   refreshAuthUI();
 }
